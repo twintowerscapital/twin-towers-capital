@@ -13,7 +13,9 @@ const sessions = new Map();
 const hash = (p, salt=crypto.randomBytes(16).toString('hex')) => ({salt, hash:crypto.scryptSync(p,salt,64).toString('hex')});
 let secret = process.env.TTC_ADMIN_PASSWORD || 'Twin1234';
 let storedAuth = null; try { storedAuth = JSON.parse(fs.readFileSync(DB,'utf8')).adminHash; } catch {}
-const adminHash = storedAuth || hash(secret);
+const adminHash = process.env.TTC_ADMIN_PASSWORD
+  ? hash(process.env.TTC_ADMIN_PASSWORD)
+  : (storedAuth || hash(secret));
 function read(){ try{const v=JSON.parse(fs.readFileSync(DB,'utf8')); return {...initial,...v,texts:{...initial.texts,...(v.texts||{})},gallery:Array.isArray(v.gallery)?v.gallery:[]};}catch{return initial;} }
 function write(v){
   const tmp = DB + '.tmp';
