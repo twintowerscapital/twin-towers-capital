@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" dir="rtl" lang="ku">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Twin Towers Capital | توین تاوەرز کاپیتاڵ</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script><script src="content-sync.js"></script><script src="dynamic-content.js"></script><script src="contact-settings.js"></script><script src="social-icons.js"></script><script src="inquiry.js" defer></script>
+<!-- Google Fonts: Vazirmatn (Kurdish/Arabic) & Cairo & Playfair Display -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;family=Playfair+Display:ital,wght@0,600;1,500&amp;family=Vazirmatn:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Font Awesome for Icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0b0a0c',
+            charcoal: '#141216',
+            maroon: {
+              DEFAULT: '#6B141A',
+              dark: '#450a0e',
+              light: '#8e1b23',
+            },
+            gold: {
+              DEFAULT: '#E5C158',
+              light: '#f3d882',
+              dark: '#b89432',
+            }
+          },
+          fontFamily: {
+            sans: ['Vazirmatn', 'Cairo', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      background-color: #0b0a0c;
+      color: #f5f5f5;
+      font-family: 'Vazirmatn', 'Cairo', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0a0c;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #6B141A;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #E5C158;
+    }
+
+    /* Luxury Glassmorphism */
+    .glass-panel {
+      background: rgba(20, 18, 22, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(229, 193, 88, 0.18);
+    }
+
+    .glass-maroon {
+      background: linear-gradient(135deg, rgba(107, 20, 26, 0.88) 0%, rgba(20, 18, 22, 0.92) 100%);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(229, 193, 88, 0.35);
+    }
+
+    /* Tower Neon Glow Effect matching night render */
+    .tower-neon-glow {
+      filter: drop-shadow(0 0 12px rgba(239, 68, 68, 0.65));
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(to left, #f3d882, #E5C158, #c49b2d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.75; }
+      50% { opacity: 1; }
+    }
+    .animate-neon {
+      animation: pulseGlow 3.5s infinite ease-in-out;
+    }
+  
+    /* Image-first hero: full-width render, with all copy below the image */
+    .ttc-hero-banner{margin-top:5rem;background:#080b18;display:flex;flex-direction:column;overflow:hidden}
+    .ttc-hero-media{width:100%;height:50vh;min-height:260px;max-height:560px;background:#050817;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .ttc-hero-image{display:block;width:100%;height:100%;max-width:none;object-fit:contain;object-position:center center}
+    .ttc-hero-shade{display:none}
+    .ttc-hero-content{position:relative;z-index:1;width:100%;max-width:1280px;margin:0 auto;padding:clamp(2.2rem,4vw,3.8rem) 1.5rem 3.5rem;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
+    .ttc-hero-content h1{max-width:100%;margin:0 auto;letter-spacing:.075em}
+    .ttc-hero-content p{max-width:900px;margin-left:auto;margin-right:auto}
+    .ttc-brand-title{font-family:Georgia,'Times New Roman',serif;font-size:clamp(2rem,5vw,4rem);font-weight:700;letter-spacing:.12em;line-height:1.15;color:#f1d47d;text-shadow:0 5px 30px rgba(229,193,88,.18);margin:0 auto 1.25rem;text-align:center;direction:ltr}
+    .ttc-brand-rule{width:90px;height:2px;background:linear-gradient(90deg,transparent,#d8b75e,transparent);margin:0 auto 1.5rem}
+    .ttc-intro-copy{color:#e7e2d8;font-size:clamp(1rem,1.5vw,1.15rem);line-height:2;max-width:850px;margin:0 auto}
+    .ttc-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;width:100%;max-width:1050px;margin:2rem auto 0}
+    .ttc-fact{border:1px solid rgba(216,183,94,.28);background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border-radius:18px;padding:1.15rem .8rem;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem}
+    .ttc-fact strong{font-size:clamp(1.35rem,2.4vw,2rem);color:#f0d27a;line-height:1.2}
+    .ttc-fact span{font-size:.88rem;color:#d7d0c2;line-height:1.6}
+    .ttc-hero-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:1.8rem}
+    .ttc-hero-caption{display:none}
+    .ttc-facts{display:none!important}@media(max-width:700px){.ttc-hero-media{height:38vh;min-height:190px;max-height:320px}.ttc-hero-image{object-fit:contain}.ttc-hero-content{padding:1.8rem 1.1rem 2.5rem}.ttc-hero-content h1{font-size:2.15rem}.ttc-hero-content p{font-size:.98rem}.ttc-brand-title{letter-spacing:.07em}}
+
+  </style>
+<style id="ttc-refresh-polish">
+    :root{color-scheme:dark;scroll-padding-top:92px}
+    body{background-image:radial-gradient(ellipse at 85% 8%,rgba(107,20,26,.16),transparent 34%),radial-gradient(ellipse at 10% 42%,rgba(229,193,88,.055),transparent 28%)}
+    header.glass-panel{background:rgba(9,8,10,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+    .gold-gradient-text{text-shadow:0 8px 34px rgba(229,193,88,.10)}
+    section{scroll-margin-top:88px}
+    .glass-panel,.glass-maroon{box-shadow:0 18px 55px rgba(0,0,0,.18)}
+    a,button{ -webkit-tap-highlight-color:transparent }
+    a:focus-visible,button:focus-visible{outline:2px solid #f3d882;outline-offset:4px}
+    img{max-width:100%}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body class="antialiased selection:bg-maroon selection:text-gold">
+<!-- Sticky Navigation Header -->
+<header class="fixed top-0 inset-x-0 z-50 glass-panel border-b border-gold/20 transition-all duration-300">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-20">
+<!-- Brand Logo -->
+<a class="flex items-center gap-3 group" href="#home">
+<div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-black/30 border border-gold/35 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform overflow-hidden">
+<img alt="Twin Towers Capital logo" class="w-full h-full object-contain" src="images/twin-towers-gold-logo.webp"/>
+</div>
+<div class="flex flex-col">
+<span class="text-base sm:text-lg font-extrabold tracking-wider text-gold leading-none">TWIN TOWERS</span>
+<span class="font-serif italic text-xs sm:text-sm text-gold-light tracking-widest mt-0.5">Capital</span>
+</div>
+</a>
+<!-- Desktop Nav Links -->
+<nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-gray-200">
+<a class="hover:text-gold transition-colors" data-i18n="nav_overview" href="#overview">دەربارەی پڕۆژە</a>
+<a class="hover:text-gold transition-colors" data-i18n="nav_structure" href="#structure">پێکهاتەی تاوەرەکان</a>
+<a class="hover:text-gold transition-colors" data-i18n="nav_units" href="#units">یەکە و نەخشەکان</a>
+<a class="hover:text-gold transition-colors" data-i18n="nav_amenities" href="#amenities">خزمەتگوزارییەکان</a>
+<a class="hover:text-gold transition-colors" data-i18n="nav_gallery" href="gallery.html">Gallery</a>
+<a class="hover:text-gold transition-colors" data-i18n="nav_contact" href="#contact">پەیوەندی</a>
+</nav>
+<!-- Actions: Language Switcher & CTA -->
+<div class="flex items-center gap-2 sm:gap-3">
+<!-- Bilingual Toggle Button -->
+<button class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-charcoal border border-gold/40 hover:border-gold text-gold text-xs sm:text-sm font-bold transition-all shadow-md cursor-pointer" id="langToggle" onclick="toggleLanguage()">
+<i class="fa-solid fa-globe text-gold"></i>
+<span id="langLabel">العربية</span>
+</button>
+<a class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-maroon hover:bg-maroon-light text-gold border border-gold/50 text-sm font-bold transition-all shadow-lg shadow-maroon/40" data-i18n="nav_book" href="#contact">
+<span data-i18n="nav_book">حجزکردن</span>
+</a>
+<!-- Mobile Menu Button -->
+<button class="lg:hidden p-2.5 rounded-xl bg-charcoal border border-white/10 text-gold" onclick="toggleMobileMenu()">
+<i class="fa-solid fa-bars text-lg"></i>
+</button>
+</div>
+</div>
+</div>
+<!-- Mobile Dropdown Nav -->
+<div class="hidden lg:hidden glass-panel border-t border-gold/20 px-4 pt-3 pb-5 space-y-2" id="mobileMenu">
+<a class="block px-3 py-2.5 rounded-lg hover:bg-maroon/40 text-gray-200 font-medium" data-i18n="nav_overview" href="#overview" onclick="toggleMobileMenu()">دەربارەی پڕۆژە</a>
+<a class="block px-3 py-2.5 rounded-lg hover:bg-maroon/40 text-gray-200 font-medium" data-i18n="nav_structure" href="#structure" onclick="toggleMobileMenu()">پێکهاتەی تاوەرەکان</a>
+<a class="block px-3 py-2.5 rounded-lg hover:bg-maroon/40 text-gray-200 font-medium" data-i18n="nav_units" href="#units" onclick="toggleMobileMenu()">یەکە و نەخشەکان</a>
+<a class="block px-3 py-2.5 rounded-lg hover:bg-maroon/40 text-gray-200 font-medium" data-i18n="nav_amenities" href="#amenities" onclick="toggleMobileMenu()">خزمەتگوزارییەکان</a>
+<a class="block px-3 py-2.5 rounded-lg hover:bg-maroon/40 text-gray-200 font-medium" data-i18n="nav_gallery" href="gallery.html" onclick="toggleMobileMenu()">Gallery</a>
+<a class="block px-3 py-2.5 rounded-lg bg-maroon text-gold font-bold text-center mt-2" data-i18n="nav_book" href="#contact" onclick="toggleMobileMenu()">حجزکردن</a>
+</div>
+</header>
+<!-- FULL-WIDTH HERO BANNER -->
+<section aria-label="Twin Towers Capital" class="ttc-hero-banner" id="home">
+<div class="ttc-hero-media">
+<img alt="Twin Towers Capital – two illuminated residential towers at night" class="ttc-hero-image" decoding="async" fetchpriority="high" src="images/twin-towers-hero-night.webp"/>
+</div>
+<div class="ttc-hero-content">
+<h1 class="ttc-brand-title">TWIN TOWERS CAPITAL</h1>
+<div class="ttc-brand-rule"></div>
+<p class="ttc-intro-copy" data-i18n="hero_subtitle">پڕۆژەیەکی نیشتەجێبوون و بازرگانیی مۆدێرن لە شاری سلێمانی؛ کۆکردنەوەی دیزاینی هاوچەرخ، ژینگەیەکی ئارام و خزمەتگوزارییەکانی ژیانی نوێ لە یەک شوێندا.</p>
+<div aria-label="Project highlights" class="ttc-facts">
+<div class="ttc-fact"><strong data-i18n="stat_1_num">٢</strong><span data-i18n="stat_1_label">تاوەری نیشتەجێبوون</span></div>
+<div class="ttc-fact"><strong data-i18n="stat_2_num">٤٠</strong><span data-i18n="stat_2_label">نهۆم بۆ هەر تاوەرێک</span></div>
+<div class="ttc-fact"><strong data-i18n="stat_3_num">٢.٥ ساڵ</strong><span data-i18n="stat_3_label">ماوەی ئامانجکراوی ڕادەستکردن</span></div>
+<div class="ttc-fact"><strong data-i18n="stat_4_num">ژینگەی تەواو</strong><span data-i18n="stat_4_label">نیشتەجێبوون، بازرگانی و شوێنی پشوودان</span></div>
+</div>
+<div class="ttc-hero-actions">
+<a class="px-7 py-4 rounded-2xl bg-gradient-to-l from-gold to-gold-dark text-obsidian font-extrabold text-sm sm:text-base shadow-xl hover:scale-[1.02] transition-all" data-i18n="hero_cta_primary" href="#contact">داواکردنی نرخ و حجزکردن</a>
+<a class="px-7 py-4 rounded-2xl bg-black/55 border border-white/40 hover:border-gold text-white font-bold text-sm sm:text-base transition-all" data-i18n="hero_cta_secondary" href="#units">بینینی یەکە و نەخشەکان</a>
+</div>
+</div>
+</section>
+<!-- INTERACTIVE 40-FLOOR TOWER STRUCTURE SECTION -->
+<section class="py-20 bg-charcoal/60 border-y border-white/5" id="structure">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-3xl mx-auto mb-14">
+<span class="text-gold text-xs sm:text-sm font-bold tracking-widest uppercase" data-i18n="struct_eyebrow">ئەندازیارییەکی بێوێنە</span>
+<h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2" data-i18n="struct_title">پێکهاتەی ٤٠ نهۆمی هەر تاوەرێک</h2>
+<p class="text-gray-400 text-sm sm:text-base mt-3" data-i18n="struct_desc">
+          کرتە لەسەر هەر بەشێکی تاوەرەکە بکە بۆ بینینی وردەکاریی نهۆمەکان لە ژێرزەوییەوە تا لوتکە.
+        </p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<!-- Interactive Tower Stack Selector -->
+<div class="lg:col-span-6 space-y-3">
+<!-- Tier 1: Top 2 Floors -->
+<button class="tier-btn w-full text-right p-5 rounded-2xl glass-maroon border-2 border-gold transition-all cursor-pointer flex items-center justify-between" id="btn-tier-penthouse" onclick="selectTier('penthouse')">
+<div class="flex items-center gap-4">
+<span class="w-12 h-12 rounded-xl bg-gold text-obsidian font-extrabold flex items-center justify-center text-lg shrink-0">٢</span>
+<div>
+<h3 class="text-lg font-bold text-gold" data-i18n="tier_1_title">٢ نهۆمی سەرەوە: پێنتهاوس و دوبلێکس</h3>
+<p class="text-xs sm:text-sm text-gray-300 mt-0.5" data-i18n="tier_1_sub">دیمەنی ٣٦٠ پلە بەسەر هەموو شاری سلێمانی و پارکی هەواری شار</p>
+</div>
+</div>
+<i class="fa-solid fa-crown text-gold text-xl"></i>
+</button>
+<!-- Tier 2: 32 Residential Floors -->
+<button class="tier-btn w-full text-right p-5 rounded-2xl glass-panel border border-white/10 hover:border-gold/50 transition-all cursor-pointer flex items-center justify-between" id="btn-tier-residential" onclick="selectTier('residential')">
+<div class="flex items-center gap-4">
+<span class="w-12 h-12 rounded-xl bg-maroon text-gold border border-gold/40 font-extrabold flex items-center justify-center text-lg shrink-0">٣٢</span>
+<div>
+<h3 class="text-lg font-bold text-white" data-i18n="tier_2_title">٣٢ نهۆم: یەکەی نیشتەجێبوون</h3>
+<p class="text-xs sm:text-sm text-gray-400 mt-0.5" data-i18n="tier_2_sub">٨ یەکە لە هەر نهۆمێکدا (٤ ڕووکن ١٦٨.٦م² + ٤ ناوەڕاست ١٣٨م²)</p>
+</div>
+</div>
+<i class="fa-solid fa-house-chimney text-gold/80 text-xl"></i>
+</button>
+<!-- Tier 3: 2 Mall Floors -->
+<button class="tier-btn w-full text-right p-5 rounded-2xl glass-panel border border-white/10 hover:border-gold/50 transition-all cursor-pointer flex items-center justify-between" id="btn-tier-mall" onclick="selectTier('mall')">
+<div class="flex items-center gap-4">
+<span class="w-12 h-12 rounded-xl bg-maroon text-gold border border-gold/40 font-extrabold flex items-center justify-center text-lg shrink-0">٢</span>
+<div>
+<h3 class="text-lg font-bold text-white" data-i18n="tier_3_title">٢ نهۆم: مۆڵ و بازاڕی مۆدێرن</h3>
+<p class="text-xs sm:text-sm text-gray-400 mt-0.5" data-i18n="tier_3_sub">براندە جیهانییەکان، کافتریا، ڕێستۆرانت و سەنتەری بازاڕکردن</p>
+</div>
+</div>
+<i class="fa-solid fa-bag-shopping text-gold/80 text-xl"></i>
+</button>
+<!-- Tier 4: 4 Underground Parking Floors -->
+<button class="tier-btn w-full text-right p-5 rounded-2xl glass-panel border border-white/10 hover:border-gold/50 transition-all cursor-pointer flex items-center justify-between" id="btn-tier-parking" onclick="selectTier('parking')">
+<div class="flex items-center gap-4">
+<span class="w-12 h-12 rounded-xl bg-maroon text-gold border border-gold/40 font-extrabold flex items-center justify-center text-lg shrink-0">٤</span>
+<div>
+<h3 class="text-lg font-bold text-white" data-i18n="tier_4_title">٤ نهۆمی ژێرزەوی: گەراجی دەفن</h3>
+<p class="text-xs sm:text-sm text-gray-400 mt-0.5" data-i18n="tier_4_sub">پارکی ئۆتۆمبێلی داخراو و پارێزراو بە سیستەمی سیکیوریتی زیرەک</p>
+</div>
+</div>
+<i class="fa-solid fa-car text-gold/80 text-xl"></i>
+</button>
+</div>
+<!-- Dynamic Tier Details Card -->
+<div class="lg:col-span-6">
+<div class="glass-panel rounded-3xl p-7 sm:p-9 border border-gold/30 shadow-2xl min-h-[340px] flex flex-col justify-between" id="tierDetailBox">
+<div>
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-maroon text-gold text-xs font-bold mb-4" id="tierDetailBadge">
+                نهۆمی ٣٩ - ٤٠
+              </div>
+<h3 class="text-2xl sm:text-3xl font-extrabold text-gold mb-4" id="tierDetailTitle">
+                پێنتهاوس و دوبلێکسی شاهانە
+              </h3>
+<p class="text-gray-300 leading-relaxed text-sm sm:text-base mb-6" id="tierDetailDesc">
+                دوو نهۆمی لوتکەی هەر تاوەرێک تەرخانکراون بۆ شوقەی پێنتهاوس و دوبلێکسی زۆر فراوان بە سەقفی بەرز، باڵکۆنی پانۆراما و دیمەنی ڕاستەوخۆ بەسەر پارکی هەواری شار و شاری سلێمانیدا.
+              </p>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-5 border-t border-white/10" id="tierDetailSpecs">
+<div class="bg-obsidian/60 p-3.5 rounded-xl border border-white/5">
+<span class="text-xs text-gray-400 block" data-i18n="spec_count">ژمارەی نهۆم</span>
+<span class="text-base font-bold text-white" id="tierSpec1">٢ نهۆمی سەرەوە</span>
+</div>
+<div class="bg-obsidian/60 p-3.5 rounded-xl border border-white/5">
+<span class="text-xs text-gray-400 block" data-i18n="spec_feature">تایبەتمەندی</span>
+<span class="text-base font-bold text-gold" id="tierSpec2">دیمەنی پانۆرامای VIP</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- UNITS & INTERACTIVE FLOOR PLAN SELECTOR SECTION -->
+<section class="py-20 bg-charcoal/80 border-y border-gold/15" id="units">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-3xl mx-auto mb-12">
+<span class="text-gold text-xs sm:text-sm font-bold tracking-widest uppercase" data-i18n="units_eyebrow">٨ یەکە لە هەر نهۆمێکدا</span>
+<h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2" data-i18n="units_title">جۆری یەکەکان و نەخشەی ئەندازیاری</h2>
+<p class="text-gray-400 text-sm sm:text-base mt-3" data-i18n="units_desc">
+          هەر نهۆمێکی نیشتەجێبوون لە ٨ شوقەی لوکس پێکدێت: ٤ یەکەی ڕووکن و ٤ یەکەی ناوەڕاست. جۆرێک هەڵبژێرە بۆ بینینی نەخشە و وردەکارییەکان.
+        </p>
+</div>
+<!-- Unit Type Switcher Tabs -->
+<div class="flex flex-wrap justify-center gap-4 mb-10">
+<button class="px-6 py-4 rounded-2xl bg-maroon border-2 border-gold text-gold font-extrabold text-sm sm:text-base shadow-lg transition-all cursor-pointer flex items-center gap-3" data-i18n="unit_a_tab" id="tab-unit-A" onclick="switchUnitType('A')">
+<span data-i18n="unit_a_tab">شوقەی ڕووکن — ١٦٨.٦ م² (٣ نوستن)</span>
+</button>
+<button class="px-6 py-4 rounded-2xl glass-panel border border-white/15 hover:border-gold/50 text-gray-200 font-bold text-sm sm:text-base transition-all cursor-pointer flex items-center gap-3" data-i18n="unit_b_tab" id="tab-unit-B" onclick="switchUnitType('B')">
+<span data-i18n="unit_b_tab">شوقەی ناوەڕاست — ١٣٨ م² (٢ نوستن)</span>
+</button>
+</div>
+<!-- Unit Display Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+<!-- Left/Right Specs Card -->
+<div class="lg:col-span-5 glass-panel rounded-3xl p-7 sm:p-8 border border-gold/30 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="px-3.5 py-1.5 rounded-xl bg-maroon text-gold text-xs font-bold border border-gold/40" id="unitBadge">٤ یەکە لە هەر نهۆمێکدا (ڕووکن)</span>
+<span aria-hidden="true" class="hidden" id="unitCode"></span>
+</div>
+<h3 class="text-2xl sm:text-3xl font-extrabold text-white mb-2" id="unitTitle">
+              شوقەی ڕووکنی پانۆراما (٣ ژووری نوستن)
+            </h3>
+<p class="text-gold-light text-sm mb-6" id="unitSubtitle">
+              باڵکۆنی فراوانی شێوە L بە دیمەنی کراوە
+            </p>
+<!-- Specs List -->
+<div class="space-y-3.5 text-sm sm:text-base">
+<div class="flex items-center justify-between p-3.5 rounded-xl bg-obsidian/70 border border-white/5">
+<span class="text-gray-400" data-i18n="spec_gross_area">ڕووبەری گشتی (Gross Area)</span>
+<span class="font-extrabold text-gold text-lg" id="unitGrossArea">١٦٨.٦ م²</span>
+</div>
+<div class="flex items-center justify-between p-3.5 rounded-xl bg-obsidian/70 border border-white/5">
+<span class="text-gray-400" data-i18n="spec_net_area">ڕووبەری صافی / تایبەتمەندی</span>
+<span class="font-bold text-white" id="unitNetArea">باڵکۆنی شێوە L</span>
+</div>
+<div class="flex items-center justify-between p-3.5 rounded-xl bg-obsidian/70 border border-white/5">
+<span class="text-gray-400" data-i18n="spec_bedrooms">ژووری نوستن</span>
+<span class="font-bold text-white" id="unitBedrooms">٣ ژووری نوستن (١ ماستەر)</span>
+</div>
+<div class="flex items-center justify-between p-3.5 rounded-xl bg-obsidian/70 border border-white/5">
+<span class="text-gray-400" data-i18n="spec_per_floor">ژمارە لە هەر نهۆمێکدا</span>
+<span class="font-bold text-white" id="unitPerFloor">٤ شوقەی ڕووکن</span>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-white/10">
+<button class="w-full py-4 rounded-2xl bg-gradient-to-l from-gold to-gold-dark text-obsidian font-extrabold text-sm sm:text-base shadow-lg hover:opacity-95 transition-all cursor-pointer flex items-center justify-center gap-2" data-i18n="unit_inquire_btn" onclick="inquireUnit()">
+<i class="fa-solid fa-file-signature"></i>
+<span data-i18n="unit_inquire_btn">داواکردنی نرخ بۆ ئەم جۆرە شوقەیە</span>
+</button>
+</div>
+</div>
+<!-- Architectural Blueprint SVG Viewer -->
+<div class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 border border-gold/25 flex flex-col justify-between">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+<span class="text-sm font-bold text-gold flex items-center gap-2" data-i18n="blueprint_title">
+<i class="fa-solid fa-compass-drafting"></i>
+<span data-i18n="blueprint_title">نەخشەی ئەندازیاری یەکەکە (Architectural Floor Plan)</span>
+</span>
+<span class="text-xs text-gray-400" id="blueprintScale">Scale 1:100 • High Quality Finish</span>
+</div>
+<!-- Dynamic Architectural SVG Container -->
+<div class="w-full bg-[#12151c] rounded-2xl border border-white/10 p-4 flex items-center justify-center min-h-[340px]" id="blueprintContainer">
+<!-- Populated by JS with crisp SVG Floor Plan for Type A or Type B -->
+</div>
+<!-- Interactive Floor Plate Map (8 Units Layout per Floor) -->
+<div class="mt-5 pt-4 border-t border-white/10">
+<div class="flex items-center justify-between text-xs text-gray-400 mb-2.5">
+<span data-i18n="floorplate_label">دابەشبوونی ٨ یەکەکە لە هەر نهۆمێکدا (کرتە بکە بۆ گۆڕین):</span>
+<span class="text-gold font-semibold" data-i18n="floorplate_legend">ڕووکن: ١٦٨.٦م² | ناوەڕاست: ١٣٨م²</span>
+</div>
+<div class="grid grid-cols-4 gap-2 text-center text-xs font-bold">
+<button class="p-2 rounded-lg bg-maroon/80 border border-gold/50 text-gold hover:bg-maroon cursor-pointer" onclick="switchUnitType('A')">Corner · 168.6m²</button>
+<button class="p-2 rounded-lg bg-obsidian border border-white/15 text-gray-300 hover:border-gold cursor-pointer" onclick="switchUnitType('B')">Middle · 138m²</button>
+<button class="p-2 rounded-lg bg-obsidian border border-white/15 text-gray-300 hover:border-gold cursor-pointer" onclick="switchUnitType('B')">Middle · 138m²</button>
+<button class="p-2 rounded-lg bg-maroon/80 border border-gold/50 text-gold hover:bg-maroon cursor-pointer" onclick="switchUnitType('A')">Corner · 168.6m²</button>
+<button class="p-2 rounded-lg bg-maroon/80 border border-gold/50 text-gold hover:bg-maroon cursor-pointer" onclick="switchUnitType('A')">Corner · 168.6m²</button>
+<button class="p-2 rounded-lg bg-obsidian border border-white/15 text-gray-300 hover:border-gold cursor-pointer" onclick="switchUnitType('B')">Middle · 138m²</button>
+<button class="p-2 rounded-lg bg-obsidian border border-white/15 text-gray-300 hover:border-gold cursor-pointer" onclick="switchUnitType('B')">Middle · 138m²</button>
+<button class="p-2 rounded-lg bg-maroon/80 border border-gold/50 text-gold hover:bg-maroon cursor-pointer" onclick="switchUnitType('A')">Corner · 168.6m²</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- LUXURY AMENITIES SECTION -->
+<section class="py-20" id="amenities">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-3xl mx-auto mb-14">
+<span class="text-gold text-xs sm:text-sm font-bold tracking-widest uppercase" data-i18n="amen_eyebrow">ژیانێکی تەواو و بێ کەموکوڕی</span>
+<h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2" data-i18n="amen_title">خزمەتگوزارییە شاهانەکانی پڕۆژە</h2>
+<p class="text-gray-400 text-sm sm:text-base mt-3" data-i18n="amen_desc">
+          هەموو پێداویستییەکانی خێزان، پەروەردە، وەرزش و بازاڕکردن لەناو خودی پڕۆژەکەدا بەردەستن.
+        </p>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+<!-- 1. Mall & Market -->
+<div class="glass-panel p-6 rounded-2xl border border-white/10 hover:border-gold/50 transition-all group">
+<div class="w-12 h-12 rounded-xl bg-maroon/70 text-gold flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+<i class="fa-solid fa-store"></i>
+</div>
+<h3 class="text-base sm:text-lg font-bold text-white mb-1" data-i18n="am_1_t">مۆڵ و بازاڕ</h3>
+<p class="text-xs sm:text-sm text-gray-400" data-i18n="am_1_d">٢ نهۆم مۆڵ و مارکێتی مۆدێرن لەناو تاوەرەکاندا</p>
+</div>
+<!-- 2. Swimming Pool -->
+<div class="glass-panel p-6 rounded-2xl border border-white/10 hover:border-gold/50 transition-all group">
+<div class="w-12 h-12 rounded-xl bg-maroon/70 text-gold flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+<i class="fa-solid fa-person-swimming"></i>
+</div>
+<h3 class="text-base sm:text-lg font-bold text-white mb-1" data-i18n="am_2_t">مەلەوانگەی داخراو</h3>
+<p class="text-xs sm:text-sm text-gray-400" data-i18n="am_2_d">مەلەوانگەی ستاندارد بۆ پیاوان و خانمان</p>
+</div>
+<!-- 3. Fitness Gym -->
+<div class="glass-panel p-6 rounded-2xl border border-white/10 hover:border-gold/50 transition-all group">
+<div class="w-12 h-12 rounded-xl bg-maroon/70 text-gold flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+<i class="fa-solid fa-dumbbell"></i>
+</div>
+<h3 class="text-base sm:text-lg font-bold text-white mb-1" data-i18n="am_3_t">هۆڵی لەشجوانی (Gym)</h3>
+<p class="text-xs sm:text-sm text-gray-400" data-i18n="am_3_d">نوێترین ئامێرە وەرزشییە جیهانییەکان</p>
+</div>
+<!-- 4. 24/7 Security -->
+<div class="glass-panel p-6 rounded-2xl border border-white/10 hover:border-gold/50 transition-all group">
+<div class="w-12 h-12 rounded-xl bg-maroon/70 text-gold flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+<i class="fa-solid fa-shield-halved"></i>
+</div>
+<h3 class="text-base sm:text-lg font-bold text-white mb-1" data-i18n="am_4_t">سیکیوریتی ٢٤ کاتژمێری</h3>
+<p class="text-xs sm:text-sm text-gray-400" data-i18n="am_4_d">چاودێری کامێرا و پاسەوانی بەردەوام</p>
+</div>
+<!-- 5. School -->
+<div class="glass-panel p-6 rounded-2xl border border-white/10 hover:border-gold/50 transition-all group">
+<div class="w-12 h-12 rounded-xl bg-maroon/70 text-gold flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+<i class="fa-solid fa-graduation-cap"></i>
+</div>
+<h3 class="text-base sm:text-lg font-bold text-white mb-1" data-i18n="am_5_t">قوتابخانە (مەکتەب)</h3>
+<p class="text-xs sm:text-sm text-gray-400" data-i18n="am_5_d">قوتابخانەی نموونەیی لەناو سنووری پڕۆژەکە</p>
+</div>
+<!-- 6. Kindergarten & Nursery -->
+<div class="glass-panel p-6 rounded-2xl border border-white/10 hover:border-gold/50 transition-all group">
+<div class="w-12 h-12 rounded-xl bg-maroon/70 text-gold flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+<i class="fa-solid fa-child-reaching"></i>
+</div>
+<h3 class="text-base sm:text-lg font-bold text-white mb-1" data-i18n="am_6_t">ڕەوزە و حەزانە</h3>
+<p class="text-xs sm:text-sm text-gray-400" data-i18n="am_6_d">باخچەی ساوایان و دایەنگەی سەلامەت بۆ منداڵان</p>
+</div>
+<!-- 7. Laundry Service -->
+<div class="glass-panel p-6 rounded-2xl border border-white/10 hover:border-gold/50 transition-all group">
+<div class="w-12 h-12 rounded-xl bg-maroon/70 text-gold flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+<i class="fa-solid fa-shirt"></i>
+</div>
+<h3 class="text-base sm:text-lg font-bold text-white mb-1" data-i18n="am_7_t">خزمەتگوزاری غەسل</h3>
+<p class="text-xs sm:text-sm text-gray-400" data-i18n="am_7_d">شۆردن و ئوتوکردنی جلوبەرگ بە کوالێتی بەرز</p>
+</div>
+<!-- 8. Sports Courts & Underground Garage -->
+<div class="glass-panel p-6 rounded-2xl border border-white/10 hover:border-gold/50 transition-all group">
+<div class="w-12 h-12 rounded-xl bg-maroon/70 text-gold flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+<i class="fa-solid fa-futbol"></i>
+</div>
+<h3 class="text-base sm:text-lg font-bold text-white mb-1" data-i18n="am_8_t">یاریگا و گەراجی دەفن</h3>
+<p class="text-xs sm:text-sm text-gray-400" data-i18n="am_8_d">یاریگای تۆپی پێ و باسکە + ٤ نهۆم گەراجی ژێرزەوی</p>
+</div>
+</div>
+</div>
+</section>
+<!-- CONTACT & BOOKING SECTION -->
+<section class="py-20 bg-gradient-to-b from-charcoal to-obsidian border-t border-gold/20" id="contact">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+<!-- Left Info Column -->
+<div class="lg:col-span-5 space-y-6">
+<span class="text-gold text-xs sm:text-sm font-bold tracking-widest uppercase" data-i18n="contact_eyebrow">پەیوەندیمان پێوە بکە</span>
+<h2 class="text-2xl sm:text-4xl font-extrabold text-white" data-i18n="contact_title">ئێستا یەکەی خۆت لە توین تاوەرز حجز بکە</h2>
+<p class="text-gray-300 text-sm sm:text-base leading-relaxed" data-i18n="contact_desc">
+            تیمی فرۆشتنی ئێمە ئامادەن بۆ وەڵامدانەوەی هەموو پرسیارەکانتان دەربارەی نرخەکان، شێوازی قیست و ڕادەستکردنی کلیل لە ماوەی ٢ ساڵ و نیودا.
+          </p>
+<div class="space-y-4 pt-2">
+<div class="flex items-start gap-4 p-4 rounded-2xl glass-panel">
+<div class="w-11 h-11 rounded-xl bg-maroon text-gold flex items-center justify-center shrink-0">
+<i class="fa-solid fa-location-dot"></i>
+</div>
+<div>
+<h4 class="font-bold text-white text-sm" data-i18n="loc_label">ناونیشانی پڕۆژە</h4>
+<p class="text-gray-300 text-xs sm:text-sm mt-1" data-i18n="loc_val">سلێمانی - شەقامی ١١٠ مەتری، بەرامبەر پارکی هەواری شار</p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-4 rounded-2xl glass-panel">
+<div class="w-11 h-11 rounded-xl bg-maroon text-gold flex items-center justify-center shrink-0">
+<i class="fa-solid fa-clock"></i>
+</div>
+<div>
+<h4 class="font-bold text-white text-sm" data-i18n="time_label">کاتی ڕادەستکردن</h4>
+<p class="text-gold font-bold text-xs sm:text-sm mt-1" data-i18n="time_val">٢ ساڵ و نیو (٣٠ مانگ)</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Interactive Form -->
+<div class="lg:col-span-7">
+<form class="glass-panel rounded-3xl p-7 sm:p-10 border border-gold/30 shadow-2xl space-y-5" id="bookingForm">
+<h3 class="text-xl sm:text-2xl font-bold text-gold mb-2" data-i18n="form_title">فۆڕمی داواکردنی زانیاری و نرخ</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+<div>
+<label class="block text-xs sm:text-sm font-semibold text-gray-300 mb-2" data-i18n="form_name">ناوی تەواو *</label>
+<input class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold focus:outline-none text-white text-sm" id="fullName" placeholder="ناوی سیانی بنووسە..." required="" type="text"/>
+</div>
+</div>
+<div>
+<label class="block text-xs sm:text-sm font-semibold text-gray-300 mb-2" data-i18n="form_unit_type">جۆری یەکەی دڵخواز</label>
+<select class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold focus:outline-none text-white text-sm" id="unitSelect">
+<option data-i18n="opt_type_a" value="Corner - 168.6m²">شوقەی ڕووکن — ١٦٨.٦ م² (٣ ژووری نوستن)</option>
+<option data-i18n="opt_type_b" value="Middle - 138m²">شوقەی ناوەڕاست — ١٣٨ م² (٢ ژووری نوستن)</option>
+<option data-i18n="opt_penthouse" value="Penthouse / Duplex">پێنتهاوس یان دوبلێکس (٢ نهۆمی سەرەوە)</option>
+<option data-i18n="opt_mall" value="Mall / Commercial">دوکان و یەکەی بازرگانی لە مۆڵ</option>
+</select>
+</div>
+<div>
+<label class="block text-xs sm:text-sm font-semibold text-gray-300 mb-2" data-i18n="form_notes">تێبینی یان پرسیار (ئارەزوومەندانە)</label>
+<textarea class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 focus:border-gold focus:outline-none text-white text-sm" id="notes" rows="3"></textarea>
+</div>
+<button class="w-full py-4 rounded-2xl bg-gradient-to-l from-gold to-gold-dark text-obsidian font-extrabold text-base shadow-xl shadow-gold/20 hover:scale-[1.01] transition-all cursor-pointer flex items-center justify-center gap-2" data-i18n="form_submit" type="submit">
+<i class="fa-solid fa-paper-plane"></i>
+<span data-i18n="form_submit">ناردنی داواکاری</span>
+</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+<!-- FOOTER -->
+<footer class="bg-obsidian border-t border-white/10 py-10">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-maroon border border-gold/40 flex items-center justify-center text-gold font-bold">TT</div>
+<span class="text-sm font-bold text-gold">TWIN TOWERS CAPITAL</span>
+</div>
+<p class="text-xs text-gray-400 text-center" data-i18n="footer_copy">
+        © ٢٠٢٦ پڕۆژەی توین تاوەرز کاپیتاڵ - سلێمانی. هەموو مافەکان پارێزراون.
+      </p>
+</div>
+</footer>
+<!-- Custom Confirmation Modal (Replaces alert()) -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4" id="successModal">
+<div class="glass-maroon rounded-3xl max-w-md w-full p-8 text-center border-2 border-gold shadow-2xl transform transition-all">
+<div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gold text-obsidian flex items-center justify-center text-3xl">
+<i class="fa-solid fa-check"></i>
+</div>
+<h3 class="text-2xl font-extrabold text-gold mb-2" data-i18n="modal_title">داواکارییەکەت بە سەرکەوتوویی نێردرا!</h3>
+<p class="text-gray-200 text-sm leading-relaxed mb-6" id="modalMessage">
+        سوپاس بۆ پەیوەندیکردنت بە پڕۆژەی توین تاوەرز کاپیتاڵ. لە ماوەیەکی کورتدا تیمی فرۆشتن پەیوەندیت پێوە دەکەن.
+      </p>
+<button class="w-full py-3.5 rounded-xl bg-gold text-obsidian font-extrabold text-sm cursor-pointer" data-i18n="modal_close" onclick="closeModal()">
+<span data-i18n="modal_close">باشە، سوپاس</span>
+</button>
+</div>
+</div>
+<!-- JAVASCRIPT LOGIC: Bilingual Dictionary, Interactive Tower & Blueprints -->
+<script>
+    let currentLang = localStorage.getItem('ttc_lang') || 'ku';
+    let currentTier = 'penthouse';
+    let currentUnitType = 'A';
+
+    // Complete Kurdish (Sorani) & Arabic Translations
+    const translations = {
+      ku: {
+        nav_overview: "دەربارەی پڕۆژە",
+        nav_structure: "پێکهاتەی تاوەرەکان",
+        nav_views: "دوو دیمەنەکە",
+        nav_units: "یەکە و نەخشەکان",
+        nav_amenities: "خزمەتگوزارییەکان",
+        nav_gallery: "گەلەری",
+        gallery_desc: "وێنەکانی پڕۆژەکە ببینە",
+        gallery_empty: "بەم زووانە وێنەکان زیاد دەکرێن.",
+        nav_contact: "پەیوەندی",
+        nav_book: "حجزکردن",
+        hero_badge: "ڕادەستکردنی کلیل لە ماوەی ٢ ساڵ و نیودا",
+        hero_title_1: "شکۆی نیشتەجێبوون لە",
+        hero_title_2: "توین تاوەرز کاپیتاڵ",
+        hero_subtitle: "پڕۆژەیەکی نیشتەجێبوون و بازرگانی ناوازە بە کوالێتی بەرزی جیهانی (Luxury High Quality) لە سلێمانی، بە دیمەنێکی ئەفسوناوی بەرامبەر ٤,٠٠٠ دۆنم پارکی هەواری شار و ١٣,٥٠٠ مەتر سەوزایی تایبەت.",
+        hero_location: "سلێمانی - شەقامی ١١٠ مەتری، بەرامبەر پارکی هەواری شار",
+        hero_cta_primary: "داواکردنی نرخ و حجزکردن",
+        hero_cta_secondary: "بینینی یەکە و نەخشەکان",
+        hero_card_tag: "پڕۆژەی VIP",
+        hero_img_caption_1: "دیزاینی مۆدێرن بە ڕووناکی شەوانە",
+        stat_1_num: "٢ تاوەر",
+        stat_1_label: "تاوەری نیشتەجێبوونی ناوازە",
+        stat_2_num: "٤٠ نهۆم",
+        stat_2_label: "بەرزیی هەر تاوەرێک",
+        stat_3_num: "٤,٠٠٠ دۆنم",
+        stat_3_label: "دیمەنی پارکی هەواری شار",
+        stat_4_num: "١٣,٥٠٠ م²",
+        stat_4_label: "ڕووبەری سەوزایی تایبەت",
+        struct_eyebrow: "ئەندازیارییەکی بێوێنە",
+        struct_title: "پێکهاتەی ٤٠ نهۆمی هەر تاوەرێک",
+        struct_desc: "کرتە لەسەر هەر بەشێکی تاوەرەکە بکە بۆ بینینی وردەکاریی نهۆمەکان لە ژێرزەوییەوە تا لوتکە.",
+        tier_1_title: "٢ نهۆمی سەرەوە: پێنتهاوس و دوبلێکس",
+        tier_1_sub: "دیمەنی ٣٦٠ پلە بەسەر هەموو شاری سلێمانی و پارکی هەواری شار",
+        tier_2_title: "٣٢ نهۆم: یەکەی نیشتەجێبوون",
+        tier_2_sub: "٨ یەکە لە هەر نهۆمێکدا (٤ ڕووکن ١٦٨.٦م² + ٤ ناوەڕاست ١٣٨م²)",
+        tier_3_title: "٢ نهۆم: مۆڵ و بازاڕی مۆدێرن",
+        tier_3_sub: "براندە جیهانییەکان، کافتریا، ڕێستۆرانت و سەنتەری بازاڕکردن",
+        tier_4_title: "٤ نهۆمی ژێرزەوی: گەراجی دەفن",
+        tier_4_sub: "پارکی ئۆتۆمبێلی داخراو و پارێزراو بە سیستەمی سیکیوریتی زیرەک",
+        spec_count: "ژمارەی نهۆم",
+        spec_feature: "تایبەتمەندی",
+        views_eyebrow: "سروشت و شارستانیەت",
+        views_title: "دوو دیمەنی (View) ناوازە و بێهاوتا",
+        views_desc: "هەموو شوقەکانی توین تاوەرز کاپیتاڵ سوودمەندن لە هەوای پاک و دیمەنی سەوزایی لە هەردوو ڕووەوە.",
+        view_1_badge: "ڕووی یەکەم (Front View)",
+        donum: "دۆنم",
+        view_1_title: "دیمەنی پارکی گەشتیاری هەواری شار",
+        view_1_desc: "ڕووە سەرەکییەکەی تاوەرەکان ڕاستەوخۆ دەکەوێتە سەر شەقامی ١١٠ مەتری بەرامبەر پارکی هەواری شار کە یەکێکە لە گەورەترین پارکە گەشتیارییەکانی عێراق و کوردستان بە ڕووبەری ٤,٠٠٠ دۆنم.",
+        view_2_badge: "ڕووی دووەم (Garden View)",
+        view_2_title: "سەوزایی تایبەت، نافورە و یاریگاکان",
+        view_2_desc: "ڕووەکەی تری پڕۆژەکە دەکەوێتە سەر ١٣,٥٠٠ مەتر دووجا سەوزایی، باخچەی ناوازە، نافورەی مۆدێرن، ڕێڕەوی پیاسەکردن و یاریگای تۆپی پێ و باسکە بۆ دانیشتووان.",
+        units_eyebrow: "٨ یەکە لە هەر نهۆمێکدا",
+        units_title: "جۆری یەکەکان و نەخشەی ئەندازیاری",
+        units_desc: "هەر نهۆمێکی نیشتەجێبوون لە ٨ شوقەی لوکس پێکدێت: ٤ یەکەی ڕووکن و ٤ یەکەی ناوەڕاست. جۆرێک هەڵبژێرە بۆ بینینی نەخشە و وردەکارییەکان.",
+        unit_a_tab: "شوقەی ڕووکن — ١٦٨.٦ م² (٣ نوستن)",
+        unit_b_tab: "شوقەی ناوەڕاست — ١٣٨ م² (٢ نوستن)",
+        spec_gross_area: "ڕووبەری گشتی (Gross Area)",
+        spec_net_area: "ڕووبەری صافی / تایبەتمەندی",
+        spec_bedrooms: "ژووری نوستن",
+        spec_per_floor: "ژمارە لە هەر نهۆمێکدا",
+        unit_inquire_btn: "داواکردنی نرخ بۆ ئەم جۆرە شوقەیە",
+        blueprint_title: "نەخشەی ئەندازیاری یەکەکە (Architectural Floor Plan)",
+        floorplate_label: "دابەشبوونی ٨ یەکەکە لە هەر نهۆمێکدا (کرتە بکە بۆ گۆڕین):",
+        floorplate_legend: "ڕووکن: ١٦٨.٦م² | ناوەڕاست: ١٣٨م²",
+        amen_eyebrow: "ژیانێکی تەواو و بێ کەموکوڕی",
+        amen_title: "خزمەتگوزارییە شاهانەکانی پڕۆژە",
+        amen_desc: "هەموو پێداویستییەکانی خێزان، پەروەردە، وەرزش و بازاڕکردن لەناو خودی پڕۆژەکەدا بەردەستن.",
+        am_1_t: "مۆڵ و بازاڕ",
+        am_1_d: "٢ نهۆم مۆڵ و مارکێتی مۆدێرن لەناو تاوەرەکاندا",
+        am_2_t: "مەلەوانگەی داخراو",
+        am_2_d: "مەلەوانگەی ستاندارد بۆ پیاوان و خانمان",
+        am_3_t: "هۆڵی لەشجوانی (Gym)",
+        am_3_d: "نوێترین ئامێرە وەرزشییە جیهانییەکان",
+        am_4_t: "سیکیوریتی ٢٤ کاتژمێری",
+        am_4_d: "چاودێری کامێرا و پاسەوانی بەردەوام",
+        am_5_t: "قوتابخانە (مەکتەب)",
+        am_5_d: "قوتابخانەی نموونەیی لەناو سنووری پڕۆژەکە",
+        am_6_t: "ڕەوزە و حەزانە",
+        am_6_d: "باخچەی ساوایان و دایەنگەی سەلامەت بۆ منداڵان",
+        am_7_t: "خزمەتگوزاری غەسل",
+        am_7_d: "شۆردن و ئوتوکردنی جلوبەرگ بە کوالێتی بەرز",
+        am_8_t: "یاریگا و گەراجی دەفن",
+        am_8_d: "یاریگای تۆپی پێ و باسکە + ٤ نهۆم گەراجی ژێرزەوی",
+        contact_eyebrow: "پەیوەندیمان پێوە بکە",
+        contact_title: "ئێستا یەکەی خۆت لە توین تاوەرز حجز بکە",
+        contact_desc: "تیمی فرۆشتنی ئێمە ئامادەن بۆ وەڵامدانەوەی هەموو پرسیارەکانتان دەربارەی نرخەکان، شێوازی قیست و ڕادەستکردنی کلیل لە ماوەی ٢ ساڵ و نیودا.",
+        loc_label: "ناونیشانی پڕۆژە",
+        loc_val: "سلێمانی - شەقامی ١١٠ مەتری، بەرامبەر پارکی هەواری شار",
+        time_label: "کاتی ڕادەستکردن",
+        time_val: "٢ ساڵ و نیو (٣٠ مانگ)",
+        form_title: "فۆڕمی داواکردنی زانیاری و نرخ",
+        form_name: "ناوی تەواو *",
+        form_phone: "ژمارە تەلەفۆن (واتسئەپ) *",
+        form_unit_type: "جۆری یەکەی دڵخواز",
+        opt_type_a: "شوقەی ڕووکن — ١٦٨.٦ م² (٣ ژووری نوستن)",
+        opt_type_b: "شوقەی ناوەڕاست — ١٣٨ م² (٢ ژووری نوستن)",
+        opt_penthouse: "پێنتهاوس یان دوبلێکس (٢ نهۆمی سەرەوە)",
+        opt_mall: "دوکان و یەکەی بازرگانی لە مۆڵ",
+        form_notes: "تێبینی یان پرسیار (ئارەزوومەندانە)",
+        form_submit: "ناردنی داواکاری",
+        footer_copy: "© ٢٠٢٦ پڕۆژەی توین تاوەرز کاپیتاڵ - سلێمانی. هەموو مافەکان پارێزراون.",
+        modal_title: "داواکارییەکەت بە سەرکەوتوویی نێردرا!",
+        modal_close: "باشە، سوپاس"
+      },
+      ar: {
+        nav_overview: "عن المشروع",
+        nav_structure: "هيكلية الأبراج",
+        nav_views: "الإطلالتان",
+        nav_units: "الوحدات والمخططات",
+        nav_amenities: "المرافق والخدمات",
+        nav_gallery: "معرض الصور",
+        gallery_desc: "استكشف صور المشروع",
+        gallery_empty: "ستتم إضافة الصور قريباً.",
+        nav_contact: "تواصل معنا",
+        nav_book: "احجز الآن",
+        hero_badge: "تسليم المفاتيح خلال سنتين ونصف فقط",
+        hero_title_1: "فخامة السكن العصري في",
+        hero_title_2: "توين تاورز كابيتال",
+        hero_subtitle: "مشروع سكني وتجاري فائق الفخامة (Luxury High Quality) في السليمانية، يتمتع بإطلالة ساحرة مباشرة على منتزه هواري شار بمساحة ٤,٠٠٠ دونم و١٣,٥٠٠ متر مربع من المساحات الخضراء الخاصة.",
+        hero_location: "السليمانية - شارع الـ ١١٠ متر، مقابل منتزه هواري شار",
+        hero_cta_primary: "اطلب الأسعار والحجز",
+        hero_cta_secondary: "استكشف الوحدات والمخططات",
+        hero_card_tag: "مشروع VIP",
+        hero_img_caption_1: "تصميم معماري حديث بإضاءة ليلية ساحرة",
+        stat_1_num: "٢ برجان",
+        stat_1_label: "أبراج سكنية فاخرة",
+        stat_2_num: "٤٠ طابقاً",
+        stat_2_label: "ارتفاع كل برج",
+        stat_3_num: "٤,٠٠٠ دونم",
+        stat_3_label: "إطلالة منتزه هواري شار",
+        stat_4_num: "١٣,٥٠٠ م²",
+        stat_4_label: "مساحات خضراء خاصة",
+        struct_eyebrow: "هندسة معمارية متكاملة",
+        struct_title: "توزيع الـ ٤٠ طابقاً في كل برج",
+        struct_desc: "اضغط على أي قسم من البرج لاستعراض تفاصيل الطوابق من تحت الأرض وحتى القمة.",
+        tier_1_title: "أعلى طابقين: بنتهاوس ودوبلكس",
+        tier_1_sub: "إطلالة بانورامية ٣٦٠ درجة على مدينة السليمانية ومنتزه هواري شار",
+        tier_2_title: "٣٢ طابقاً: وحدات سكنية فاخرة",
+        tier_2_sub: "٨ شقق في كل طابق (٤ ركنية ١٦٨.٦م² + ٤ وسطية ١٣٨م²)",
+        tier_3_title: "طابقان: مول وسوق تجاري حديث",
+        tier_3_sub: "أرقى العلامات التجارية، مطاعم، كافيهات ومركز تسوق متكامل",
+        tier_4_title: "٤ طوابق تحت الأرض: كراج سيارات",
+        tier_4_sub: "مواقف سيارات مغلقة ومؤمنة بالكامل بنظام حماية ذكي",
+        spec_count: "عدد الطوابق",
+        spec_feature: "الميزة الرئيسية",
+        views_eyebrow: "الطبيعة والحداثة",
+        views_title: "إطلالتان ساحرتان بلا مثيل",
+        views_desc: "تتمتع جميع شقق توين تاورز كابيتال بالهواء النقي والإطلالات الخضراء المفتوحة من كلا الجانبين.",
+        view_1_badge: "الواجهة الأمامية (Front View)",
+        donum: "دونم",
+        view_1_title: "إطلالة منتزه هواري شار السياحي",
+        view_1_desc: "تطل الواجهة الرئيسية للأبراج مباشرة على شارع الـ ١١٠ متر أمام منتزه هواري شار الذي يعد من أكبر المنتزهات السياحية بمساحة ٤,٠٠٠ دونم.",
+        view_2_badge: "الواجهة الخلفية (Garden View)",
+        view_2_title: "حدائق خاصة، نوافير وملاعب رياضية",
+        view_2_desc: "تطل الواجهة الثانية للمشروع على ١٣,٥٠٠ متر مربع من المساحات الخضراء، النوافير الراقصة، ممرات المشي وملاعب كرة القدم والسلة.",
+        units_eyebrow: "٨ وحدات في كل طابق",
+        units_title: "أنواع الوحدات والمخططات الهندسية",
+        units_desc: "يتكون كل طابق سكني من ٨ شقق فاخرة: ٤ شقق ركنية و٤ شقق وسطية. اختر النوع لاستعراض المخطط والتفاصيل.",
+        unit_a_tab: "شقة ركنية — ١٦٨.٦ م² (٣ غرف نوم)",
+        unit_b_tab: "شقة وسطية — ١٣٨ م² (٢ غرفتا نوم)",
+        spec_gross_area: "المساحة الإجمالية (Gross Area)",
+        spec_net_area: "المساحة الصافية / الميزة",
+        spec_bedrooms: "غرف النوم",
+        spec_per_floor: "العدد في كل طابق",
+        unit_inquire_btn: "استفسر عن سعر هذه الوحدة",
+        blueprint_title: "المخطط الهندسي للوحدة (Architectural Floor Plan)",
+        floorplate_label: "توزيع الوحدات الـ ٨ في الطابق الواحد (اضغط للتبديل):",
+        floorplate_legend: "ركنية: ١٦٨.٦م² | وسطية: ١٣٨م²",
+        amen_eyebrow: "حياة متكاملة الرفاهية",
+        amen_title: "المرافق والخدمات الفاخرة",
+        amen_desc: "جميع احتياجات العائلة من التسوق، التعليم، الرياضة والترفيه متوفرة داخل حدود المشروع.",
+        am_1_t: "مول وسوق تجاري",
+        am_1_d: "طابقان من المحلات التجارية والماركات العالمية",
+        am_2_t: "مسبح مغلق",
+        am_2_d: "مسبح بمواصفات عالمية للرجال والنساء",
+        am_3_t: "نادي رياضي (Gym)",
+        am_3_d: "أحدث الأجهزة الرياضية واللياقة البدنية",
+        am_4_t: "أمن وحماية ٢٤/٧",
+        am_4_d: "كاميرات مراقبة وحراسة أمنية على مدار الساعة",
+        am_5_t: "مدرسة نموذجية",
+        am_5_d: "مدرسة متكاملة داخل مجمع المشروع",
+        am_6_t: "روضة وحضانة",
+        am_6_d: "رعاية آمنة وتعليم حديث للأطفال",
+        am_7_t: "خدمة غسيل الملابس",
+        am_7_d: "خدمة غسيل وكي الملابس بمعايير فندقية",
+        am_8_t: "ملاعب وكراج تحت الأرض",
+        am_8_d: "ملاعب كرة قدم وسلة + ٤ طوابق كراج تحت الأرض",
+        contact_eyebrow: "تواصل معنا",
+        contact_title: "احجز وحدتك الآن في توين تاورز",
+        contact_desc: "فريق المبيعات لدينا جاهز للإجابة على جميع استفساراتكم حول الأسعار وخطط الدفع والتسليم خلال سنتين ونصف.",
+        loc_label: "موقع المشروع",
+        loc_val: "السليمانية - شارع الـ ١١٠ متر، مقابل منتزه هواري شار",
+        time_label: "موعد التسليم",
+        time_val: "سنتان ونصف (٣٠ شهراً)",
+        form_title: "استمارة طلب الأسعار والحجز",
+        form_name: "الاسم الكامل *",
+        form_phone: "رقم الهاتف (واتساب) *",
+        form_unit_type: "نوع الوحدة المفضلة",
+        opt_type_a: "شقة ركنية — ١٦٨.٦ م² (٣ غرف نوم)",
+        opt_type_b: "شقة وسطية — ١٣٨ م² (غرفتا نوم)",
+        opt_penthouse: "بنتهاوس أو دوبلكس (أعلى طابقين)",
+        opt_mall: "محل تجاري في المول",
+        form_notes: "ملاحظات أو استفسارات (اختياري)",
+        form_submit: "إرسال الطلب",
+        footer_copy: "© ٢٠٢٦ مشروع توين تاورز كابيتال - السليمانية. جميع الحقوق محفوظة.",
+        modal_title: "تم إرسال طلبك بنجاح!",
+        modal_close: "حسناً، شكراً"
+      },
+      en: {"nav_overview": "Project overview", "nav_structure": "40-floor structure", "nav_views": "Two views", "nav_units": "Apartments & plans", "nav_amenities": "Amenities", "nav_gallery": "Gallery", "gallery_desc": "Explore project images", "gallery_empty": "Project images will be added soon.", "nav_contact": "Contact", "nav_book": "Enquire now", "hero_badge": "Key handover in 2.5 years", "hero_title_1": "A distinguished way to live at", "hero_title_2": "Twin Towers Capital", "hero_subtitle": "A premium residential and commercial development in Sulaymaniyah, designed for elevated everyday living.", "hero_location": "Sulaymaniyah, Iraq", "hero_cta_primary": "Request prices & availability", "hero_cta_secondary": "Explore apartments & plans", "hero_card_tag": "PREMIUM DEVELOPMENT", "hero_img_caption_1": "Modern design illuminated at night", "stat_1_num": "2 Towers", "stat_1_label": "Distinctive residential towers", "stat_2_num": "40 Floors", "stat_2_label": "In each tower", "stat_3_num": "4,000 dunams", "stat_3_label": "Landscaped surroundings", "stat_4_num": "13,500 m²", "stat_4_label": "A new standard of living", "struct_eyebrow": "Thoughtful architecture", "struct_title": "40 floors in each tower", "struct_desc": "Select a part of the tower to explore its floor information, from the lower levels to the top.", "tier_1_title": "Top 2 floors: Penthouses and duplexes", "tier_1_sub": "Panoramic 360° views over Sulaymaniyah and Hawari Shar Park", "tier_2_title": "32 floors: Residential apartments", "tier_2_sub": "8 apartments per floor: 4 corner units (168.6 m²) and 4 middle units (138 m²)", "tier_3_title": "2 floors: Modern mall and market", "tier_3_sub": "International brands, cafés, restaurants and shopping centre", "tier_4_title": "4 basement floors: Secure parking", "tier_4_sub": "Enclosed parking with smart security systems", "spec_count": "Floor count", "spec_feature": "Features", "views_eyebrow": "Nature and urban living", "views_title": "A remarkable setting", "views_desc": "Enjoy landscaped surroundings and open views.", "view_1_badge": "Front view", "donum": "Donum", "view_1_title": "Hawari Shar Park view", "view_1_desc": "The towers face the 110-metre road, directly opposite Hawari Shar Park, one of the region’s major recreational parks.", "view_2_badge": "Garden view", "view_2_title": "Private greenery, fountains and sports areas", "view_2_desc": "The other side of the project features landscaped green areas, gardens, a modern fountain, walking paths, and football and basketball courts.", "units_eyebrow": "Designed for modern living", "units_title": "Apartment types & floor plans", "units_desc": "Explore the apartment types and their floor plans. Contact our team for current availability.", "unit_a_tab": "Corner apartment — 168.6 m² (3 bedrooms)", "unit_b_tab": "Middle apartment — 138 m² (2 bedrooms)", "spec_gross_area": "Gross area", "spec_net_area": "Net area", "spec_bedrooms": "Bedrooms", "spec_per_floor": "Apartments per floor", "unit_inquire_btn": "Enquire about this unit", "blueprint_title": "Floor plan", "floorplate_label": "8 apartments on each typical floor (select to switch):", "floorplate_legend": "Corner: 168.6 m² | Middle: 138 m²", "amen_eyebrow": "A complete lifestyle", "amen_title": "Lifestyle amenities", "amen_desc": "A range of services and spaces designed to support everyday family life.", "am_1_t": "Mall and market", "am_1_d": "Two floors of modern retail, shops and international brands.", "am_2_t": "Indoor swimming pool", "am_2_d": "A dedicated indoor swimming pool for men and women.", "am_3_t": "Fitness centre", "am_3_d": "Modern international fitness and exercise equipment.", "am_4_t": "24-hour security", "am_4_d": "Continuous camera monitoring and on-site security.", "am_5_t": "School", "am_5_d": "An educational facility within the project grounds.", "am_6_t": "Nursery and childcare", "am_6_d": "A safe nursery and childcare space for young children.", "am_7_t": "Laundry service", "am_7_d": "Professional washing and ironing services.", "am_8_t": "Sports courts and basement parking", "am_8_d": "Football and basketball courts, plus four basement parking levels.", "contact_eyebrow": "Get in touch", "contact_title": "Contact our sales team", "contact_desc": "Send an enquiry and our team will get back to you.", "loc_label": "Location", "loc_val": "Sulaymaniyah, Iraq", "time_label": "Handover target", "time_val": "2.5 years", "form_title": "Request information", "form_name": "Full name", "form_phone": "Phone number", "form_unit_type": "Apartment type", "opt_type_a": "Corner apartment — 168.6 m²", "opt_type_b": "Middle apartment — 138 m²", "opt_penthouse": "Penthouse", "opt_mall": "Commercial shop", "form_notes": "Your message", "form_submit": "Send enquiry", "footer_copy": "Twin Towers Capital. All rights reserved.", "modal_title": "Project details", "modal_close": "Close"}
+    };
+
+    // Tier Data in Both Languages
+    const tierData = {
+      penthouse: {
+        ku: {
+          badge: "نهۆمی ٣٩ - ٤٠",
+          title: "پێنتهاوس و دوبلێکسی شاهانە",
+          desc: "دوو نهۆمی لوتکەی هەر تاوەرێک تەرخانکراون بۆ شوقەی پێنتهاوس و دوبلێکسی زۆر فراوان بە سەقفی بەرز، باڵکۆنی پانۆراما و دیمەنی ڕاستەوخۆ بەسەر پارکی هەواری شار و شاری سلێمانیدا.",
+          spec1: "٢ نهۆمی سەرەوە",
+          spec2: "دیمەنی پانۆرامای VIP"
+        },
+        ar: {
+          badge: "الطابق ٣٩ - ٤٠",
+          title: "بنتهاوس ودوبلكس ملكي",
+          desc: "تم تخصيص أعلى طابقين في كل برج لشقق البنتهاوس والدوبلكس الفاخرة ذات الأسقف العالية والتراسات البانورامية المطلة مباشرة على منتزه هواري شار ومدينة السليمانية.",
+          spec1: "أعلى طابقين",
+          spec2: "إطلالة بانورامية VIP"
+        },
+        en: {
+                  "badge": "Floors 39–40",
+                  "title": "Luxury penthouses and duplexes",
+                  "desc": "The top two floors of each tower are reserved for spacious penthouses and duplex homes, featuring high ceilings, panoramic balconies and open views across Hawari Shar Park and Sulaymaniyah.",
+                  "spec1": "Top two floors",
+                  "spec2": "Panoramic VIP views"
+        }
+      },
+      residential: {
+        ku: {
+          badge: "٣٢ نهۆمی نیشتەجێبوون",
+          title: "یەکە نیشتەجێبوونە لوکسەکان (٨ یەکە/نهۆم)",
+          desc: "هەر نهۆمێک لە ٨ شوقە پێکدێت بە دیزاینێکی زۆر مۆدێرن: ٤ شوقەی ڕووکن بە ڕووبەری ١٦٨.٦ م² (٣ ژووری نوستن و باڵکۆنی L) لەگەڵ ٤ شوقەی ناوەڕاست بە ڕووبەری ١٣٨ م² (٢ ژووری نوستن).",
+          spec1: "٣٢ نهۆم (٢٥٦ شوقە/تاوەر)",
+          spec2: "٨ یەکە لە هەر نهۆمێکدا"
+        },
+        ar: {
+          badge: "٣٢ طابقاً سكنياً",
+          title: "الوحدات السكنية الفاخرة (٨ شقق/طابق)",
+          desc: "يتكون كل طابق من ٨ شقق بتصميم عصري: ٤ شقق ركنية بمساحة ١٦٨.٦ م² (٣ غرف نوم وبلكونة حرف L) و٤ شقق وسطية بمساحة ١٣٨ م² (غرفتا نوم).",
+          spec1: "٣٢ طابقاً (٢٥٦ شقة/برج)",
+          spec2: "٨ وحدات في كل طابق"
+        },
+        en: {
+                  "badge": "32 residential floors",
+                  "title": "Luxury residential apartments (8 units per floor)",
+                  "desc": "Each residential floor contains eight modern apartments: four corner apartments of 168.6 m² with three bedrooms and an L-shaped balcony, plus four middle apartments of 138 m² with two bedrooms.",
+                  "spec1": "32 floors (256 apartments per tower)",
+                  "spec2": "8 apartments on each floor"
+        }
+      },
+      mall: {
+        ku: {
+          badge: "٢ نهۆمی بازرگانی",
+          title: "مۆڵ و سەنتەری بازاڕکردنی مۆدێرن",
+          desc: "دوو نهۆمی یەکەمی تاوەرەکان پێکدێت لە مۆڵێکی گەورە و بازاڕێکی مۆدێرن کە براندە جیهانییەکان، کافتریا، ڕێستۆرانت و هەموو پێداویستییەکانی ڕۆژانەی دانیشتووان لەخۆدەگرێت.",
+          spec1: "٢ نهۆمی فراوان",
+          spec2: "براند و ڕێستۆرانتی جیهانی"
+        },
+        ar: {
+          badge: "طابقان تجاريان",
+          title: "مول ومركز تسوق عصري",
+          desc: "يضم الطابقان الأولان من الأبراج مولاً تجارياً فاخراً وسوقاً حديثاً يجمع أرقى العلامات التجارية والمطاعم والكافيهات لخدمة السكان والزوار.",
+          spec1: "طابقان واسعان",
+          spec2: "ماركات ومطاعم عالمية"
+        },
+        en: {
+                  "badge": "2 commercial floors",
+                  "title": "Modern mall and shopping centre",
+                  "desc": "The first two floors of the towers are dedicated to a modern mall and market, bringing together international brands, cafés, restaurants and everyday services for residents and visitors.",
+                  "spec1": "2 spacious floors",
+                  "spec2": "International brands and restaurants"
+        }
+      },
+      parking: {
+        ku: {
+          badge: "٤ نهۆمی ژێرزەوی (B1 - B4)",
+          title: "گەراجی دەفنی ژێرزەوی",
+          desc: "چوار نهۆمی تەواو لە ژێر زەویدا تەرخانکراون بۆ پارکی ئۆتۆمبێلی دانیشتووان و میوانان، کە بە بەرزکەرەوەی خێرا و سیستەمی سیکیوریتی ٢٤ کاتژمێری بەستراونەتەوە بە نهۆمەکانەوە.",
+          spec1: "٤ نهۆمی ژێرزەوی",
+          spec2: "پارێزراو و ڕاستەوخۆ بۆ مەسعەد"
+        },
+        ar: {
+          badge: "٤ طوابق تحت الأرض (B1 - B4)",
+          title: "كراج سيارات سفلي متكامل",
+          desc: "أربعة طوابق كاملة تحت الأرض مخصصة لمواقف سيارات السكان والضيوف، متصلة مباشرة بالمصاعد السريعة ومجهزة بأنظمة مراقبة وحماية ذكية.",
+          spec1: "٤ طوابق تحت الأرض",
+          spec2: "مؤمن ومتصل بالمصاعد"
+        },
+        en: {
+                  "badge": "4 basement levels (B1–B4)",
+                  "title": "Secure underground parking",
+                  "desc": "Four underground levels are allocated for residents’ and visitors’ parking, with direct lift access and around-the-clock security and monitoring systems.",
+                  "spec1": "4 basement levels",
+                  "spec2": "Secure parking with lift access"
+        }
+      }
+    };
+
+    // Unit Blueprints & Info
+    const unitData = {
+      A: {
+        ku: {
+          badge: "٤ یەکە لە هەر نهۆمێکدا (ڕووکن)",
+          code: "",
+          title: "شوقەی ڕووکنی پانۆراما (٣ ژووری نوستن)",
+          subtitle: "باڵکۆنی فراوانی شێوە L بە دیمەنی کراوە",
+          gross: "١٦٨.٦ م²",
+          net: "باڵکۆنی شێوە L + ٣ نوستن",
+          beds: "٣ ژووری نوستن (١ ماستەر)",
+          perFloor: "٤ شوقەی ڕووکن لە هەر نهۆمێکدا"
+        },
+        ar: {
+          badge: "٤ وحدات في كل طابق (ركنية)",
+          code: "",
+          title: "شقة ركنية بانورامية (٣ غرف نوم)",
+          subtitle: "بلكونة واسعة على شكل حرف L بإطلالة مفتوحة",
+          gross: "١٦٨.٦ م²",
+          net: "بلكونة حرف L + ٣ غرف نوم",
+          beds: "٣ غرف نوم (١ ماستر)",
+          perFloor: "٤ شقق ركنية في كل طابق"
+        },
+        en: {
+                  "badge": "4 corner apartments per floor",
+                  "code": "",
+                  "title": "Panoramic corner apartment (3 bedrooms)",
+                  "subtitle": "Spacious L-shaped balcony with open views",
+                  "gross": "168.6 m²",
+                  "net": "L-shaped balcony + 3 bedrooms",
+                  "beds": "3 bedrooms (1 master)",
+                  "perFloor": "4 corner apartments on each floor"
+        },
+        svg: `
+          <svg viewBox="0 0 420 300" class="w-full max-w-md h-auto">
+            <!-- L-Shaped Balcony Outer -->
+            <path d="M30 20 L380 20 L380 250 L335 250 L335 65 L30 65 Z" fill="#1e293b" stroke="#E5C158" stroke-width="2" stroke-dasharray="4 3"/>
+            <text x="180" y="46" fill="#E5C158" font-size="11" font-weight="bold" text-anchor="middle">L-SHAPED PANORAMIC BALCONY</text>
+            
+            <!-- Main Apartment Envelope -->
+            <rect x="30" y="65" width="305" height="210" fill="#181b24" stroke="#f8fafc" stroke-width="3"/>
+            
+            <!-- Master Bedroom -->
+            <rect x="30" y="65" width="100" height="95" fill="#23191d" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="80" y="110" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">Master Bed</text>
+            <text x="80" y="124" fill="#E5C158" font-size="9" text-anchor="middle">4.2m × 3.8m</text>
+
+            <!-- Bedroom 2 -->
+            <rect x="130" y="65" width="95" height="95" fill="#1e222d" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="177" y="110" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">Bedroom 2</text>
+            <text x="177" y="124" fill="#94a3b8" font-size="9" text-anchor="middle">3.8m × 3.5m</text>
+
+            <!-- Living & Dining Area -->
+            <rect x="225" y="65" width="110" height="145" fill="#261c21" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="280" y="135" fill="#E5C158" font-size="11" font-weight="bold" text-anchor="middle">Living & Dining</text>
+            <text x="280" y="150" fill="#cbd5e1" font-size="9" text-anchor="middle">7.2m × 4.5m</text>
+
+            <!-- Bedroom 3 -->
+            <rect x="30" y="160" width="100" height="115" fill="#1e222d" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="80" y="215" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">Bedroom 3</text>
+            <text x="80" y="229" fill="#94a3b8" font-size="9" text-anchor="middle">3.8m × 3.5m</text>
+
+            <!-- Bathrooms & Hall -->
+            <rect x="130" y="160" width="95" height="50" fill="#172536" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="177" y="188" fill="#7dd3fc" font-size="9" font-weight="bold" text-anchor="middle">2 Bathrooms</text>
+
+            <!-- Kitchen & Entrance -->
+            <rect x="130" y="210" width="205" height="65" fill="#1f242d" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="232" y="245" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">Kitchen & Entrance Lobby (Gross: 168.6 m²)</text>
+          </svg>
+        `
+      },
+      B: {
+        ku: {
+          badge: "٤ یەکە لە هەر نهۆمێکدا (ناوەڕاست)",
+          code: "",
+          title: "شوقەی ناوەڕاست (٢ ژووری نوستن)",
+          subtitle: "ڕووبەری گشتی ١٣٨ م² — ڕووبەری صافی ١٢٠ م²",
+          gross: "١٣٨ م²",
+          net: "١٢٠ م² (Net Area)",
+          beds: "٢ ژووری نوستن (١ ماستەر)",
+          perFloor: "٤ شوقەی ناوەڕاست لە هەر نهۆمێکدا"
+        },
+        ar: {
+          badge: "٤ وحدات في كل طابق (وسطية)",
+          code: "",
+          title: "شقة وسطية (غرفتا نوم)",
+          subtitle: "المساحة الإجمالية ١٣٨ م² — المساحة الصافية ١٢٠ م²",
+          gross: "١٣٨ م²",
+          net: "١٢٠ م² (المساحة الصافية)",
+          beds: "٢ غرفتا نوم (١ ماستر)",
+          perFloor: "٤ شقق وسطية في كل طابق"
+        },
+        en: {
+                  "badge": "4 middle apartments per floor",
+                  "code": "",
+                  "title": "Middle apartment (2 bedrooms)",
+                  "subtitle": "138 m² gross area — 120 m² net area",
+                  "gross": "138 m²",
+                  "net": "120 m² net area",
+                  "beds": "2 bedrooms (1 master)",
+                  "perFloor": "4 middle apartments on each floor"
+        },
+        svg: `
+          <svg viewBox="0 0 400 300" class="w-full max-w-md h-auto">
+            <!-- Top Double Balcony matching Type B plan -->
+            <rect x="45" y="20" width="310" height="42" fill="#1e293b" stroke="#E5C158" stroke-width="2" stroke-dasharray="4 3"/>
+            <text x="200" y="45" fill="#E5C158" font-size="11" font-weight="bold" text-anchor="middle">BALCONY (2.00m × 9.70m)</text>
+
+            <!-- Main Apartment Envelope -->
+            <rect x="45" y="62" width="310" height="215" fill="#181b24" stroke="#f8fafc" stroke-width="3"/>
+
+            <!-- Master Bedroom (3.00 * 4.00m) -->
+            <rect x="45" y="62" width="95" height="110" fill="#23191d" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="92" y="112" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">M. Bed Room</text>
+            <text x="92" y="126" fill="#E5C158" font-size="9" text-anchor="middle">3.00 × 4.00m</text>
+
+            <!-- Second Bedroom (3.00 * 4.00m) -->
+            <rect x="140" y="62" width="95" height="110" fill="#1e222d" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="187" y="112" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">Bed Room</text>
+            <text x="187" y="126" fill="#94a3b8" font-size="9" text-anchor="middle">3.00 × 4.00m</text>
+
+            <!-- Living & Dining Room (4.00 * 7.20m) -->
+            <rect x="235" y="62" width="120" height="155" fill="#261c21" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="295" y="135" fill="#E5C158" font-size="10.5" font-weight="bold" text-anchor="middle">Living & Dining</text>
+            <text x="295" y="150" fill="#cbd5e1" font-size="9" text-anchor="middle">4.00 × 7.20m</text>
+
+            <!-- Two Bathrooms -->
+            <rect x="45" y="172" width="95" height="45" fill="#172536" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="92" y="198" fill="#7dd3fc" font-size="9" font-weight="bold" text-anchor="middle">2 Baths</text>
+
+            <!-- Entrance & Kitchen (2.80 * 3.80m) -->
+            <rect x="140" y="217" width="95" height="60" fill="#181b24" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="187" y="250" fill="#cbd5e1" font-size="9" text-anchor="middle">Entrance</text>
+
+            <rect x="235" y="217" width="120" height="60" fill="#1f242d" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="295" y="245" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">Kitchen</text>
+            <text x="295" y="258" fill="#E5C158" font-size="8.5" text-anchor="middle">Net: 120m² | Gross: 138m²</text>
+          </svg>
+        `
+      }
+    };
+
+    // Toggle Language between Kurdish (ku) and Arabic (ar)
+    async function toggleLanguage() {
+      const order = ['ku','ar','en'];
+      currentLang = order[(order.indexOf(currentLang) + 1) % order.length];
+      localStorage.setItem('ttc_lang', currentLang);
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'en' ? 'ltr' : 'rtl';
+      document.getElementById('langLabel').textContent = currentLang === 'ku' ? 'العربية' : (currentLang === 'ar' ? 'English' : 'کوردی');
+
+      // First render the built-in translation as a fallback.
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        const value = translations[currentLang] && translations[currentLang][key];
+        if (value !== undefined && value !== '') el.textContent = value;
+      });
+      const name = document.getElementById('fullName');
+      if (name) name.placeholder = currentLang === 'ku' ? 'ناوی سیانی بنووسە...' : (currentLang === 'ar' ? 'اكتب الاسم الثلاثي...' : 'Enter your full name...');
+
+      // Always load the latest saved translations from the server for the selected language.
+      // This prevents the bundled dictionary from overwriting Admin edits when language changes.
+      try {
+        const response = await fetch('/api/content', { cache: 'no-store' });
+        if (response.ok) {
+          const remote = await response.json();
+          localStorage.setItem('ttc_site_content', JSON.stringify(remote));
+          const edits = (remote.texts && remote.texts[currentLang]) || {};
+          document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (Object.prototype.hasOwnProperty.call(edits, key) && edits[key] !== '') {
+              el.textContent = edits[key];
+            }
+          });
+          if (typeof window.ttcApplyContent === 'function') await window.ttcApplyContent();
+        }
+      } catch (error) {
+        console.warn('Could not refresh saved language content from server.', error);
+      }
+
+      selectTier(currentTier);
+      switchUnitType(currentUnitType);
+      applyTwinTowersManagerData();
+      normalizeWesternDigits();
+    }
+
+    // Enforce Western digits (0-9) in every language, including dynamically rendered content.
+    function normalizeWesternDigits(root = document.body) {
+      const map = {'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9','۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9'};
+      const convert = value => String(value).replace(/[٠-٩۰-۹]/g, ch => map[ch] || ch);
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      let node; while ((node = walker.nextNode())) { const next = convert(node.nodeValue); if (next !== node.nodeValue) node.nodeValue = next; }
+      root.querySelectorAll?.('input, textarea, option, [title], [aria-label]').forEach(el => {
+        ['placeholder','value','title','aria-label'].forEach(attr => { if (el.hasAttribute(attr)) { const v=el.getAttribute(attr), n=convert(v); if(n!==v) el.setAttribute(attr,n); } });
+      });
+    }
+
+    // Mobile Menu Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Interactive Tower Tier Selection
+    function selectTier(tierKey) {
+      currentTier = tierKey;
+      const data = { ...(tierData[tierKey]?.[currentLang] || tierData[tierKey]?.en || tierData[tierKey]?.ku || {}) };
+      if (!data.badge) return;
+      try { const saved = JSON.parse(localStorage.getItem('ttc_site_content') || '{}'); const edits = (saved.texts && saved.texts[currentLang]) || {}; const prefix = `tier_detail_${tierKey}_`; ['badge','title','desc','spec1','spec2'].forEach(k => { if (edits[prefix+k]) data[k] = edits[prefix+k]; }); } catch(e) {}
+
+      document.getElementById('tierDetailBadge').textContent = data.badge;
+      document.getElementById('tierDetailTitle').textContent = data.title;
+      document.getElementById('tierDetailDesc').textContent = data.desc;
+      document.getElementById('tierSpec1').textContent = data.spec1;
+      document.getElementById('tierSpec2').textContent = data.spec2;
+
+      // Update active button styling
+      document.querySelectorAll('.tier-btn').forEach(btn => {
+        btn.classList.remove('glass-maroon', 'border-2', 'border-gold');
+        btn.classList.add('glass-panel', 'border', 'border-white/10');
+        btn.querySelector('h3').classList.remove('text-gold');
+        btn.querySelector('h3').classList.add('text-white');
+      });
+
+      const activeBtn = document.getElementById(`btn-tier-${tierKey}`);
+      activeBtn.classList.remove('glass-panel', 'border', 'border-white/10');
+      activeBtn.classList.add('glass-maroon', 'border-2', 'border-gold');
+      activeBtn.querySelector('h3').classList.remove('text-white');
+      activeBtn.querySelector('h3').classList.add('text-gold');
+    }
+
+    // Interactive Unit Type Switcher (Type A vs Type B)
+    function switchUnitType(type) {
+      currentUnitType = type;
+      const info = { ...(unitData[type]?.[currentLang] || unitData[type]?.en || unitData[type]?.ku || {}) };
+      if (!info.badge) return;
+      try { const saved = JSON.parse(localStorage.getItem('ttc_site_content') || '{}'); const edits = (saved.texts && saved.texts[currentLang]) || {}; const prefix = `unit_detail_${type}_`; ['badge','title','subtitle','gross','net','beds','perFloor'].forEach(k => { if (edits[prefix+k]) info[k] = edits[prefix+k]; }); } catch(e) {}
+
+      document.getElementById('unitBadge').textContent = info.badge;
+      document.getElementById('unitCode').textContent = info.code;
+      document.getElementById('unitTitle').textContent = info.title;
+      document.getElementById('unitSubtitle').textContent = info.subtitle;
+      document.getElementById('unitGrossArea').textContent = info.gross;
+      document.getElementById('unitNetArea').textContent = info.net;
+      document.getElementById('unitBedrooms').textContent = info.beds;
+      document.getElementById('unitPerFloor').textContent = info.perFloor;
+      const savedPlanData = JSON.parse(localStorage.getItem('ttc_site_content') || '{}');
+      const planSrc = (type === 'A' ? savedPlanData.floorPlanA : savedPlanData.floorPlanB) || (type === 'A' ? 'images/floor-plan-a.webp' : 'images/floor-plan-b.webp');
+      document.getElementById('blueprintContainer').innerHTML = `<img src="${planSrc}" alt="Architectural floor plan" class="w-full h-auto max-h-[760px] object-contain rounded-xl" loading="eager">`;
+
+      // Tab buttons styling
+      const tabA = document.getElementById('tab-unit-A');
+      const tabB = document.getElementById('tab-unit-B');
+
+      if (type === 'A') {
+        tabA.className = "px-6 py-4 rounded-2xl bg-maroon border-2 border-gold text-gold font-extrabold text-sm sm:text-base shadow-lg transition-all cursor-pointer flex items-center gap-3";
+        tabB.className = "px-6 py-4 rounded-2xl glass-panel border border-white/15 hover:border-gold/50 text-gray-200 font-bold text-sm sm:text-base transition-all cursor-pointer flex items-center gap-3";
+      } else {
+        tabB.className = "px-6 py-4 rounded-2xl bg-maroon border-2 border-gold text-gold font-extrabold text-sm sm:text-base shadow-lg transition-all cursor-pointer flex items-center gap-3";
+        tabA.className = "px-6 py-4 rounded-2xl glass-panel border border-white/15 hover:border-gold/50 text-gray-200 font-bold text-sm sm:text-base transition-all cursor-pointer flex items-center gap-3";
+      }
+    }
+
+    // Scroll to contact form & pre-select unit
+    function inquireUnit() {
+      const select = document.getElementById('unitSelect');
+      select.value = currentUnitType === 'A' ? 'Corner - 168.6m²' : 'Middle - 138m²';
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Visit requests are handled by inquiry.js.
+
+    function closeModal() {
+      const modal = document.getElementById('successModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Apply saved manager text overrides and Western digits to all dynamic content.
+    const ttcDigitObserver = new MutationObserver(() => normalizeWesternDigits());
+    ttcDigitObserver.observe(document.documentElement, {subtree:true, childList:true, characterData:true});
+
+    // Initialize default views on load and restore the selected language.
+    window.addEventListener('DOMContentLoaded', async () => {
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'en' ? 'ltr' : 'rtl';
+      const label = document.getElementById('langLabel');
+      if (label) label.textContent = currentLang === 'ku' ? 'العربية' : (currentLang === 'ar' ? 'English' : 'کوردی');
+      try {
+        const response = await fetch('/api/content', { cache: 'no-store' });
+        if (response.ok) {
+          const remote = await response.json();
+          localStorage.setItem('ttc_site_content', JSON.stringify(remote));
+          const edits = (remote.texts && remote.texts[currentLang]) || {};
+          document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (Object.prototype.hasOwnProperty.call(edits, key) && edits[key] !== '') el.textContent = edits[key];
+          });
+        }
+      } catch (error) { console.warn('Initial language content refresh failed.', error); }
+      selectTier('penthouse');
+      switchUnitType('A');
+      applyTwinTowersManagerData();
+      normalizeWesternDigits();
+    });
+
+    // Website Manager: applies content saved from admin.html (same browser/origin).
+    function applyTwinTowersManagerData() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('ttc_site_content') || '{}');
+        const lang = currentLang || 'ku';
+        const edits = (saved.texts && saved.texts[lang]) || {};
+        Object.entries(edits).forEach(([key, value]) => {
+          document.querySelectorAll(`[data-i18n="${key}"]`).forEach(el => { el.textContent = value; });
+        });
+        if (saved.heroImage) {
+          const hero = document.querySelector('#home img[alt^="Twin Towers Capital"]');
+          if (hero) hero.src = saved.heroImage;
+        }
+        const planImg = document.querySelector('#blueprintContainer img');
+        if (planImg) {
+          planImg.src = (currentUnitType === 'A' ? saved.floorPlanA : saved.floorPlanB) ||
+            (currentUnitType === 'A' ? 'images/floor-plan-a.webp' : 'images/floor-plan-b.webp');
+        }
+        const grid = document.getElementById('managedGalleryGrid');
+        if (grid) {
+          if (Array.isArray(saved.gallery) && saved.gallery.length) {
+            grid.innerHTML = saved.gallery.map((item, index) => `
+              <figure class="glass-panel rounded-2xl overflow-hidden border border-gold/20 group">
+                <button type="button" onclick="openGalleryImage(${index})" class="block w-full text-left" aria-label="Open gallery image ${index + 1}">
+                  <img src="${item.src}" alt="${(item.caption || 'Twin Towers Capital').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}" class="w-full aspect-video object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+                </button>
+                <figcaption class="p-4 text-center text-gray-200 text-sm">${(item.caption || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</figcaption>
+              </figure>`).join('');
+          } else {
+            grid.innerHTML = `<p class="col-span-full text-center text-gray-400 py-10">${currentLang === 'ar' ? 'ستتم إضافة الصور قريباً.' : 'بەم زووانە وێنەکان زیاد دەکرێن.'}</p>`;
+          }
+        }
+      } catch (error) { console.warn('Website manager data could not be loaded.', error); }
+    }
+
+    let activeGalleryIndex = 0;
+    function getManagedGalleryItems() {
+      try { return JSON.parse(localStorage.getItem('ttc_site_content') || '{}').gallery || []; }
+      catch (error) { return []; }
+    }
+    function openGalleryImage(index) {
+      const items = getManagedGalleryItems();
+      if (!items.length) return;
+      activeGalleryIndex = (index + items.length) % items.length;
+      const item = items[activeGalleryIndex];
+      document.getElementById('galleryLightboxImage').src = item.src;
+      document.getElementById('galleryLightboxCaption').textContent = item.caption || '';
+      document.getElementById('galleryLightboxCount').textContent = `${activeGalleryIndex + 1} / ${items.length}`;
+      const modal = document.getElementById('galleryLightbox');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+    function changeGalleryImage(step) { const items = getManagedGalleryItems(); if (items.length) openGalleryImage(activeGalleryIndex + step); }
+    function closeGalleryImage() {
+      const modal = document.getElementById('galleryLightbox');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeGalleryImage();
+      if (event.key === 'ArrowRight') changeGalleryImage(1);
+      if (event.key === 'ArrowLeft') changeGalleryImage(-1);
+    });
+      normalizeWesternDigits();
+    const digitObserver = new MutationObserver(() => normalizeWesternDigits());
+    digitObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+    // Synchronize public content from the local server so separate browsers see Admin changes.
+    (async()=>{try{const r=await fetch('/api/content');if(r.ok){const remote=await r.json(), next=JSON.stringify(remote);if(localStorage.getItem('ttc_site_content')!==next){localStorage.setItem('ttc_site_content',next);location.reload();}}}catch(e){console.warn('Content service unavailable; using bundled content.');}})();
+</script>
+</body>
+</html>

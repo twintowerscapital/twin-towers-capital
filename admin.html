@@ -1,0 +1,1256 @@
+<!doctype html>
+<html lang="ku" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Twin Towers Capital | Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: Vazirmatn, sans-serif;
+        background: #0b0a0c;
+        color: #f5f5f5;
+      }
+      .panel {
+        background: #171419;
+        border: 1px solid #574522;
+      }
+      .field {
+        width: 100%;
+        background: #0b0a0c;
+        border: 1px solid #61553c;
+        border-radius: 10px;
+        padding: 10px;
+        color: #fff;
+        min-height: 54px;
+      }
+      .btn {
+        background: #741923;
+        color: #ffe39a;
+        border: 1px solid #b58a35;
+        border-radius: 10px;
+        padding: 9px 14px;
+        font-weight: 700;
+      }
+      .btn2 {
+        background: #252128;
+        border: 1px solid #574522;
+        border-radius: 10px;
+        padding: 9px 14px;
+      }
+      .small {
+        font-size: 12px;
+        color: #aaa;
+      }
+      .fieldcard {
+        background: #211d24;
+        border: 1px solid #48404b;
+        border-radius: 12px;
+        padding: 12px;
+      }
+      .fieldcard:focus-within {
+        border-color: #d9b34f;
+      }
+      .langhead {
+        color: #e8c86d;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <header
+      class="sticky top-0 z-20 bg-[#0b0a0c]/95 border-b border-yellow-900/40 p-4"
+    >
+      <div
+        class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3"
+      >
+        <div>
+          <b class="text-yellow-300">TWIN TOWERS CAPITAL</b>
+          <div class="small">بەڕێوەبەری تەواوی ناوەڕۆک — سێ زمان</div>
+        </div>
+        <a class="btn2" href="index.html" target="_blank">بینینی وێبسایت ↗</a>
+      </div>
+    </header>
+    <main class="max-w-7xl mx-auto p-4 space-y-4">
+      <section class="panel rounded-2xl p-4">
+        <h1 class="text-xl font-bold text-yellow-300">
+          هەموو دەقەکانی وێبسایت
+        </h1>
+        <p class="small mt-2">
+          هەر خانەیەک ناوی بەش، کۆدی دەق، دەقی ئێستای وێبسایت و وەرگێڕانی هەر سێ
+          زمان پیشان دەدات. دەقەکان بە پێی بەش جیاکراونەتەوە. دوای دەستکاری،
+          پاشەکەوت بکە و وێبسایت نوێ بکەرەوە.
+        </p>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <input
+            id="search"
+            class="field flex-1 min-w-60"
+            placeholder="گەڕان بە ناوی بەش یان دەق..."
+          /><button id="save" class="btn">پاشەکەوتکردن</button
+          ><button id="reset" class="btn2">گەڕاندنەوەی دەقی بنەڕەتی</button>
+        </div>
+        <p id="status" class="small mt-2" role="status"></p>
+      </section>
+      <nav id="tabs" class="flex flex-wrap gap-2"></nav>
+      <div id="fields" class="space-y-4"></div>
+      <section class="panel rounded-2xl p-4 space-y-3">
+        <h2 class="text-lg font-bold text-yellow-300">وێنەکان</h2>
+        <div class="grid md:grid-cols-3 gap-4">
+          <div>
+            <label>وێنەی سەرەکی</label
+            ><img
+              id="heroPreview"
+              class="w-full h-36 object-contain bg-black rounded my-2"
+            /><input id="heroFile" type="file" accept="image/*" class="field" />
+          </div>
+          <div>
+            <label>نەخشەی شوقەی ڕووکن</label
+            ><img
+              id="planAPreview"
+              class="w-full h-36 object-contain bg-black rounded my-2"
+            /><input
+              id="planAFile"
+              type="file"
+              accept="image/*"
+              class="field"
+            />
+          </div>
+          <div>
+            <label>نەخشەی شوقەی ناوەڕاست</label
+            ><img
+              id="planBPreview"
+              class="w-full h-36 object-contain bg-black rounded my-2"
+            /><input
+              id="planBFile"
+              type="file"
+              accept="image/*"
+              class="field"
+            />
+          </div>
+        </div>
+        <p class="small">
+          وێنە هەڵبژێرە، پێشبینین دەردەکەوێت، پاشان پاشەکەوت بکە.
+        </p>
+      </section>
+      <section class="panel rounded-2xl p-4 space-y-3" id="galleryManager">
+        <h2 class="text-lg font-bold text-yellow-300">
+          بەڕێوەبردنی گەلەری — Gallery Manager
+        </h2>
+        <p class="small">
+          وێنە زیاد بکە، پێشبینینی بکە، یان بیسڕەوە. دوای پاشەکەوت، لە پەڕەی
+          Gallery دەردەکەوێت.
+        </p>
+        <div class="flex flex-wrap gap-3 items-center">
+          <input
+            id="galleryFiles"
+            type="file"
+            accept="image/*"
+            multiple
+            class="field"
+          /><button type="button" id="gallerySave" class="btn">
+            پاشەکەوتی گەلەری</button
+          ><span id="galleryCount" class="small"></span>
+        </div>
+        <div
+          id="galleryPreview"
+          class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"
+        ></div>
+      </section>
+    </main>
+    <script>
+      const STORE = "ttc_site_content";
+      // All Admin sections save only the fields they actually edit, merging against the latest server copy.
+      window.ttcSaveContentPatch = async function (patch) {
+        const latestResponse = await fetch('/api/content', { cache: 'no-store', credentials: 'same-origin' });
+        if (!latestResponse.ok) throw new Error('Could not load the latest server content.');
+        const latest = await latestResponse.json();
+        const merge = (base, incoming) => {
+          if (Array.isArray(incoming)) return incoming;
+          if (incoming && typeof incoming === 'object') {
+            const out = (base && typeof base === 'object' && !Array.isArray(base)) ? { ...base } : {};
+            Object.entries(incoming).forEach(([key, value]) => { out[key] = merge(out[key], value); });
+            return out;
+          }
+          return incoming;
+        };
+        const payload = merge(latest, patch || {});
+        const savedResponse = await fetch('/api/content', {
+          method: 'POST', credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+        });
+        if (!savedResponse.ok) throw new Error('Server rejected the save (' + savedResponse.status + ').');
+        const verifyResponse = await fetch('/api/content', { cache: 'no-store', credentials: 'same-origin' });
+        if (!verifyResponse.ok) throw new Error('Saved, but could not verify the server copy.');
+        const canonical = await verifyResponse.json();
+        localStorage.setItem(STORE, JSON.stringify(canonical));
+        return canonical;
+      };
+      const dirtyTextEdits = { ku: {}, ar: {}, en: {} };
+      let galleryDirty = false;
+      const groups = {
+        "ناڤیگەیشن و سەرپەڕە": [
+          "nav_overview",
+          "nav_structure",
+          "nav_views",
+          "nav_units",
+          "nav_amenities",
+          "nav_gallery",
+          "nav_contact",
+          "nav_book",
+        ],
+        "بەشی سەرەکی و ژمارەکان": [
+          "hero_badge",
+          "hero_title_1",
+          "hero_title_2",
+          "hero_subtitle",
+          "hero_location",
+          "hero_cta_primary",
+          "hero_cta_secondary",
+          "hero_card_tag",
+          "hero_img_caption_1",
+          "stat_1_num",
+          "stat_1_label",
+          "stat_2_num",
+          "stat_2_label",
+          "stat_3_num",
+          "stat_3_label",
+          "stat_4_num",
+          "stat_4_label",
+        ],
+        "پێکهاتە و نهۆمەکان": [
+          "struct_eyebrow",
+          "struct_title",
+          "struct_desc",
+          "tier_1_title",
+          "tier_1_sub",
+          "tier_2_title",
+          "tier_2_sub",
+          "tier_3_title",
+          "tier_3_sub",
+          "tier_4_title",
+          "tier_4_sub",
+        ],
+        دیمەنەکان: ["views_eyebrow", "views_title", "views_desc"],
+        "شوقە و نەخشەکان": [
+          "units_eyebrow",
+          "units_title",
+          "units_desc",
+          "unit_a_tab",
+          "unit_b_tab",
+          "blueprint_title",
+          "floorplate_label",
+          "floorplate_legend",
+          "spec_count",
+          "spec_feature",
+          "spec_gross_area",
+          "spec_net_area",
+          "spec_bedrooms",
+          "spec_per_floor",
+          "unit_inquire_btn",
+        ],
+        خزمەتگوزارییەکان: [
+          "amen_eyebrow",
+          "amen_title",
+          "amen_desc",
+          "am_1_t",
+          "am_1_d",
+          "am_2_t",
+          "am_2_d",
+          "am_3_t",
+          "am_3_d",
+          "am_4_t",
+          "am_4_d",
+          "am_5_t",
+          "am_5_d",
+          "am_6_t",
+          "am_6_d",
+          "am_7_t",
+          "am_7_d",
+          "am_8_t",
+          "am_8_d",
+        ],
+        "پەیوەندی و فۆڕم": [
+          "contact_eyebrow",
+          "contact_title",
+          "contact_desc",
+          "loc_label",
+          "loc_val",
+          "time_label",
+          "time_val",
+          "form_title",
+          "form_name",
+          "form_phone",
+          "form_unit_type",
+          "opt_type_a",
+          "opt_type_b",
+          "opt_penthouse",
+          "opt_mall",
+          "form_notes",
+          "form_submit",
+          "modal_title",
+          "modal_close",
+        ],
+        "گەلەری و فۆتەر": ["gallery_desc", "gallery_empty", "footer_copy"],
+        "وردەکاریی وردی هەر جۆرە نهۆمێک": [
+          "tier_detail_penthouse_badge",
+          "tier_detail_penthouse_title",
+          "tier_detail_penthouse_desc",
+          "tier_detail_penthouse_spec1",
+          "tier_detail_penthouse_spec2",
+          "tier_detail_residential_badge",
+          "tier_detail_residential_title",
+          "tier_detail_residential_desc",
+          "tier_detail_residential_spec1",
+          "tier_detail_residential_spec2",
+          "tier_detail_mall_badge",
+          "tier_detail_mall_title",
+          "tier_detail_mall_desc",
+          "tier_detail_mall_spec1",
+          "tier_detail_mall_spec2",
+          "tier_detail_parking_badge",
+          "tier_detail_parking_title",
+          "tier_detail_parking_desc",
+          "tier_detail_parking_spec1",
+          "tier_detail_parking_spec2",
+        ],
+        "دیمەن و وردەکارییەکانیان": [
+          "view_1_badge",
+          "view_1_title",
+          "view_1_desc",
+          "view_2_badge",
+          "view_2_title",
+          "view_2_desc",
+          "donum",
+          "nav_views",
+        ],
+        "وردەکاریی شوقەکان": [
+          "unit_detail_A_badge",
+          "unit_detail_A_title",
+          "unit_detail_A_subtitle",
+          "unit_detail_A_gross",
+          "unit_detail_A_net",
+          "unit_detail_A_beds",
+          "unit_detail_A_perFloor",
+          "unit_detail_B_badge",
+          "unit_detail_B_title",
+          "unit_detail_B_subtitle",
+          "unit_detail_B_gross",
+          "unit_detail_B_net",
+          "unit_detail_B_beds",
+          "unit_detail_B_perFloor",
+        ],
+      };
+      const labels = {
+        hero_title_1: "سەردێڕی سەرەکی - بەشی یەکەم",
+        hero_title_2: "سەردێڕی سەرەکی - بەشی دووەم",
+        hero_subtitle: "پوختەی ناساندنی پڕۆژە",
+        stat_1_num: "ژمارەی تاوەرەکان",
+        stat_1_label: "دەقی ژێر ژمارەی تاوەرەکان",
+        stat_2_num: "ژمارەی نهۆمەکان",
+        stat_2_label: "دەقی ژێر ژمارەی نهۆمەکان",
+        stat_3_num: "ژمارەی دیمەن و پارک",
+        stat_3_label: "دەقی ژێر دیمەن",
+        stat_4_num: "ژمارەی سەوزایی",
+        stat_4_label: "دەقی ژێر سەوزایی",
+        hero_badge: "نیشانەی سەرەوەی وێبسایت",
+        hero_location: "شوێنی پڕۆژە",
+        hero_cta_primary: "دوگمەی داواکردنی نرخ",
+        hero_cta_secondary: "دوگمەی بینینی یەکەکان",
+        hero_card_tag: "ناونیشانی کارتی وێنە",
+        hero_img_caption_1: "دەقی ژێر وێنەی سەرەکی",
+        views_eyebrow: "پێشەکیی دیمەنەکان",
+        views_title: "سەردێڕی دیمەنەکان",
+        views_desc: "ڕوونکردنەوەی دیمەنەکان",
+        unit_a_tab: "ناونیشانی شوقەی ڕووکن",
+        unit_b_tab: "ناونیشانی شوقەی ناوەڕاست",
+        blueprint_title: "سەردێڕی نەخشەی ئەندازیاری",
+        floorplate_label: "دەقی سەرەوەی هەڵبژاردنی یەکەکان",
+        floorplate_legend: "کلیل و ڕوونکردنەوەی ڕووبەر",
+        footer_copy: "دەقی خوارەوەی وێبسایت",
+        form_name: "ناوی تەواو *",
+        nav_units: "یەکە و نەخشەکان",
+        gallery_empty: "بەم زووانە وێنەکان زیاد دەکرێن.",
+        opt_penthouse: "پێنتهاوس یان دوبلێکس (٢ نهۆمی سەرەوە)",
+        unit_inquire_btn: "داواکردنی نرخ بۆ ئەم جۆرە شوقەیە",
+        loc_label: "ناونیشانی پڕۆژە",
+        am_3_t: "هۆڵی لەشجوانی (Gym)",
+        tier_3_sub:
+          "براندە جیهانییەکان، کافتریا، ڕێستۆرانت و سەنتەری بازاڕکردن",
+        tier_1_sub:
+          "دیمەنی ٣٦٠ پلە بەسەر هەموو شاری سلێمانی و پارکی هەواری شار",
+        opt_type_b: "شوقەی ناوەڕاست — ١٣٨ م² (٢ ژووری نوستن)",
+        amen_eyebrow: "ژیانێکی تەواو و بێ کەموکوڕی",
+        spec_net_area: "ڕووبەری صافی / تایبەتمەندی",
+        am_8_d: "یاریگای تۆپی پێ و باسکە + ٤ نهۆم گەراجی ژێرزەوی",
+        am_6_t: "ڕەوزە و حەزانە",
+        am_4_t: "سیکیوریتی ٢٤ کاتژمێری",
+        am_6_d: "باخچەی ساوایان و دایەنگەی سەلامەت بۆ منداڵان",
+        opt_mall: "دوکان و یەکەی بازرگانی لە مۆڵ",
+        am_2_t: "مەلەوانگەی داخراو",
+        am_5_d: "قوتابخانەی نموونەیی لەناو سنووری پڕۆژەکە",
+        opt_type_a: "شوقەی ڕووکن — ١٦٨.٦ م² (٣ ژووری نوستن)",
+        am_7_t: "خزمەتگوزاری غەسل",
+        spec_bedrooms: "ژووری نوستن",
+        am_5_t: "قوتابخانە (مەکتەب)",
+        units_desc:
+          "هەر نهۆمێکی نیشتەجێبوون لە ٨ شوقەی لوکس پێکدێت: ٤ یەکەی ڕووکن و ٤ یەکەی ناوەڕاست. جۆرێک هەڵبژێرە بۆ بینینی نەخشە و وردەکارییەکان.",
+        am_4_d: "چاودێری کامێرا و پاسەوانی بەردەوام",
+        tier_3_title: "٢ نهۆم: مۆڵ و بازاڕی مۆدێرن",
+        nav_book: "حجزکردن",
+        units_eyebrow: "٨ یەکە لە هەر نهۆمێکدا",
+        am_3_d: "نوێترین ئامێرە وەرزشییە جیهانییەکان",
+        units_title: "جۆری یەکەکان و نەخشەی ئەندازیاری",
+        loc_val: "سلێمانی - شەقامی ١١٠ مەتری، بەرامبەر پارکی هەواری شار",
+        nav_contact: "پەیوەندی",
+        nav_structure: "پێکهاتەی ٤٠ نهۆم",
+        spec_per_floor: "ژمارە لە هەر نهۆمێکدا",
+        struct_desc:
+          "کرتە لەسەر هەر بەشێکی تاوەرەکە بکە بۆ بینینی وردەکاریی نهۆمەکان لە ژێرزەوییەوە تا لوتکە.",
+        am_8_t: "یاریگا و گەراجی دەفن",
+        form_title: "فۆڕمی داواکردنی زانیاری و نرخ",
+        form_phone: "ژمارە تەلەفۆن (واتسئەپ) *",
+        nav_overview: "دەربارەی پڕۆژە",
+        nav_amenities: "خزمەتگوزارییەکان",
+        spec_feature: "تایبەتمەندی",
+        gallery_desc: "وێنەکانی پڕۆژەکە ببینە",
+        time_val: "٢ ساڵ و نیو (٣٠ مانگ)",
+        modal_title: "داواکارییەکەت بە سەرکەوتوویی نێردرا!",
+        contact_eyebrow: "پەیوەندیمان پێوە بکە",
+        struct_eyebrow: "ئەندازیارییەکی بێوێنە",
+        am_7_d: "شۆردن و ئوتوکردنی جلوبەرگ بە کوالێتی بەرز",
+        nav_views: "دوو دیمەنەکە",
+        amen_desc:
+          "هەموو پێداویستییەکانی خێزان، پەروەردە، وەرزش و بازاڕکردن لەناو خودی پڕۆژەکەدا بەردەستن.",
+        form_unit_type: "جۆری یەکەی دڵخواز",
+        nav_gallery: "گەلەری",
+        tier_4_title: "٤ نهۆمی ژێرزەوی: گەراجی دەفن",
+        spec_gross_area: "ڕووبەری گشتی (Gross Area)",
+        tier_2_title: "٣٢ نهۆم: یەکەی نیشتەجێبوون",
+        tier_2_sub:
+          "٨ یەکە لە هەر نهۆمێکدا (٤ ڕووکن ١٦٨.٦م² + ٤ ناوەڕاست ١٣٨م²)",
+        am_2_d: "مەلەوانگەی ستاندارد بۆ پیاوان و خانمان",
+        time_label: "کاتی ڕادەستکردن",
+        tier_1_title: "٢ نهۆمی سەرەوە: پێنتهاوس و دوبلێکس",
+        spec_count: "ژمارەی نهۆم",
+        am_1_d: "٢ نهۆم مۆڵ و مارکێتی مۆدێرن لەناو تاوەرەکاندا",
+        contact_title: "ئێستا یەکەی خۆت لە توین تاوەرز حجز بکە",
+        tier_4_sub:
+          "پارکی ئۆتۆمبێلی داخراو و پارێزراو بە سیستەمی سیکیوریتی زیرەک",
+        form_notes: "تێبینی یان پرسیار (ئارەزوومەندانە)",
+        modal_close: "باشە، سوپاس",
+        amen_title: "خزمەتگوزارییە شاهانەکانی پڕۆژە",
+        struct_title: "پێکهاتەی ٤٠ نهۆمی هەر تاوەرێک",
+        contact_desc:
+          "تیمی فرۆشتنی ئێمە ئامادەن بۆ وەڵامدانەوەی هەموو پرسیارەکانتان دەربارەی نرخەکان، شێوازی قیست و ڕادەستکردنی کلیل لە ماوەی ٢ ساڵ و نیودا.",
+        form_submit: "ناردنی داواکاری",
+        am_1_t: "مۆڵ و بازاڕ",
+        tier_detail_penthouse_badge: "وردەکاری نهۆمی penthouse — badge",
+        tier_detail_penthouse_title: "وردەکاری نهۆمی penthouse — title",
+        tier_detail_penthouse_desc: "وردەکاری نهۆمی penthouse — desc",
+        tier_detail_penthouse_spec1: "وردەکاری نهۆمی penthouse — spec1",
+        tier_detail_penthouse_spec2: "وردەکاری نهۆمی penthouse — spec2",
+        tier_detail_residential_badge: "وردەکاری نهۆمی residential — badge",
+        tier_detail_residential_title: "وردەکاری نهۆمی residential — title",
+        tier_detail_residential_desc: "وردەکاری نهۆمی residential — desc",
+        tier_detail_residential_spec1: "وردەکاری نهۆمی residential — spec1",
+        tier_detail_residential_spec2: "وردەکاری نهۆمی residential — spec2",
+        tier_detail_mall_badge: "وردەکاری نهۆمی mall — badge",
+        tier_detail_mall_title: "وردەکاری نهۆمی mall — title",
+        tier_detail_mall_desc: "وردەکاری نهۆمی mall — desc",
+        tier_detail_mall_spec1: "وردەکاری نهۆمی mall — spec1",
+        tier_detail_mall_spec2: "وردەکاری نهۆمی mall — spec2",
+        tier_detail_parking_badge: "وردەکاری نهۆمی parking — badge",
+        tier_detail_parking_title: "وردەکاری نهۆمی parking — title",
+        tier_detail_parking_desc: "وردەکاری نهۆمی parking — desc",
+        tier_detail_parking_spec1: "وردەکاری نهۆمی parking — spec1",
+        tier_detail_parking_spec2: "وردەکاری نهۆمی parking — spec2",
+        view_1_badge: "View 1 Badge",
+        view_1_title: "View 1 Title",
+        view_1_desc: "View 1 Desc",
+        view_2_badge: "View 2 Badge",
+        view_2_title: "View 2 Title",
+        view_2_desc: "View 2 Desc",
+        donum: "Donum",
+        unit_detail_A_badge: "وردەکاری شوقەی ڕووکن — badge",
+        unit_detail_A_title: "وردەکاری شوقەی ڕووکن — title",
+        unit_detail_A_subtitle: "وردەکاری شوقەی ڕووکن — subtitle",
+        unit_detail_A_gross: "وردەکاری شوقەی ڕووکن — gross",
+        unit_detail_A_net: "وردەکاری شوقەی ڕووکن — net",
+        unit_detail_A_beds: "وردەکاری شوقەی ڕووکن — beds",
+        unit_detail_A_perFloor: "وردەکاری شوقەی ڕووکن — perFloor",
+        unit_detail_B_badge: "وردەکاری شوقەی ناوەڕاست — badge",
+        unit_detail_B_title: "وردەکاری شوقەی ناوەڕاست — title",
+        unit_detail_B_subtitle: "وردەکاری شوقەی ناوەڕاست — subtitle",
+        unit_detail_B_gross: "وردەکاری شوقەی ناوەڕاست — gross",
+        unit_detail_B_net: "وردەکاری شوقەی ناوەڕاست — net",
+        unit_detail_B_beds: "وردەکاری شوقەی ناوەڕاست — beds",
+        unit_detail_B_perFloor: "وردەکاری شوقەی ناوەڕاست — perFloor",
+      };
+      const defaults = {
+        ku: {
+          nav_overview: "دەربارەی پڕۆژە",
+          nav_structure: "پێکهاتەی ٤٠ نهۆم",
+          nav_views: "دوو دیمەنەکە",
+          nav_units: "یەکە و نەخشەکان",
+          nav_amenities: "خزمەتگوزارییەکان",
+          nav_gallery: "گەلەری",
+          gallery_desc: "وێنەکانی پڕۆژەکە ببینە",
+          gallery_empty: "بەم زووانە وێنەکان زیاد دەکرێن.",
+          nav_contact: "پەیوەندی",
+          nav_book: "حجزکردن",
+          hero_badge: "ڕادەستکردنی کلیل لە ماوەی ٢ ساڵ و نیودا",
+          hero_title_1: "شکۆی نیشتەجێبوون لە",
+          hero_title_2: "توین تاوەرز کاپیتاڵ",
+          hero_subtitle:
+            "پڕۆژەیەکی نیشتەجێبوون و بازرگانی ناوازە بە کوالێتی بەرزی جیهانی (Luxury High Quality) لە سلێمانی، بە دیمەنێکی ئەفسوناوی بەرامبەر ٤,٠٠٠ دۆنم پارکی هەواری شار و ١٣,٥٠٠ مەتر سەوزایی تایبەت.",
+          hero_location:
+            "سلێمانی - شەقامی ١١٠ مەتری، بەرامبەر پارکی هەواری شار",
+          hero_cta_primary: "داواکردنی نرخ و حجزکردن",
+          hero_cta_secondary: "بینینی یەکە و نەخشەکان",
+          hero_card_tag: "پڕۆژەی VIP",
+          hero_img_caption_1: "دیزاینی مۆدێرن بە ڕووناکی شەوانە",
+          stat_1_num: "٢ تاوەر",
+          stat_1_label: "تاوەری نیشتەجێبوونی ناوازە",
+          stat_2_num: "٤٠ نهۆم",
+          stat_2_label: "بەرزیی هەر تاوەرێک",
+          stat_3_num: "٤,٠٠٠ دۆنم",
+          stat_3_label: "دیمەنی پارکی هەواری شار",
+          stat_4_num: "١٣,٥٠٠ م²",
+          stat_4_label: "ڕووبەری سەوزایی تایبەت",
+          struct_eyebrow: "ئەندازیارییەکی بێوێنە",
+          struct_title: "پێکهاتەی ٤٠ نهۆمی هەر تاوەرێک",
+          struct_desc:
+            "کرتە لەسەر هەر بەشێکی تاوەرەکە بکە بۆ بینینی وردەکاریی نهۆمەکان لە ژێرزەوییەوە تا لوتکە.",
+          tier_1_title: "٢ نهۆمی سەرەوە: پێنتهاوس و دوبلێکس",
+          tier_1_sub:
+            "دیمەنی ٣٦٠ پلە بەسەر هەموو شاری سلێمانی و پارکی هەواری شار",
+          tier_2_title: "٣٢ نهۆم: یەکەی نیشتەجێبوون",
+          tier_2_sub:
+            "٨ یەکە لە هەر نهۆمێکدا (٤ ڕووکن ١٦٨.٦م² + ٤ ناوەڕاست ١٣٨م²)",
+          tier_3_title: "٢ نهۆم: مۆڵ و بازاڕی مۆدێرن",
+          tier_3_sub:
+            "براندە جیهانییەکان، کافتریا، ڕێستۆرانت و سەنتەری بازاڕکردن",
+          tier_4_title: "٤ نهۆمی ژێرزەوی: گەراجی دەفن",
+          tier_4_sub:
+            "پارکی ئۆتۆمبێلی داخراو و پارێزراو بە سیستەمی سیکیوریتی زیرەک",
+          spec_count: "ژمارەی نهۆم",
+          spec_feature: "تایبەتمەندی",
+          views_eyebrow: "سروشت و شارستانیەت",
+          views_title: "دوو دیمەنی (View) ناوازە و بێهاوتا",
+          views_desc:
+            "هەموو شوقەکانی توین تاوەرز کاپیتاڵ سوودمەندن لە هەوای پاک و دیمەنی سەوزایی لە هەردوو ڕووەوە.",
+          view_1_badge: "ڕووی یەکەم (Front View)",
+          donum: "دۆنم",
+          view_1_title: "دیمەنی پارکی گەشتیاری هەواری شار",
+          view_1_desc:
+            "ڕووە سەرەکییەکەی تاوەرەکان ڕاستەوخۆ دەکەوێتە سەر شەقامی ١١٠ مەتری بەرامبەر پارکی هەواری شار کە یەکێکە لە گەورەترین پارکە گەشتیارییەکانی عێراق و کوردستان بە ڕووبەری ٤,٠٠٠ دۆنم.",
+          view_2_badge: "ڕووی دووەم (Garden View)",
+          view_2_title: "سەوزایی تایبەت، نافورە و یاریگاکان",
+          view_2_desc:
+            "ڕووەکەی تری پڕۆژەکە دەکەوێتە سەر ١٣,٥٠٠ مەتر دووجا سەوزایی، باخچەی ناوازە، نافورەی مۆدێرن، ڕێڕەوی پیاسەکردن و یاریگای تۆپی پێ و باسکە بۆ دانیشتووان.",
+          units_eyebrow: "٨ یەکە لە هەر نهۆمێکدا",
+          units_title: "جۆری یەکەکان و نەخشەی ئەندازیاری",
+          units_desc:
+            "هەر نهۆمێکی نیشتەجێبوون لە ٨ شوقەی لوکس پێکدێت: ٤ یەکەی ڕووکن و ٤ یەکەی ناوەڕاست. جۆرێک هەڵبژێرە بۆ بینینی نەخشە و وردەکارییەکان.",
+          unit_a_tab: "شوقەی ڕووکن — ١٦٨.٦ م² (٣ نوستن)",
+          unit_b_tab: "شوقەی ناوەڕاست — ١٣٨ م² (٢ نوستن)",
+          spec_gross_area: "ڕووبەری گشتی (Gross Area)",
+          spec_net_area: "ڕووبەری صافی / تایبەتمەندی",
+          spec_bedrooms: "ژووری نوستن",
+          spec_per_floor: "ژمارە لە هەر نهۆمێکدا",
+          unit_inquire_btn: "داواکردنی نرخ بۆ ئەم جۆرە شوقەیە",
+          blueprint_title:
+            "نەخشەی ئەندازیاری یەکەکە (Architectural Floor Plan)",
+          floorplate_label:
+            "دابەشبوونی ٨ یەکەکە لە هەر نهۆمێکدا (کرتە بکە بۆ گۆڕین):",
+          floorplate_legend: "ڕووکن: ١٦٨.٦م² | ناوەڕاست: ١٣٨م²",
+          amen_eyebrow: "ژیانێکی تەواو و بێ کەموکوڕی",
+          amen_title: "خزمەتگوزارییە شاهانەکانی پڕۆژە",
+          amen_desc:
+            "هەموو پێداویستییەکانی خێزان، پەروەردە، وەرزش و بازاڕکردن لەناو خودی پڕۆژەکەدا بەردەستن.",
+          am_1_t: "مۆڵ و بازاڕ",
+          am_1_d: "٢ نهۆم مۆڵ و مارکێتی مۆدێرن لەناو تاوەرەکاندا",
+          am_2_t: "مەلەوانگەی داخراو",
+          am_2_d: "مەلەوانگەی ستاندارد بۆ پیاوان و خانمان",
+          am_3_t: "هۆڵی لەشجوانی (Gym)",
+          am_3_d: "نوێترین ئامێرە وەرزشییە جیهانییەکان",
+          am_4_t: "سیکیوریتی ٢٤ کاتژمێری",
+          am_4_d: "چاودێری کامێرا و پاسەوانی بەردەوام",
+          am_5_t: "قوتابخانە (مەکتەب)",
+          am_5_d: "قوتابخانەی نموونەیی لەناو سنووری پڕۆژەکە",
+          am_6_t: "ڕەوزە و حەزانە",
+          am_6_d: "باخچەی ساوایان و دایەنگەی سەلامەت بۆ منداڵان",
+          am_7_t: "خزمەتگوزاری غەسل",
+          am_7_d: "شۆردن و ئوتوکردنی جلوبەرگ بە کوالێتی بەرز",
+          am_8_t: "یاریگا و گەراجی دەفن",
+          am_8_d: "یاریگای تۆپی پێ و باسکە + ٤ نهۆم گەراجی ژێرزەوی",
+          contact_eyebrow: "پەیوەندیمان پێوە بکە",
+          contact_title: "ئێستا یەکەی خۆت لە توین تاوەرز حجز بکە",
+          contact_desc:
+            "تیمی فرۆشتنی ئێمە ئامادەن بۆ وەڵامدانەوەی هەموو پرسیارەکانتان دەربارەی نرخەکان، شێوازی قیست و ڕادەستکردنی کلیل لە ماوەی ٢ ساڵ و نیودا.",
+          loc_label: "ناونیشانی پڕۆژە",
+          loc_val: "سلێمانی - شەقامی ١١٠ مەتری، بەرامبەر پارکی هەواری شار",
+          time_label: "کاتی ڕادەستکردن",
+          time_val: "٢ ساڵ و نیو (٣٠ مانگ)",
+          form_title: "فۆڕمی داواکردنی زانیاری و نرخ",
+          form_name: "ناوی تەواو *",
+          form_phone: "ژمارە تەلەفۆن (واتسئەپ) *",
+          form_unit_type: "جۆری یەکەی دڵخواز",
+          opt_type_a: "شوقەی ڕووکن — ١٦٨.٦ م² (٣ ژووری نوستن)",
+          opt_type_b: "شوقەی ناوەڕاست — ١٣٨ م² (٢ ژووری نوستن)",
+          opt_penthouse: "پێنتهاوس یان دوبلێکس (٢ نهۆمی سەرەوە)",
+          opt_mall: "دوکان و یەکەی بازرگانی لە مۆڵ",
+          form_notes: "تێبینی یان پرسیار (ئارەزوومەندانە)",
+          form_submit: "ناردنی داواکاری",
+          footer_copy:
+            "© ٢٠٢٦ پڕۆژەی توین تاوەرز کاپیتاڵ - سلێمانی. هەموو مافەکان پارێزراون.",
+          modal_title: "داواکارییەکەت بە سەرکەوتوویی نێردرا!",
+          modal_close: "باشە، سوپاس",
+          tier_detail_penthouse_badge: "نهۆمی 39 - 40",
+          tier_detail_penthouse_title: "پێنتهاوس و دوبلێکسی شاهانە",
+          tier_detail_penthouse_desc:
+            "دوو نهۆمی لوتکەی هەر تاوەرێک تەرخانکراون بۆ شوقەی پێنتهاوس و دوبلێکسی زۆر فراوان بە سەقفی بەرز، باڵکۆنی پانۆراما و دیمەنی ڕاستەوخۆ بەسەر پارکی هەواری شار و شاری سلێمانیدا.",
+          tier_detail_penthouse_spec1: "٢ نهۆمی سەرەوە",
+          tier_detail_penthouse_spec2: "دیمەنی پانۆرامای VIP",
+          tier_detail_residential_badge: "32 نهۆمی نیشتەجێبوون",
+          tier_detail_residential_title:
+            "یەکە نیشتەجێبوونە لوکسەکان (8 یەکە/نهۆم)",
+          tier_detail_residential_desc:
+            "هەر نهۆمێک لە 8 شوقە پێکدێت: 4 شوقەی ڕووکن بە ڕووبەری 168.6 m² و 4 شوقەی ناوەڕاست بە ڕووبەری 138 m².",
+          tier_detail_residential_spec1: "32 نهۆم",
+          tier_detail_residential_spec2: "8 یەکە لە هەر نهۆمێکدا",
+          tier_detail_mall_badge: "2 نهۆمی بازرگانی",
+          tier_detail_mall_title: "مۆڵ و سەنتەری بازاڕکردنی مۆدێرن",
+          tier_detail_mall_desc:
+            "دوو نهۆمی یەکەمی تاوەرەکان بۆ مۆڵ و بازاڕی مۆدێرن تەرخانکراون.",
+          tier_detail_mall_spec1: "2 نهۆمی فراوان",
+          tier_detail_mall_spec2: "براند و ڕێستۆرانتی جیهانی",
+          tier_detail_parking_badge: "4 نهۆمی ژێرزەوی",
+          tier_detail_parking_title: "گەراجی دەفنی ژێرزەوی",
+          tier_detail_parking_desc:
+            "چوار نهۆمی تەواو لە ژێر زەویدا بۆ پارکی ئۆتۆمبێلی دانیشتووان و میوانان تەرخانکراون.",
+          tier_detail_parking_spec1: "4 نهۆمی ژێرزەوی",
+          tier_detail_parking_spec2: "پارێزراو و پەیوەست بە مەسعەد",
+          unit_detail_A_badge: "4 یەکە لە هەر نهۆمێکدا (ڕووکن)",
+          unit_detail_A_title: "شوقەی ڕووکنی پانۆراما (3 ژووری نوستن)",
+          unit_detail_A_subtitle: "باڵکۆنی فراوانی شێوە L بە دیمەنی کراوە",
+          unit_detail_A_gross: "168.6 m²",
+          unit_detail_A_net: "باڵکۆنی شێوە L + 3 نوستن",
+          unit_detail_A_beds: "3 ژووری نوستن (1 ماستەر)",
+          unit_detail_A_perFloor: "4 شوقەی ڕووکن لە هەر نهۆمێکدا",
+          unit_detail_B_badge: "4 یەکە لە هەر نهۆمێکدا (ناوەڕاست)",
+          unit_detail_B_title: "شوقەی ناوەڕاست (2 ژووری نوستن)",
+          unit_detail_B_subtitle: "باڵکۆنی پانۆرامایی فراوان",
+          unit_detail_B_gross: "138 m²",
+          unit_detail_B_net: "ڕووبەری صافی 120 m²",
+          unit_detail_B_beds: "2 ژووری نوستن",
+          unit_detail_B_perFloor: "4 شوقەی ناوەڕاست لە هەر نهۆمێکدا",
+        },
+        ar: {
+          nav_overview: "عن المشروع",
+          nav_structure: "هيكلية الـ ٤٠ طابقاً",
+          nav_views: "الإطلالتان",
+          nav_units: "الوحدات والمخططات",
+          nav_amenities: "المرافق والخدمات",
+          nav_gallery: "معرض الصور",
+          gallery_desc: "استكشف صور المشروع",
+          gallery_empty: "ستتم إضافة الصور قريباً.",
+          nav_contact: "تواصل معنا",
+          nav_book: "احجز الآن",
+          hero_badge: "تسليم المفاتيح خلال سنتين ونصف فقط",
+          hero_title_1: "فخامة السكن العصري في",
+          hero_title_2: "توين تاورز كابيتال",
+          hero_subtitle:
+            "مشروع سكني وتجاري فائق الفخامة (Luxury High Quality) في السليمانية، يتمتع بإطلالة ساحرة مباشرة على منتزه هواري شار بمساحة ٤,٠٠٠ دونم و١٣,٥٠٠ متر مربع من المساحات الخضراء الخاصة.",
+          hero_location: "السليمانية - شارع الـ ١١٠ متر، مقابل منتزه هواري شار",
+          hero_cta_primary: "اطلب الأسعار والحجز",
+          hero_cta_secondary: "استكشف الوحدات والمخططات",
+          hero_card_tag: "مشروع VIP",
+          hero_img_caption_1: "تصميم معماري حديث بإضاءة ليلية ساحرة",
+          stat_1_num: "٢ برجان",
+          stat_1_label: "أبراج سكنية فاخرة",
+          stat_2_num: "٤٠ طابقاً",
+          stat_2_label: "ارتفاع كل برج",
+          stat_3_num: "٤,٠٠٠ دونم",
+          stat_3_label: "إطلالة منتزه هواري شار",
+          stat_4_num: "١٣,٥٠٠ م²",
+          stat_4_label: "مساحات خضراء خاصة",
+          struct_eyebrow: "هندسة معمارية متكاملة",
+          struct_title: "توزيع الـ ٤٠ طابقاً في كل برج",
+          struct_desc:
+            "اضغط على أي قسم من البرج لاستعراض تفاصيل الطوابق من تحت الأرض وحتى القمة.",
+          tier_1_title: "أعلى طابقين: بنتهاوس ودوبلكس",
+          tier_1_sub:
+            "إطلالة بانورامية ٣٦٠ درجة على مدينة السليمانية ومنتزه هواري شار",
+          tier_2_title: "٣٢ طابقاً: وحدات سكنية فاخرة",
+          tier_2_sub: "٨ شقق في كل طابق (٤ ركنية ١٦٨.٦م² + ٤ وسطية ١٣٨م²)",
+          tier_3_title: "طابقان: مول وسوق تجاري حديث",
+          tier_3_sub:
+            "أرقى العلامات التجارية، مطاعم، كافيهات ومركز تسوق متكامل",
+          tier_4_title: "٤ طوابق تحت الأرض: كراج سيارات",
+          tier_4_sub: "مواقف سيارات مغلقة ومؤمنة بالكامل بنظام حماية ذكي",
+          spec_count: "عدد الطوابق",
+          spec_feature: "الميزة الرئيسية",
+          views_eyebrow: "الطبيعة والحداثة",
+          views_title: "إطلالتان ساحرتان بلا مثيل",
+          views_desc:
+            "تتمتع جميع شقق توين تاورز كابيتال بالهواء النقي والإطلالات الخضراء المفتوحة من كلا الجانبين.",
+          view_1_badge: "الواجهة الأمامية (Front View)",
+          donum: "دونم",
+          view_1_title: "إطلالة منتزه هواري شار السياحي",
+          view_1_desc:
+            "تطل الواجهة الرئيسية للأبراج مباشرة على شارع الـ ١١٠ متر أمام منتزه هواري شار الذي يعد من أكبر المنتزهات السياحية بمساحة ٤,٠٠٠ دونم.",
+          view_2_badge: "الواجهة الخلفية (Garden View)",
+          view_2_title: "حدائق خاصة، نوافير وملاعب رياضية",
+          view_2_desc:
+            "تطل الواجهة الثانية للمشروع على ١٣,٥٠٠ متر مربع من المساحات الخضراء، النوافير الراقصة، ممرات المشي وملاعب كرة القدم والسلة.",
+          units_eyebrow: "٨ وحدات في كل طابق",
+          units_title: "أنواع الوحدات والمخططات الهندسية",
+          units_desc:
+            "يتكون كل طابق سكني من ٨ شقق فاخرة: ٤ شقق ركنية و٤ شقق وسطية. اختر النوع لاستعراض المخطط والتفاصيل.",
+          unit_a_tab: "شقة ركنية — ١٦٨.٦ م² (٣ غرف نوم)",
+          unit_b_tab: "شقة وسطية — ١٣٨ م² (٢ غرفتا نوم)",
+          spec_gross_area: "المساحة الإجمالية (Gross Area)",
+          spec_net_area: "المساحة الصافية / الميزة",
+          spec_bedrooms: "غرف النوم",
+          spec_per_floor: "العدد في كل طابق",
+          unit_inquire_btn: "استفسر عن سعر هذه الوحدة",
+          blueprint_title: "المخطط الهندسي للوحدة (Architectural Floor Plan)",
+          floorplate_label:
+            "توزيع الوحدات الـ ٨ في الطابق الواحد (اضغط للتبديل):",
+          floorplate_legend: "ركنية: ١٦٨.٦م² | وسطية: ١٣٨م²",
+          amen_eyebrow: "حياة متكاملة الرفاهية",
+          amen_title: "المرافق والخدمات الفاخرة",
+          amen_desc:
+            "جميع احتياجات العائلة من التسوق، التعليم، الرياضة والترفيه متوفرة داخل حدود المشروع.",
+          am_1_t: "مول وسوق تجاري",
+          am_1_d: "طابقان من المحلات التجارية والماركات العالمية",
+          am_2_t: "مسبح مغلق",
+          am_2_d: "مسبح بمواصفات عالمية للرجال والنساء",
+          am_3_t: "نادي رياضي (Gym)",
+          am_3_d: "أحدث الأجهزة الرياضية واللياقة البدنية",
+          am_4_t: "أمن وحماية ٢٤/٧",
+          am_4_d: "كاميرات مراقبة وحراسة أمنية على مدار الساعة",
+          am_5_t: "مدرسة نموذجية",
+          am_5_d: "مدرسة متكاملة داخل مجمع المشروع",
+          am_6_t: "روضة وحضانة",
+          am_6_d: "رعاية آمنة وتعليم حديث للأطفال",
+          am_7_t: "خدمة غسيل الملابس",
+          am_7_d: "خدمة غسيل وكي الملابس بمعايير فندقية",
+          am_8_t: "ملاعب وكراج تحت الأرض",
+          am_8_d: "ملاعب كرة قدم وسلة + ٤ طوابق كراج تحت الأرض",
+          contact_eyebrow: "تواصل معنا",
+          contact_title: "احجز وحدتك الآن في توين تاورز",
+          contact_desc:
+            "فريق المبيعات لدينا جاهز للإجابة على جميع استفساراتكم حول الأسعار وخطط الدفع والتسليم خلال سنتين ونصف.",
+          loc_label: "موقع المشروع",
+          loc_val: "السليمانية - شارع الـ ١١٠ متر، مقابل منتزه هواري شار",
+          time_label: "موعد التسليم",
+          time_val: "سنتان ونصف (٣٠ شهراً)",
+          form_title: "استمارة طلب الأسعار والحجز",
+          form_name: "الاسم الكامل *",
+          form_phone: "رقم الهاتف (واتساب) *",
+          form_unit_type: "نوع الوحدة المفضلة",
+          opt_type_a: "شقة ركنية — ١٦٨.٦ م² (٣ غرف نوم)",
+          opt_type_b: "شقة وسطية — ١٣٨ م² (غرفتا نوم)",
+          opt_penthouse: "بنتهاوس أو دوبلكس (أعلى طابقين)",
+          opt_mall: "محل تجاري في المول",
+          form_notes: "ملاحظات أو استفسارات (اختياري)",
+          form_submit: "إرسال الطلب",
+          footer_copy:
+            "© ٢٠٢٦ مشروع توين تاورز كابيتال - السليمانية. جميع الحقوق محفوظة.",
+          modal_title: "تم إرسال طلبك بنجاح!",
+          modal_close: "حسناً، شكراً",
+          tier_detail_penthouse_badge: "الطابق 39 - 40",
+          tier_detail_penthouse_title: "بنتهاوس ودوبلكس ملكي",
+          tier_detail_penthouse_desc:
+            "تم تخصيص أعلى طابقين في كل برج لشقق البنتهاوس والدوبلكس الفاخرة ذات الأسقف العالية والتراسات البانورامية المطلة مباشرة على منتزه هواري شار ومدينة السليمانية.",
+          tier_detail_penthouse_spec1: "أعلى طابقين",
+          tier_detail_penthouse_spec2: "إطلالة بانورامية VIP",
+          tier_detail_residential_badge: "32 طابقاً سكنياً",
+          tier_detail_residential_title: "الوحدات السكنية الفاخرة (8 شقق/طابق)",
+          tier_detail_residential_desc:
+            "يتكون كل طابق من 8 شقق: 4 شقق ركنية بمساحة 168.6 م² و4 شقق وسطية بمساحة 138 م².",
+          tier_detail_residential_spec1: "32 طابقاً",
+          tier_detail_residential_spec2: "8 وحدات في كل طابق",
+          tier_detail_mall_badge: "طابقان تجاريان",
+          tier_detail_mall_title: "مول ومركز تسوق عصري",
+          tier_detail_mall_desc:
+            "يضم الطابقان الأولان مولاً تجارياً وسوقاً حديثاً.",
+          tier_detail_mall_spec1: "طابقان واسِعان",
+          tier_detail_mall_spec2: "علامات تجارية ومطاعم عالمية",
+          tier_detail_parking_badge: "4 طوابق تحت الأرض",
+          tier_detail_parking_title: "مواقف سيارات تحت الأرض",
+          tier_detail_parking_desc:
+            "أربعة طوابق تحت الأرض مخصصة لمواقف سيارات السكان والضيوف.",
+          tier_detail_parking_spec1: "4 طوابق تحت الأرض",
+          tier_detail_parking_spec2: "مؤمن ومتصل بالمصاعد",
+          unit_detail_A_badge: "4 وحدات في كل طابق (ركنية)",
+          unit_detail_A_title: "شقة ركنية بانورامية (3 غرف نوم)",
+          unit_detail_A_subtitle: "شرفة واسعة على شكل L بإطلالة مفتوحة",
+          unit_detail_A_gross: "168.6 م²",
+          unit_detail_A_net: "شرفة على شكل L + 3 غرف نوم",
+          unit_detail_A_beds: "3 غرف نوم (1 ماستر)",
+          unit_detail_A_perFloor: "4 شقق ركنية في كل طابق",
+          unit_detail_B_badge: "4 وحدات في كل طابق (وسطية)",
+          unit_detail_B_title: "شقة وسطية (غرفتا نوم)",
+          unit_detail_B_subtitle: "شرفة بانورامية واسعة",
+          unit_detail_B_gross: "138 م²",
+          unit_detail_B_net: "المساحة الصافية 120 م²",
+          unit_detail_B_beds: "غرفتا نوم",
+          unit_detail_B_perFloor: "4 شقق وسطية في كل طابق",
+        },
+        en: {
+          nav_overview: "Project overview",
+          nav_structure: "40-floor structure",
+          nav_units: "Apartments & plans",
+          nav_amenities: "Amenities",
+          nav_gallery: "Gallery",
+          nav_contact: "Contact",
+          nav_book: "Enquire now",
+          hero_badge: "Key handover in 2.5 years",
+          hero_title_1: "A distinguished way to live at",
+          hero_title_2: "Twin Towers Capital",
+          hero_subtitle:
+            "A premium residential and commercial development in Sulaymaniyah, designed for elevated everyday living.",
+          hero_location: "Sulaymaniyah, Iraq",
+          hero_cta_primary: "Request prices & availability",
+          hero_cta_secondary: "Explore apartments & plans",
+          hero_card_tag: "PREMIUM DEVELOPMENT",
+          stat_1_num: "2 Towers",
+          stat_1_label: "Distinctive residential towers",
+          stat_2_num: "40 Floors",
+          stat_2_label: "In each tower",
+          stat_3_label: "Landscaped surroundings",
+          stat_4_label: "A new standard of living",
+          struct_eyebrow: "Thoughtful architecture",
+          struct_title: "40 floors in each tower",
+          struct_desc:
+            "Select a part of the tower to explore its floor information, from the lower levels to the top.",
+          units_eyebrow: "Designed for modern living",
+          units_title: "Apartment types & floor plans",
+          units_desc:
+            "Explore the apartment types and their floor plans. Contact our team for current availability.",
+          amen_eyebrow: "A complete lifestyle",
+          amen_title: "Lifestyle amenities",
+          amen_desc:
+            "A range of services and spaces designed to support everyday family life.",
+          contact_eyebrow: "Get in touch",
+          contact_title: "Contact our sales team",
+          contact_desc: "Send an enquiry and our team will get back to you.",
+          form_title: "Request information",
+          form_name: "Full name",
+          form_phone: "Phone number",
+          form_notes: "Your message",
+          form_submit: "Send enquiry",
+          form_unit_type: "Apartment type",
+          unit_inquire_btn: "Enquire about this unit",
+          blueprint_title: "Floor plan",
+          modal_title: "Project details",
+          modal_close: "Close",
+          nav_views: "",
+          time_label: "Handover target",
+          time_val: "2.5 years",
+          loc_label: "Location",
+          loc_val: "Sulaymaniyah, Iraq",
+          footer_copy: "Twin Towers Capital. All rights reserved.",
+          gallery_desc: "Explore project images",
+          gallery_empty: "Project images will be added soon.",
+          hero_img_caption_1: "Modern design illuminated at night",
+          stat_3_num: "4,000 dunams",
+          stat_4_num: "13,500 m²",
+          tier_1_title: "Top 2 floors: Penthouses and duplexes",
+          tier_1_sub:
+            "Panoramic 360° views over Sulaymaniyah and Hawari Shar Park",
+          tier_2_title: "32 floors: Residential apartments",
+          tier_2_sub:
+            "8 apartments per floor: 4 corner units (168.6 m²) and 4 middle units (138 m²)",
+          tier_3_title: "2 floors: Modern mall and market",
+          tier_3_sub:
+            "International brands, cafés, restaurants and shopping centre",
+          tier_4_title: "4 basement floors: Secure parking",
+          tier_4_sub: "Enclosed parking with smart security systems",
+          spec_count: "Floor count",
+          spec_feature: "Features",
+          views_eyebrow: "Nature and urban living",
+          views_title: "A remarkable setting",
+          views_desc: "Enjoy landscaped surroundings and open views.",
+          view_1_badge: "View 1 Badge",
+          donum: "Donum",
+          view_1_title: "View 1 Title",
+          view_1_desc: "View 1 Desc",
+          view_2_badge: "View 2 Badge",
+          view_2_title: "View 2 Title",
+          view_2_desc: "View 2 Desc",
+          unit_a_tab: "Corner apartment — 168.6 m² (3 bedrooms)",
+          unit_b_tab: "Middle apartment — 138 m² (2 bedrooms)",
+          spec_gross_area: "Gross area",
+          spec_net_area: "Net area",
+          spec_bedrooms: "Bedrooms",
+          spec_per_floor: "Apartments per floor",
+          floorplate_label:
+            "8 apartments on each typical floor (select to switch):",
+          floorplate_legend: "Corner: 168.6 m² | Middle: 138 m²",
+          am_1_t: "Am 1 T",
+          am_1_d: "Am 1 D",
+          am_2_t: "Am 2 T",
+          am_2_d: "Am 2 D",
+          am_3_t: "Am 3 T",
+          am_3_d: "Am 3 D",
+          am_4_t: "Am 4 T",
+          am_4_d: "Am 4 D",
+          am_5_t: "Am 5 T",
+          am_5_d: "Am 5 D",
+          am_6_t: "Am 6 T",
+          am_6_d: "Am 6 D",
+          am_7_t: "Am 7 T",
+          am_7_d: "Am 7 D",
+          am_8_t: "Am 8 T",
+          am_8_d: "Am 8 D",
+          opt_type_a: "Corner apartment — 168.6 m²",
+          opt_type_b: "Middle apartment — 138 m²",
+          opt_penthouse: "Penthouse",
+          opt_mall: "Commercial shop",
+          tier_detail_penthouse_badge: "Floors 39–40",
+          tier_detail_penthouse_title: "Luxury penthouses and duplexes",
+          tier_detail_penthouse_desc:
+            "The top two floors of each tower are dedicated to spacious penthouses and duplexes, featuring high ceilings, panoramic balconies and direct views of Hawari Shar Park and Sulaymaniyah.",
+          tier_detail_penthouse_spec1: "Top 2 floors",
+          tier_detail_penthouse_spec2: "VIP panoramic views",
+          tier_detail_residential_badge: "32 residential floors",
+          tier_detail_residential_title:
+            "Luxury residential apartments (8 per floor)",
+          tier_detail_residential_desc:
+            "Each floor contains 8 apartments: 4 corner apartments measuring 168.6 m² and 4 middle apartments measuring 138 m².",
+          tier_detail_residential_spec1: "32 floors",
+          tier_detail_residential_spec2: "8 units per floor",
+          tier_detail_mall_badge: "2 commercial floors",
+          tier_detail_mall_title: "Modern mall and shopping centre",
+          tier_detail_mall_desc:
+            "The first two floors are dedicated to a modern mall and shopping centre.",
+          tier_detail_mall_spec1: "2 spacious floors",
+          tier_detail_mall_spec2: "International brands and restaurants",
+          tier_detail_parking_badge: "4 basement floors",
+          tier_detail_parking_title: "Underground parking",
+          tier_detail_parking_desc:
+            "Four basement levels are dedicated to resident and visitor parking.",
+          tier_detail_parking_spec1: "4 basement levels",
+          tier_detail_parking_spec2: "Secure, with lift access",
+          unit_detail_A_badge: "4 corner apartments per floor",
+          unit_detail_A_title: "Panoramic corner apartment (3 bedrooms)",
+          unit_detail_A_subtitle: "Spacious L-shaped balcony with open views",
+          unit_detail_A_gross: "168.6 m²",
+          unit_detail_A_net: "L-shaped balcony + 3 bedrooms",
+          unit_detail_A_beds: "3 bedrooms (1 master)",
+          unit_detail_A_perFloor: "4 corner units per floor",
+          unit_detail_B_badge: "4 middle apartments per floor",
+          unit_detail_B_title: "Middle apartment (2 bedrooms)",
+          unit_detail_B_subtitle: "Wide panoramic balcony",
+          unit_detail_B_gross: "138 m²",
+          unit_detail_B_net: "Net area 120 m²",
+          unit_detail_B_beds: "2 bedrooms",
+          unit_detail_B_perFloor: "4 middle units per floor",
+        },
+      };
+      let lang = "ku",
+        active = Object.keys(groups)[0];
+      let data = { texts: { ku: {}, ar: {}, en: {} }, gallery: [] };
+      try {
+        const old = JSON.parse(localStorage.getItem(STORE) || "{}");
+        data = {
+          ...data,
+          ...old,
+          texts: {
+            ku: { ...(old.texts?.ku || {}) },
+            ar: { ...(old.texts?.ar || {}) },
+            en: { ...(old.texts?.en || {}) },
+          },
+        };
+      } catch (e) {}
+      // Populate empty fields from the website's actual built-in translations, never leave known current copy blank.
+      for (const l of ["ku", "ar", "en"])
+        for (const [k, v] of Object.entries(defaults[l]))
+          if (data.texts[l][k] === undefined || data.texts[l][k] === "")
+            data.texts[l][k] = v;
+      function esc(s) {
+        return String(s ?? "").replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+        );
+      }
+      function render() {
+        const tabs = document.getElementById("tabs"),
+          fields = document.getElementById("fields"),
+          q = document.getElementById("search").value.trim().toLowerCase();
+        tabs.innerHTML = "";
+        fields.innerHTML = "";
+        for (const [g, keys] of Object.entries(groups)) {
+          const b = document.createElement("button");
+          b.className = g === active ? "btn" : "btn2";
+          b.textContent = g;
+          b.onclick = () => {
+            active = g;
+            render();
+          };
+          tabs.append(b);
+        }
+        let keys = groups[active] || [];
+        if (q) {
+          keys = Object.values(groups)
+            .flat()
+            .filter((k) =>
+              (
+                labels[k] +
+                " " +
+                k +
+                " " +
+                ["ku", "ar", "en"].map((l) => data.texts[l][k] || "").join(" ")
+              )
+                .toLowerCase()
+                .includes(q),
+            );
+        }
+        const wrap = document.createElement("section");
+        wrap.className = "panel rounded-2xl p-4";
+        wrap.innerHTML =
+          '<h2 class="text-lg font-bold text-yellow-300 mb-3">' +
+          (q ? "ئەنجامی گەڕان" : active) +
+          '</h2><div class="grid lg:grid-cols-2 gap-3" id="cards"></div>';
+        fields.append(wrap);
+        const cards = wrap.querySelector("#cards");
+        keys.forEach((k) => {
+          const card = document.createElement("div");
+          card.className = "fieldcard";
+          card.innerHTML =
+            '<div class="font-bold text-yellow-100">' +
+            esc(labels[k] || k) +
+            '</div><div class="small mb-2">شوێن: ' +
+            esc(active) +
+            " · کۆدی دەق: <code>" +
+            esc(k) +
+            "</code></div>" +
+            ["ku", "ar", "en"]
+              .map(
+                (l) =>
+                  '<label class="block mt-2"><span class="langhead">' +
+                  { ku: "کوردی سۆرانی", ar: "العربية", en: "English" }[l] +
+                  '</span><textarea data-lang="' +
+                  l +
+                  '" data-key="' +
+                  k +
+                  '" class="field mt-1" rows="2" dir="' +
+                  (l === "en" ? "ltr" : "rtl") +
+                  '">' +
+                  esc(data.texts[l][k] || "") +
+                  "</textarea></label>",
+              )
+              .join("");
+          cards.append(card);
+        });
+      }
+      document.getElementById("search").addEventListener("input", render);
+      async function saveAdminContent(successMessage) {
+        const status = document.getElementById("status");
+        try {
+          document.querySelectorAll('#fields textarea[data-lang][data-key]').forEach((field) => {
+            const lang = field.dataset.lang, key = field.dataset.key;
+            if (lang && key) dirtyTextEdits[lang][key] = field.value;
+          });
+          const patch = { texts: { ku: { ...dirtyTextEdits.ku }, ar: { ...dirtyTextEdits.ar }, en: { ...dirtyTextEdits.en } } };
+          if (galleryDirty) patch.gallery = data.gallery;
+          const canonicalData = await window.ttcSaveContentPatch(patch);
+          data = { ...canonicalData, texts: { ku: { ...(canonicalData.texts?.ku || {}) }, ar: { ...(canonicalData.texts?.ar || {}) }, en: { ...(canonicalData.texts?.en || {}) } } };
+          ['ku','ar','en'].forEach((l) => { dirtyTextEdits[l] = {}; });
+          galleryDirty = false;
+          renderGalleryManager();
+          status.textContent = successMessage || 'هەموو دەستکارییەکان بە سەرکەوتوویی پاشەکەوت کران.';
+        } catch (error) {
+          status.textContent = 'پاشەکەوتکردن سەرکەوتوو نەبوو: ' + (error.message || 'هەڵەی نەناسراو');
+        }
+      }
+      document.getElementById("save").onclick = () => saveAdminContent();
+      function renderGalleryManager() {
+        const box = document.getElementById("galleryPreview");
+        box.innerHTML = "";
+        document.getElementById("galleryCount").textContent =
+          `${data.gallery.length} وێنە`;
+        data.gallery.forEach((src, i) => {
+          const card = document.createElement("div");
+          card.className = "fieldcard";
+          const img = document.createElement("img");
+          img.src = src;
+          img.className = "w-full h-40 object-contain bg-black rounded";
+          img.alt = `Gallery image ${i + 1}`;
+          const del = document.createElement("button");
+          del.type = "button";
+          del.className = "btn2 mt-2";
+          del.textContent = "سڕینەوەی ئەم وێنەیە";
+          del.onclick = () => {
+            data.gallery.splice(i, 1);
+            galleryDirty = true;
+            renderGalleryManager();
+          };
+          card.append(img, del);
+          box.append(card);
+        });
+      }
+      document
+        .getElementById("galleryFiles")
+        .addEventListener("change", async (e) => {
+          const files = [...e.target.files];
+          if (!files.length) return;
+          try {
+            for (const f of files) {
+              if (!f.type.startsWith("image/")) continue;
+              if (data.gallery.length >= 20)
+                throw Error("زۆرترین ژمارە 20 وێنەیە.");
+              data.gallery.push(await compressGallery(f));
+              galleryDirty = true;
+              renderGalleryManager();
+            }
+            document.getElementById("status").textContent =
+              "وێنەکان زیاد کران؛ ئێستا پاشەکەوتی گەلەری بکە.";
+          } catch (err) {
+            document.getElementById("status").textContent = err.message;
+          }
+          e.target.value = "";
+        });
+      function compressGallery(file) {
+        return new Promise((resolve, reject) => {
+          const r = new FileReader();
+          r.onerror = () => reject(Error("نەتوانرا فایلەکە بخوێندرێتەوە."));
+          r.onload = () => {
+            const im = new Image();
+            im.onerror = () => reject(Error("فایلەکە وێنەی دروست نییە."));
+            im.onload = () => {
+              const scale = Math.min(1, 1100 / im.width, 1100 / im.height),
+                c = document.createElement("canvas");
+              c.width = Math.round(im.width * scale);
+              c.height = Math.round(im.height * scale);
+              c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+              resolve(c.toDataURL("image/jpeg", 0.62));
+            };
+            im.src = r.result;
+          };
+          r.readAsDataURL(file);
+        });
+      }
+      document.getElementById("gallerySave").onclick = () =>
+        saveAdminContent('گەلەری و هەموو دەقەکان بە سەرکەوتوویی پاشەکەوت کران.');
+      document.getElementById("reset").onclick = () => {
+        if (confirm("هەموو دەستکارییەکان بگەڕێنمەوە بۆ دەقی بنەڕەتی؟")) {
+          localStorage.removeItem(STORE);
+          location.reload();
+        }
+      };
+      document.getElementById("fields").addEventListener("input", (e) => {
+        const t = e.target;
+        if (t.matches("textarea[data-key]")) {
+          data.texts[t.dataset.lang][t.dataset.key] = t.value;
+          dirtyTextEdits[t.dataset.lang][t.dataset.key] = t.value;
+        }
+      });
+      function compress(file) {
+        return new Promise((resolve, reject) => {
+          const r = new FileReader();
+          r.onerror = () => reject(Error("خوێندنەوەی فایل سەرکەوتوو نەبوو"));
+          r.onload = () => {
+            const im = new Image();
+            im.onerror = () => reject(Error("فایلەکە وێنەی دروست نییە"));
+            im.onload = () => {
+              const sc = Math.min(1, 1500 / im.width, 1500 / im.height),
+                c = document.createElement("canvas");
+              c.width = Math.round(im.width * sc);
+              c.height = Math.round(im.height * sc);
+              c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+              let q = 0.75,
+                v = c.toDataURL("image/jpeg", q);
+              while (v.length > 450000 && q > 0.4) {
+                q -= 0.08;
+                v = c.toDataURL("image/jpeg", q);
+              }
+              if (v.length > 600000) reject(Error("وێنەکە زۆر گەورەیە"));
+              else resolve(v);
+            };
+            im.src = r.result;
+          };
+          r.readAsDataURL(file);
+        });
+      }
+      for (const [id, key, preview, base] of [
+        [
+          "heroFile",
+          "heroImage",
+          "heroPreview",
+          "images/twin-towers-hero-night.webp",
+        ],
+        ["planAFile", "floorPlanA", "planAPreview", "images/floor-plan-a.webp"],
+        ["planBFile", "floorPlanB", "planBPreview", "images/floor-plan-b.webp"],
+      ]) {
+        const img = document.getElementById(preview);
+        img.src = data[key] || base;
+        document.getElementById(id).addEventListener("change", async (e) => {
+          if (!e.target.files[0]) return;
+          try {
+            data[key] = await compress(e.target.files[0]);
+            img.src = data[key];
+            document.getElementById("status").textContent =
+              "وێنە ئامادەیە؛ پاشەکەوت بکە.";
+          } catch (err) {
+            document.getElementById("status").textContent = err.message;
+          }
+        });
+      }
+      (async () => {
+        try {
+          const response = await fetch('/api/content', { cache: 'no-store', credentials: 'same-origin' });
+          if (response.ok) {
+            const remote = await response.json();
+            data = { ...data, ...remote, texts: {
+              ku: { ...(remote.texts?.ku || {}) },
+              ar: { ...(remote.texts?.ar || {}) },
+              en: { ...(remote.texts?.en || {}) }
+            } };
+            localStorage.setItem(STORE, JSON.stringify(remote));
+          }
+        } catch (error) { console.warn('Admin could not load the latest server content.', error); }
+        render();
+        renderGalleryManager();
+      })();
+    </script>
+    <script>
+    (async()=>{const me=await fetch('/api/me').then(r=>r.json()).catch(()=>({}));if(!me.authenticated)return;const p=document.createElement('section');p.className='panel rounded-2xl p-4';p.innerHTML=`<h2 class="text-xl text-yellow-300 mb-3">Site controls / بەڕێوەبردنی ماڵپەڕ</h2><div class="grid md:grid-cols-2 gap-3"><label>Current password<input id="oldPw" type="password" class="field"></label><label>New password<input id="newPw" type="password" class="field"></label><label>Confirm password<input id="confirmPw" type="password" class="field"></label><button id="changePw" class="btn">Change password</button><label>Apartment data (JSON)<textarea id="aptJson" class="field" rows="8"></textarea></label><label>Design settings (JSON)<textarea id="designJson" class="field" rows="8"></textarea></label></div><p id="controlStatus" class="small"></p>`;document.body.append(p);const data=await fetch('/api/content').then(r=>r.json());aptJson.value=JSON.stringify(data.apartments||[],null,2);designJson.value=JSON.stringify(data.settings||{},null,2);changePw.onclick=async()=>{if(newPw.value!==confirmPw.value)return controlStatus.textContent='Passwords do not match.';const r=await fetch('/api/password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({current:oldPw.value,password:newPw.value})});controlStatus.textContent=r.ok?'Password changed successfully.':'Password change failed.'};const b=document.createElement('button');b.className='btn';b.textContent='Save site controls';b.onclick=async()=>{try{data.apartments=JSON.parse(aptJson.value||'[]');data.settings=JSON.parse(designJson.value||'{}');await window.ttcSaveContentPatch({apartments:JSON.parse(aptJson.value||'[]'),settings:JSON.parse(designJson.value||'{}')});controlStatus.textContent='Site controls saved.'}catch(e){controlStatus.textContent='Invalid JSON.'}};p.append(b)})();
+    </script>
+    <script>
+      // Server-backed persistence and authentication (localStorage remains a fast draft cache).
+      (async function () {
+        const status = document.getElementById('status');
+        const me = await fetch('/api/me').then(r => r.json()).catch(() => ({ authenticated:false }));
+        if (!me.authenticated) {
+          document.body.innerHTML = `<main style="min-height:100vh;display:grid;place-items:center;background:#09080a;color:#eee;font-family:Arial"><form id="login" style="width:min(360px,90vw);padding:28px;background:#171316;border:1px solid #9b7424;border-radius:18px"><h1 style="color:#d6ad55">Twin Towers Capital</h1><p>Admin login</p><input id="pw" type="password" required placeholder="Password" style="width:100%;padding:12px;margin:12px 0;background:#09080a;color:white;border:1px solid #555;border-radius:8px"><button style="width:100%;padding:12px;background:#8b2030;color:white;border:0;border-radius:8px">Log in</button><p id="err" style="color:#f87171"></p></form></main>`;
+          document.getElementById('login').onsubmit = async e => { e.preventDefault(); const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:document.getElementById('pw').value})}); if(r.ok) location.reload(); else document.getElementById('err').textContent='Invalid password'; }; return;
+        }
+        const remote = await fetch('/api/content').then(r=>r.json()).catch(()=>null);
+        if (remote) { const next=JSON.stringify(remote); if(localStorage.getItem('ttc_site_content') !== next){ localStorage.setItem('ttc_site_content', next); location.reload(); return; } }
+        // Saving is handled by the main editor directly to /api/content.
+        // Do not attach a second stale-localStorage save handler here.
+      })();
+    </script>
+    <script>
+    (async()=>{const me=await fetch('/api/me').then(r=>r.json()).catch(()=>({}));if(!me.authenticated)return;const d=await fetch('/api/content').then(r=>r.json());d.texts=d.texts||{ku:{},ar:{},en:{}};const fields={
+      page_apartments_title:{label:'پەڕەی شوقەکان — سەردێڕ',ku:'شوقەکان',ar:'الشقق',en:'Apartments'},page_apartments_home:{label:'پەڕەی شوقەکان — بەستەری سەرەتا',ku:'سەرەتا',ar:'الرئيسية',en:'Home'},page_apartments_more:{label:'پەڕەی شوقەکان — دوگمەی وردەکاری',ku:'وردەکاری',ar:'التفاصيل',en:'View details'},page_apartments_sold:{label:'پەڕەی شوقەکان — دۆخی فرۆشراو',ku:'فرۆشراوە',ar:'مباع',en:'Sold'},page_apartments_available:{label:'پەڕەی شوقەکان — دۆخی بەردەست',ku:'بەردەست',ar:'متاح',en:'Available'},page_apartment_back:{label:'پەڕەی وردەکاری — گەڕانەوە',ku:'گەڕانەوە',ar:'العودة',en:'Apartments'},page_apartment_name:{label:'پەڕەی وردەکاری — ناوی سەردانیکەر',ku:'ناوی سەردانیکەر',ar:'اسم الزائر',en:'Visitor name'},page_apartment_type:{label:'پەڕەی وردەکاری — جۆری داواکاری',ku:'جۆری داواکاری',ar:'نوع الاستفسار',en:'Inquiry type'},page_apartment_info:{label:'پەڕەی وردەکاری — زانیاری زیاتر',ku:'زانیاری زیاتر',ar:'معلومات أكثر',en:'More information'},page_apartment_price:{label:'پەڕەی وردەکاری — پرسیار لەسەر نرخ',ku:'پرسیار لەسەر نرخ',ar:'السؤال عن السعر',en:'Ask about price'},page_apartment_view:{label:'پەڕەی وردەکاری — داواکاری سەردان',ku:'داواکاری سەردان',ar:'طلب مشاهدة',en:'Request a viewing'},page_apartment_send:{label:'پەڕەی وردەکاری — دوگمەی WhatsApp',ku:'کردنەوەی WhatsApp',ar:'فتح WhatsApp',en:'Open WhatsApp'},page_gallery_home:{label:'پەڕەی گەلەری — بەستەری سەرەتا',ku:'سەرەتا',ar:'الرئيسية',en:'Home'},page_gallery_empty:{label:'پەڕەی گەلەری — پیامی گەلەری بەتاڵ',ku:'هیچ وێنەیەک بەردەست نییە.',ar:'لا توجد صور متاحة.',en:'No gallery images available.'}
+    };Object.entries(fields).forEach(([k,v])=>['ku','ar','en'].forEach(l=>{if(d.texts[l][k]===undefined)d.texts[l][k]=v[l]}));const s=document.createElement('section');s.className='panel rounded-2xl p-4 mt-5';s.innerHTML='<h2 class="text-xl text-yellow-300 mb-3">Public pages — synchronized text fields</h2><p class="small">هەر خانەیەک بە شوێنی دیاریکراوی خۆی لە پەڕەی گشتی پەیوەندیدارە.</p><div id="syncFields" class="grid lg:grid-cols-2 gap-3"></div><button id="syncSave" class="btn mt-4">Save synchronized website text</button><p id="syncStatus" class="small"></p>';document.body.append(s);const box=s.querySelector('#syncFields');Object.entries(fields).forEach(([k,v])=>{const c=document.createElement('div');c.className='fieldcard';c.innerHTML='<strong>'+v.label+'</strong>'+['ku','ar','en'].map(l=>`<label class="block mt-2"><span>${l==='ku'?'کوردی سۆرانی':l==='ar'?'العربية':'English'}</span><textarea class="field" data-k="${k}" data-l="${l}" rows="2">${(d.texts[l][k]||'').replace(/</g,'&lt;')}</textarea></label>`).join('');box.append(c)});s.querySelector('#syncSave').onclick=async()=>{try{const patch={texts:{ku:{},ar:{},en:{}}};s.querySelectorAll('textarea').forEach(e=>{if(e.value!==(d.texts[e.dataset.l]?.[e.dataset.k]||''))patch.texts[e.dataset.l][e.dataset.k]=e.value});const saved=await window.ttcSaveContentPatch(patch);d.texts=saved.texts;s.querySelector('#syncStatus').textContent='Saved successfully for all edited languages.'}catch(e){s.querySelector('#syncStatus').textContent='Save failed: '+e.message}}})();
+    </script>
+    <script>
+    (async()=>{const me=await fetch('/api/me').then(r=>r.json()).catch(()=>({}));if(!me.authenticated)return;const pages=['index.html','apartments.html','apartment.html','gallery.html'],d=await fetch('/api/content').then(r=>r.json()),langs=['ku','ar','en'],all=[];for(const page of pages){const html=await fetch(page).then(r=>r.text()),doc=new DOMParser().parseFromString(html,'text/html'),name=page.replace('.html',''),w=doc.createTreeWalker(doc.body,NodeFilter.SHOW_TEXT,{acceptNode(x){if(!x.nodeValue.trim()||x.parentElement.closest('script,style,noscript,[data-i18n]'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT}});let i=0;while(w.nextNode()){const key=`auto_${name}_${i++}`,value=w.currentNode.nodeValue.trim();all.push({key,label:`${name}.html — ${value.slice(0,70)}`,value})}}d.texts=d.texts||{ku:{},ar:{},en:{}};langs.forEach(l=>d.texts[l]=d.texts[l]||{});all.forEach(f=>langs.forEach(l=>{if(d.texts[l][f.key]===undefined)d.texts[l][f.key]=f.value}));const s=document.createElement('section');s.className='panel rounded-2xl p-4 mt-5';s.innerHTML='<h2 class="text-xl text-yellow-300 mb-3">All public text — one-to-one registry</h2><p class="small">هر خانە بە یەک دەقی دیاریکراوی پەڕەی گشتی پەیوەندیدارە.</p><div id="allPublicText" class="space-y-3"></div><button id="saveAllPublic" class="btn mt-4">Save all public text</button><p id="allPublicStatus" class="small"></p>';document.body.append(s);const box=s.querySelector('#allPublicText');all.forEach(f=>{const c=document.createElement('div');c.className='fieldcard';c.innerHTML='<strong>'+f.label.replace(/</g,'&lt;')+'</strong>'+langs.map(l=>`<label class="block mt-2"><span>${l==='ku'?'کوردی سۆرانی':l==='ar'?'العربية':'English'}</span><textarea class="field" data-k="${f.key}" data-l="${l}" rows="2">${String(d.texts[l][f.key]||'').replace(/</g,'&lt;')}</textarea></label>`).join('');box.append(c)});s.querySelector('#saveAllPublic').onclick=async()=>{try{const patch={texts:{ku:{},ar:{},en:{}}};s.querySelectorAll('textarea').forEach(e=>{if(e.value!==(d.texts[e.dataset.l]?.[e.dataset.k]||''))patch.texts[e.dataset.l][e.dataset.k]=e.value});const saved=await window.ttcSaveContentPatch(patch);d.texts=saved.texts;s.querySelector('#allPublicStatus').textContent='Saved successfully for all edited languages.'}catch(e){s.querySelector('#allPublicStatus').textContent='Save failed: '+e.message}}})();
+    </script>
+    <script src="dynamic-content.js"></script><script src="admin-dynamic.js"></script><script src="admin-contact.js"></script><script src="admin-whatsapp.js"></script><script src="admin-visit-request.js"></script>
+    <script>
+    (function(){const input=document.getElementById('search');if(!input)return;const norm=s=>String(s||'').toLowerCase().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));let timer;function searchEverywhere(){clearTimeout(timer);timer=setTimeout(()=>{const q=norm(input.value.trim());document.querySelectorAll('#allPublicText .fieldcard,#syncFields .fieldcard').forEach(c=>{c.style.display=!q||norm(c.textContent).includes(q)?'':'none'});const legacy=document.querySelectorAll('#fields .fieldcard');legacy.forEach(c=>{c.style.display=!q||norm(c.textContent).includes(q)?'':'none'});const result=document.getElementById('globalSearchResult');if(result)result.textContent=q?`${[...document.querySelectorAll('#allPublicText .fieldcard,#syncFields .fieldcard,#fields .fieldcard')].filter(c=>c.style.display!=='none').length} matching fields`:'Searches all public page fields.'},0)}input.addEventListener('input',searchEverywhere);const p=document.createElement('p');p.id='globalSearchResult';p.className='small';p.textContent='Searches all public page fields.';input.parentElement.append(p)})();
+    </script>
+  </body>
+</html>
