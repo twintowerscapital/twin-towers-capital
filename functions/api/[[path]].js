@@ -158,7 +158,11 @@ async function supabase(env, path, init = {}) {
     throw error;
   }
 
-  return r.status === 204 ? null : r.json();
+  const responseBody = await r.text();
+
+  if (!responseBody.trim()) return null;
+
+  return JSON.parse(responseBody);
 }
 
 function normalizeGallery(items) {
