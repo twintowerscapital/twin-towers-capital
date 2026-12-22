@@ -1,4 +1,5 @@
 const COOKIE = "ttc_session";
+
 const DEFAULT_CONTENT = {
   texts: { ku: {}, ar: {}, en: {} },
   gallery: [],
@@ -12,6 +13,7 @@ const json = (body, status = 200, headers = {}) => {
     headers = status.headers || {};
     status = status.status || 200;
   }
+
   return new Response(JSON.stringify(body), {
     status,
     headers: {
@@ -21,17 +23,20 @@ const json = (body, status = 200, headers = {}) => {
     },
   });
 };
+
 const readCookie = (request, name) =>
   (request.headers.get("cookie") || "")
     .split(";")
     .map((x) => x.trim())
     .find((x) => x.startsWith(name + "="))
     ?.slice(name.length + 1);
+
 const b64 = (bytes) =>
   btoa(String.fromCharCode(...new Uint8Array(bytes)))
     .replace(/\+/g, "-")
     .replace(/\//g, "_")
     .replace(/=+$/, "");
+
 const unb64 = (value) =>
   Uint8Array.from(
     atob(
@@ -40,21 +45,31 @@ const unb64 = (value) =>
     ),
     (c) => c.charCodeAt(0),
   );
+
+const configuredAdminPassword = (env) =>
+  env.TTC_ADMIN_PASSWORD || env.ADMIN_PASSWORD || "";
+
 async function key(env) {
+  const secret =
+    env.SESSION_SECRET ||
+    env.TTC_ADMIN_PASSWORD ||
+    env.ADMIN_PASSWORD ||
+    "change-this-secret";
+
   return crypto.subtle.importKey(
     "raw",
-    new TextEncoder().encode(
-      env.SESSION_SECRET || env.ADMIN_PASSWORD || "change-this-secret",
-    ),
+    new TextEncoder().encode(secret),
     { name: "HMAC", hash: "SHA-256" },
     false,
     ["sign", "verify"],
   );
 }
+
 async function token(env) {
   const payload = b64(
     new TextEncoder().encode(JSON.stringify({ exp: Date.now() + 86400000 })),
   );
+
   const sig = b64(
     await crypto.subtle.sign(
       "HMAC",
@@ -62,13 +77,17 @@ async function token(env) {
       new TextEncoder().encode(payload),
     ),
   );
+
   return payload + "." + sig;
 }
+
 async function authenticated(request, env) {
   const value = readCookie(request, COOKIE);
   if (!value) return false;
+
   const [payload, sig] = value.split(".");
   if (!payload || !sig) return false;
+
   try {
     return (
       JSON.parse(new TextDecoder().decode(unb64(payload))).exp > Date.now() &&
@@ -83,6 +102,7 @@ async function authenticated(request, env) {
     return false;
   }
 }
+
 async function passwordHash(password, salt) {
   const material = await crypto.subtle.importKey(
     "raw",
@@ -91,6 +111,7 @@ async function passwordHash(password, salt) {
     false,
     ["deriveBits"],
   );
+
   return b64(
     await crypto.subtle.deriveBits(
       {
@@ -104,8 +125,10 @@ async function passwordHash(password, salt) {
     ),
   );
 }
+
 const supabaseConfigured = (env) =>
   Boolean(env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY);
+
 async function supabase(env, path, init = {}) {
   const headers = {
     apikey: env.SUPABASE_SERVICE_ROLE_KEY,
@@ -113,71 +136,125 @@ async function supabase(env, path, init = {}) {
     "content-type": "application/json",
     ...(init.headers || {}),
   };
+
   const r = await fetch(`${env.SUPABASE_URL}/rest/v1/${path}`, {
     ...init,
     headers,
   });
-  if (!r.ok) throw Error(`Supabase request failed (${r.status})`);
+
+  if (!r.ok) {
+    throw Error(`Supabase request failed (${r.status})`);
+  }
+
   return r.status === 204 ? null : r.json();
 }
+
 function normalizeGallery(items) {
   return (items || [])
     .map((x) => (typeof x === "string" ? x : x.public_url || x.src || ""))
     .filter(Boolean);
 }
+
 async function content(env) {
   if (supabaseConfigured(env)) {
     try {
       const rows = await supabase(env, "site_content?id=eq.1&select=content");
+
       const base = rows[0]?.content;
+
       if (base) {
         const gallery = await supabase(
           env,
           "gallery_images?select=public_url&order=sort_order.asc,created_at.asc",
         );
-        return { ...base, gallery: gallery.map((x) => x.public_url) };
+
+        return {
+          ...base,
+          gallery: gallery.map((x) => x.public_url),
+        };
       }
     } catch (e) {
       console.warn("Supabase content unavailable; using fallback.", e.message);
     }
   }
+
   const row = await env.DB?.prepare(
     "SELECT value FROM content WHERE id=1",
   ).first();
+
   if (row) return JSON.parse(row.value);
+
   try {
     return await (await fetch(new URL("/data/site.json", env.ASSETS))).json();
   } catch {
     return DEFAULT_CONTENT;
   }
 }
+
 async function ensureAdmin(env) {
-  const row = await env.DB?.prepare(
+  if (!env.DB) {
+    throw Error("D1 database binding DB is not configured");
+  }
+
+  const row = await env.DB.prepare(
     "SELECT salt, hash FROM admin WHERE id=1",
   ).first();
+
   if (row) return row;
-  if (!env.ADMIN_PASSWORD) return null;
+
+  const password = configuredAdminPassword(env);
+  if (!password) return null;
+
   const salt = b64(crypto.getRandomValues(new Uint8Array(16)));
-  const hash = await passwordHash(env.ADMIN_PASSWORD, salt);
+  const hash = await passwordHash(password, salt);
+
   await env.DB.prepare(
     "INSERT OR REPLACE INTO admin(id,salt,hash) VALUES(1,?,?)",
   )
     .bind(salt, hash)
     .run();
+
   return { salt, hash };
 }
+
 async function route(request, env) {
-  const url = new URL(request.url),
-    path = url.pathname,
-    method = request.method;
-  if (path === "/api/me" && method === "GET")
-    return json({ authenticated: await authenticated(request, env) });
+  const url = new URL(request.url);
+  const path = url.pathname;
+  const method = request.method;
+
+  if (path === "/api/me" && method === "GET") {
+    return json({
+      authenticated: await authenticated(request, env),
+    });
+  }
+
   if (path === "/api/login" && method === "POST") {
-    const body = await request.json().catch(() => ({})),
-      admin = await ensureAdmin(env);
-    if (!admin) return json({ error: "ADMIN_PASSWORD is not configured" }, 500);
-    const hash = await passwordHash(body.password || "", admin.salt);
-    if (hash !== admin.hash) return json({ error: "Invalid password" }, 401);
+    const body = await request.json().catch(() => ({}));
+    const admin = await ensureAdmin(env);
+
+    if (!admin) {
+      return json({ error: "Admin password is not configured" }, 500);
+    }
+
+    const submittedPassword = String(body.password || "");
+    const hash = await passwordHash(submittedPassword, admin.salt);
+
+    if (hash !== admin.hash) {
+      const configuredPassword = configuredAdminPassword(env);
+
+      if (!configuredPassword || submittedPassword !== configuredPassword) {
+        return json({ error: "Invalid password" }, 401);
+      }
+
+      const salt = b64(crypto.getRandomValues(new Uint8Array(16)));
+
+      const newHash = await passwordHash(configuredPassword, salt);
+
+      await env.DB.prepare("UPDATE admin SET salt=?, hash=? WHERE id=1")
+        .bind(salt, newHash)
+        .run();
+    }
+
     return json(
       { ok: true },
       {
@@ -187,7 +264,8 @@ async function route(request, env) {
       },
     );
   }
-  if (path === "/api/logout" && method === "POST")
+
+  if (path === "/api/logout" && method === "POST") {
     return json(
       { ok: true },
       {
@@ -196,74 +274,120 @@ async function route(request, env) {
         },
       },
     );
-  if (path === "/api/content" && method === "GET")
+  }
+
+  if (path === "/api/content" && method === "GET") {
     return json(await content(env));
+  }
+
   if (path === "/api/content" && method === "POST") {
-    if (!(await authenticated(request, env)))
+    if (!(await authenticated(request, env))) {
       return json({ error: "Unauthorized" }, 401);
+    }
+
     const patch = await request.json().catch(() => null);
-    if (!patch || Array.isArray(patch))
+
+    if (!patch || Array.isArray(patch) || typeof patch !== "object") {
       return json({ error: "Invalid content" }, 400);
-    const old = await content(env),
-      merged = {
-        ...old,
-        ...patch,
-        texts: { ...(old.texts || {}), ...(patch.texts || {}) },
-      };
-    if (supabaseConfigured(env))
+    }
+
+    const old = await content(env);
+
+    const merged = {
+      ...old,
+      ...patch,
+      texts: {
+        ...(old.texts || {}),
+        ...(patch.texts || {}),
+      },
+    };
+
+    if (supabaseConfigured(env)) {
       await supabase(env, "site_content?on_conflict=id", {
         method: "POST",
-        headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+        headers: {
+          Prefer: "resolution=merge-duplicates,return=minimal",
+        },
         body: JSON.stringify({
           id: 1,
           content: merged,
           updated_at: new Date().toISOString(),
         }),
       });
-    else
+    } else {
       await env.DB.prepare(
         "INSERT OR REPLACE INTO content(id,value) VALUES(1,?)",
       )
         .bind(JSON.stringify(merged))
         .run();
+    }
+
     return json({ ok: true, ...merged });
   }
+
   if (path === "/api/password" && method === "POST") {
-    if (!(await authenticated(request, env)))
+    if (!(await authenticated(request, env))) {
       return json({ error: "Unauthorized" }, 401);
-    const b = await request.json().catch(() => ({})),
-      admin = await ensureAdmin(env);
-    if ((await passwordHash(b.current || "", admin.salt)) !== admin.hash)
+    }
+
+    const b = await request.json().catch(() => ({}));
+    const admin = await ensureAdmin(env);
+
+    if (!admin) {
+      return json({ error: "Admin is not configured" }, 500);
+    }
+
+    if ((await passwordHash(b.current || "", admin.salt)) !== admin.hash) {
       return json({ error: "Current password is incorrect" }, 401);
-    if (!b.password || b.password.length < 8)
+    }
+
+    if (!b.password || b.password.length < 8) {
       return json({ error: "Password must be at least 8 characters" }, 400);
-    const salt = b64(crypto.getRandomValues(new Uint8Array(16))),
-      hash = await passwordHash(b.password, salt);
+    }
+
+    const salt = b64(crypto.getRandomValues(new Uint8Array(16)));
+
+    const hash = await passwordHash(b.password, salt);
+
     await env.DB.prepare("UPDATE admin SET salt=?, hash=? WHERE id=1")
       .bind(salt, hash)
       .run();
+
     return json({ ok: true });
   }
+
   if (path === "/api/upload" && method === "POST") {
-    if (!(await authenticated(request, env)))
+    if (!(await authenticated(request, env))) {
       return json({ error: "Unauthorized" }, 401);
-    if (!supabaseConfigured(env))
+    }
+
+    if (!supabaseConfigured(env)) {
       return json({ error: "Supabase Storage is not configured" }, 503);
-    const b = await request.json().catch(() => ({})),
-      match = String(b.data || "").match(
-        /^data:(image\/(jpeg|png|webp));base64,(.+)$/,
-      );
-    if (!match)
+    }
+
+    const b = await request.json().catch(() => ({}));
+
+    const match = String(b.data || "").match(
+      /^data:(image\/(jpeg|png|webp));base64,(.+)$/,
+    );
+
+    if (!match) {
       return json(
         { error: "Only JPEG, PNG, and WebP uploads are allowed" },
         400,
       );
-    const type = match[1],
-      bytes = Uint8Array.from(atob(match[3]), (c) => c.charCodeAt(0));
-    if (bytes.byteLength > 5 * 1024 * 1024)
+    }
+
+    const type = match[1];
+    const bytes = Uint8Array.from(atob(match[3]), (c) => c.charCodeAt(0));
+
+    if (bytes.byteLength > 5 * 1024 * 1024) {
       return json({ error: "Image must be 5 MB or smaller" }, 413);
-    const ext = type.split("/")[1].replace("jpeg", "jpg"),
-      name = `gallery/${crypto.randomUUID()}.${ext}`;
+    }
+
+    const ext = type.split("/")[1].replace("jpeg", "jpg");
+    const name = `gallery/${crypto.randomUUID()}.${ext}`;
+
     const upload = await fetch(
       `${env.SUPABASE_URL}/storage/v1/object/${name}`,
       {
@@ -277,9 +401,13 @@ async function route(request, env) {
         body: bytes,
       },
     );
-    if (!upload.ok)
+
+    if (!upload.ok) {
       return json({ error: "Supabase Storage upload failed" }, 502);
+    }
+
     const public_url = `${env.SUPABASE_URL}/storage/v1/object/public/${name}`;
+
     const metadata = {
       id: crypto.randomUUID(),
       storage_path: name,
@@ -289,15 +417,22 @@ async function route(request, env) {
       size_bytes: bytes.byteLength,
       sort_order: Date.now(),
     };
+
     await supabase(env, "gallery_images", {
       method: "POST",
       body: JSON.stringify(metadata),
     });
+
     return json(metadata, 201);
   }
+
   if (path.startsWith("/uploads/") && method === "GET" && env.UPLOADS) {
     const object = await env.UPLOADS.get(path.slice("/uploads/".length));
-    if (!object) return new Response("Not found", { status: 404 });
+
+    if (!object) {
+      return new Response("Not found", { status: 404 });
+    }
+
     return new Response(object.body, {
       headers: {
         "content-type":
@@ -306,9 +441,12 @@ async function route(request, env) {
       },
     });
   }
+
   return null;
 }
+
 export async function onRequest(context) {
   const result = await route(context.request, context.env);
+
   return result || context.next();
 }
