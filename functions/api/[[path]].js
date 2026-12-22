@@ -1,0 +1,314 @@
+const COOKIE = "ttc_session";
+const DEFAULT_CONTENT = {
+  texts: { ku: {}, ar: {}, en: {} },
+  gallery: [],
+  apartments: [],
+  settings: {},
+  sections: {},
+};
+
+const json = (body, status = 200, headers = {}) => {
+  if (typeof status === "object") {
+    headers = status.headers || {};
+    status = status.status || 200;
+  }
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+      ...headers,
+    },
+  });
+};
+const readCookie = (request, name) =>
+  (request.headers.get("cookie") || "")
+    .split(";")
+    .map((x) => x.trim())
+    .find((x) => x.startsWith(name + "="))
+    ?.slice(name.length + 1);
+const b64 = (bytes) =>
+  btoa(String.fromCharCode(...new Uint8Array(bytes)))
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/, "");
+const unb64 = (value) =>
+  Uint8Array.from(
+    atob(
+      value.replace(/-/g, "+").replace(/_/g, "/") +
+        "===".slice((value.length + 3) % 4),
+    ),
+    (c) => c.charCodeAt(0),
+  );
+async function key(env) {
+  return crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(
+      env.SESSION_SECRET || env.ADMIN_PASSWORD || "change-this-secret",
+    ),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign", "verify"],
+  );
+}
+async function token(env) {
+  const payload = b64(
+    new TextEncoder().encode(JSON.stringify({ exp: Date.now() + 86400000 })),
+  );
+  const sig = b64(
+    await crypto.subtle.sign(
+      "HMAC",
+      await key(env),
+      new TextEncoder().encode(payload),
+    ),
+  );
+  return payload + "." + sig;
+}
+async function authenticated(request, env) {
+  const value = readCookie(request, COOKIE);
+  if (!value) return false;
+  const [payload, sig] = value.split(".");
+  if (!payload || !sig) return false;
+  try {
+    return (
+      JSON.parse(new TextDecoder().decode(unb64(payload))).exp > Date.now() &&
+      (await crypto.subtle.verify(
+        "HMAC",
+        await key(env),
+        unb64(sig),
+        new TextEncoder().encode(payload),
+      ))
+    );
+  } catch {
+    return false;
+  }
+}
+async function passwordHash(password, salt) {
+  const material = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(password),
+    "PBKDF2",
+    false,
+    ["deriveBits"],
+  );
+  return b64(
+    await crypto.subtle.deriveBits(
+      {
+        name: "PBKDF2",
+        salt: new TextEncoder().encode(salt),
+        iterations: 120000,
+        hash: "SHA-256",
+      },
+      material,
+      256,
+    ),
+  );
+}
+const supabaseConfigured = (env) =>
+  Boolean(env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY);
+async function supabase(env, path, init = {}) {
+  const headers = {
+    apikey: env.SUPABASE_SERVICE_ROLE_KEY,
+    Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+    "content-type": "application/json",
+    ...(init.headers || {}),
+  };
+  const r = await fetch(`${env.SUPABASE_URL}/rest/v1/${path}`, {
+    ...init,
+    headers,
+  });
+  if (!r.ok) throw Error(`Supabase request failed (${r.status})`);
+  return r.status === 204 ? null : r.json();
+}
+function normalizeGallery(items) {
+  return (items || [])
+    .map((x) => (typeof x === "string" ? x : x.public_url || x.src || ""))
+    .filter(Boolean);
+}
+async function content(env) {
+  if (supabaseConfigured(env)) {
+    try {
+      const rows = await supabase(env, "site_content?id=eq.1&select=content");
+      const base = rows[0]?.content;
+      if (base) {
+        const gallery = await supabase(
+          env,
+          "gallery_images?select=public_url&order=sort_order.asc,created_at.asc",
+        );
+        return { ...base, gallery: gallery.map((x) => x.public_url) };
+      }
+    } catch (e) {
+      console.warn("Supabase content unavailable; using fallback.", e.message);
+    }
+  }
+  const row = await env.DB?.prepare(
+    "SELECT value FROM content WHERE id=1",
+  ).first();
+  if (row) return JSON.parse(row.value);
+  try {
+    return await (await fetch(new URL("/data/site.json", env.ASSETS))).json();
+  } catch {
+    return DEFAULT_CONTENT;
+  }
+}
+async function ensureAdmin(env) {
+  const row = await env.DB?.prepare(
+    "SELECT salt, hash FROM admin WHERE id=1",
+  ).first();
+  if (row) return row;
+  if (!env.ADMIN_PASSWORD) return null;
+  const salt = b64(crypto.getRandomValues(new Uint8Array(16)));
+  const hash = await passwordHash(env.ADMIN_PASSWORD, salt);
+  await env.DB.prepare(
+    "INSERT OR REPLACE INTO admin(id,salt,hash) VALUES(1,?,?)",
+  )
+    .bind(salt, hash)
+    .run();
+  return { salt, hash };
+}
+async function route(request, env) {
+  const url = new URL(request.url),
+    path = url.pathname,
+    method = request.method;
+  if (path === "/api/me" && method === "GET")
+    return json({ authenticated: await authenticated(request, env) });
+  if (path === "/api/login" && method === "POST") {
+    const body = await request.json().catch(() => ({})),
+      admin = await ensureAdmin(env);
+    if (!admin) return json({ error: "ADMIN_PASSWORD is not configured" }, 500);
+    const hash = await passwordHash(body.password || "", admin.salt);
+    if (hash !== admin.hash) return json({ error: "Invalid password" }, 401);
+    return json(
+      { ok: true },
+      {
+        headers: {
+          "set-cookie": `${COOKIE}=${await token(env)}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=86400`,
+        },
+      },
+    );
+  }
+  if (path === "/api/logout" && method === "POST")
+    return json(
+      { ok: true },
+      {
+        headers: {
+          "set-cookie": `${COOKIE}=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0`,
+        },
+      },
+    );
+  if (path === "/api/content" && method === "GET")
+    return json(await content(env));
+  if (path === "/api/content" && method === "POST") {
+    if (!(await authenticated(request, env)))
+      return json({ error: "Unauthorized" }, 401);
+    const patch = await request.json().catch(() => null);
+    if (!patch || Array.isArray(patch))
+      return json({ error: "Invalid content" }, 400);
+    const old = await content(env),
+      merged = {
+        ...old,
+        ...patch,
+        texts: { ...(old.texts || {}), ...(patch.texts || {}) },
+      };
+    if (supabaseConfigured(env))
+      await supabase(env, "site_content?on_conflict=id", {
+        method: "POST",
+        headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify({
+          id: 1,
+          content: merged,
+          updated_at: new Date().toISOString(),
+        }),
+      });
+    else
+      await env.DB.prepare(
+        "INSERT OR REPLACE INTO content(id,value) VALUES(1,?)",
+      )
+        .bind(JSON.stringify(merged))
+        .run();
+    return json({ ok: true, ...merged });
+  }
+  if (path === "/api/password" && method === "POST") {
+    if (!(await authenticated(request, env)))
+      return json({ error: "Unauthorized" }, 401);
+    const b = await request.json().catch(() => ({})),
+      admin = await ensureAdmin(env);
+    if ((await passwordHash(b.current || "", admin.salt)) !== admin.hash)
+      return json({ error: "Current password is incorrect" }, 401);
+    if (!b.password || b.password.length < 8)
+      return json({ error: "Password must be at least 8 characters" }, 400);
+    const salt = b64(crypto.getRandomValues(new Uint8Array(16))),
+      hash = await passwordHash(b.password, salt);
+    await env.DB.prepare("UPDATE admin SET salt=?, hash=? WHERE id=1")
+      .bind(salt, hash)
+      .run();
+    return json({ ok: true });
+  }
+  if (path === "/api/upload" && method === "POST") {
+    if (!(await authenticated(request, env)))
+      return json({ error: "Unauthorized" }, 401);
+    if (!supabaseConfigured(env))
+      return json({ error: "Supabase Storage is not configured" }, 503);
+    const b = await request.json().catch(() => ({})),
+      match = String(b.data || "").match(
+        /^data:(image\/(jpeg|png|webp));base64,(.+)$/,
+      );
+    if (!match)
+      return json(
+        { error: "Only JPEG, PNG, and WebP uploads are allowed" },
+        400,
+      );
+    const type = match[1],
+      bytes = Uint8Array.from(atob(match[3]), (c) => c.charCodeAt(0));
+    if (bytes.byteLength > 5 * 1024 * 1024)
+      return json({ error: "Image must be 5 MB or smaller" }, 413);
+    const ext = type.split("/")[1].replace("jpeg", "jpg"),
+      name = `gallery/${crypto.randomUUID()}.${ext}`;
+    const upload = await fetch(
+      `${env.SUPABASE_URL}/storage/v1/object/${name}`,
+      {
+        method: "POST",
+        headers: {
+          apikey: env.SUPABASE_SERVICE_ROLE_KEY,
+          Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+          "Content-Type": type,
+          "x-upsert": "false",
+        },
+        body: bytes,
+      },
+    );
+    if (!upload.ok)
+      return json({ error: "Supabase Storage upload failed" }, 502);
+    const public_url = `${env.SUPABASE_URL}/storage/v1/object/public/${name}`;
+    const metadata = {
+      id: crypto.randomUUID(),
+      storage_path: name,
+      public_url,
+      original_name: String(b.name || name.split("/").pop()),
+      mime_type: type,
+      size_bytes: bytes.byteLength,
+      sort_order: Date.now(),
+    };
+    await supabase(env, "gallery_images", {
+      method: "POST",
+      body: JSON.stringify(metadata),
+    });
+    return json(metadata, 201);
+  }
+  if (path.startsWith("/uploads/") && method === "GET" && env.UPLOADS) {
+    const object = await env.UPLOADS.get(path.slice("/uploads/".length));
+    if (!object) return new Response("Not found", { status: 404 });
+    return new Response(object.body, {
+      headers: {
+        "content-type":
+          object.httpMetadata?.contentType || "application/octet-stream",
+        "cache-control": "public, max-age=31536000, immutable",
+      },
+    });
+  }
+  return null;
+}
+export async function onRequest(context) {
+  const result = await route(context.request, context.env);
+  return result || context.next();
+}

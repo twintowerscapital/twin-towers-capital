@@ -148,7 +148,7 @@
           <input
             id="galleryFiles"
             type="file"
-            accept="image/*"
+            accept="image/jpeg,image/png,image/webp"
             multiple
             class="field"
           /><button type="button" id="gallerySave" class="btn">
@@ -1078,7 +1078,8 @@
         box.innerHTML = "";
         document.getElementById("galleryCount").textContent =
           `${data.gallery.length} وێنە`;
-        data.gallery.forEach((src, i) => {
+        data.gallery.forEach((item, i) => {
+          const src = typeof item === "string" ? item : (item?.public_url || item?.url || item?.src || item?.data || item?.image || "");
           const card = document.createElement("div");
           card.className = "fieldcard";
           const img = document.createElement("img");
@@ -1105,10 +1106,16 @@
           if (!files.length) return;
           try {
             for (const f of files) {
-              if (!f.type.startsWith("image/")) continue;
+              if (!["image/jpeg", "image/png", "image/webp"].includes(f.type)) throw Error("Only JPG, PNG, and WebP images are allowed.");
+              if (f.size > 5 * 1024 * 1024) throw Error("Each image must be 5 MB or smaller.");
               if (data.gallery.length >= 20)
                 throw Error("زۆرترین ژمارە 20 وێنەیە.");
-              data.gallery.push(await compressGallery(f));
+              const reader = new FileReader();
+              const dataUrl = await new Promise((resolve, reject) => { reader.onerror = () => reject(Error("Could not read image.")); reader.onload = () => resolve(reader.result); reader.readAsDataURL(f); });
+              const uploaded = await fetch('/api/upload', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data: dataUrl, name: f.name }) }).then(async r => { const body = await r.json().catch(() => ({})); if (!r.ok) throw Error(body.error || 'Upload failed.'); return body; });
+              const imageUrl = uploaded.public_url || uploaded.url || uploaded.src || uploaded.path;
+              if (!imageUrl) throw Error("Upload completed, but the server did not return an image URL.");
+              data.gallery.push(imageUrl);
               galleryDirty = true;
               renderGalleryManager();
             }

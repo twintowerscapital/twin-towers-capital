@@ -1,2 +1,172 @@
-<!doctype html><html lang="ku" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gallery | Twin Towers Capital</title><style>body{margin:0;background:#09080a;color:#eee;font-family:Arial}header{padding:22px 6%;display:flex;justify-content:space-between;border-bottom:1px solid #3b2920}a{color:#d6ad55}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;padding:30px 6%}.grid button{padding:0;border:0;background:#171316;cursor:pointer}.grid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.viewer{display:none;position:fixed;inset:0;background:#000e;place-items:center;padding:4%}.viewer.open{display:grid}.viewer img{max-width:95%;max-height:90%}.close{position:absolute;top:18px;right:24px;font-size:30px;color:#fff;background:none;border:0}</style></head><body><header><a href="index.html">TWIN TOWERS CAPITAL</a><a href="index.html">Home</a></header><main class="grid" id="grid"></main><div class="viewer" id="viewer"><button class="close" onclick="viewer.classList.remove('open')">×</button><img id="large"></div><script>fetch('/api/content').then(r=>r.json()).then(d=>{const items=(d.gallery||[]).map(x=>typeof x==='string'?x:x.src).filter(Boolean);grid.innerHTML=items.map((x,i)=>`<button onclick="large.src='${x}';viewer.classList.add('open')"><img src="${x}" alt="Twin Towers Capital project image ${i+1}" loading="lazy"></button>`).join('')||'<p>No gallery images available.</p>'})</script></body></html>
-</html><script src="content-sync.js"></script><script src="dynamic-content.js"></script>
+<!doctype html>
+<html lang="ku" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Gallery | Twin Towers Capital</title>
+    <style>
+      body {
+        margin: 0;
+        background: #09080a;
+        color: #eee;
+        font-family: Arial;
+      }
+      header {
+        padding: 22px 6%;
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px solid #3b2920;
+      }
+      a {
+        color: #d6ad55;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 12px;
+        padding: 30px 6%;
+      }
+      .grid button {
+        padding: 0;
+        border: 0;
+        background: #171316;
+        cursor: pointer;
+        overflow: hidden;
+      }
+      .grid img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4/3;
+        object-fit: cover;
+      }
+      .viewer {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: #000e;
+        place-items: center;
+        padding: 4%;
+        z-index: 1000;
+      }
+      .viewer.open {
+        display: grid;
+      }
+      .viewer img {
+        max-width: 95%;
+        max-height: 90%;
+        object-fit: contain;
+      }
+      .close {
+        position: absolute;
+        top: 18px;
+        right: 24px;
+        font-size: 30px;
+        color: #fff;
+        background: none;
+        border: 0;
+        cursor: pointer;
+      }
+      #message {
+        padding: 30px 6%;
+        color: #d6ad55;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="index.html">TWIN TOWERS CAPITAL</a>
+      <a href="index.html">Home</a>
+    </header>
+
+    <main class="grid" id="grid"></main>
+    <p id="message">Loading gallery...</p>
+
+    <div class="viewer" id="viewer">
+      <button class="close" id="closeViewer">×</button>
+      <img id="large" alt="Twin Towers Capital" />
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", async () => {
+        const grid = document.getElementById("grid");
+        const viewer = document.getElementById("viewer");
+        const large = document.getElementById("large");
+        const message = document.getElementById("message");
+
+        function getImage(item) {
+          if (typeof item === "string") return item;
+          if (!item || typeof item !== "object") return "";
+          return (
+            item.src ||
+            item.data ||
+            item.url ||
+            item.public_url ||
+            item.image ||
+            item.imageUrl ||
+            ""
+          );
+        }
+
+        try {
+          const response = await fetch("/api/content", { cache: "no-store" });
+          if (!response.ok) throw new Error("API error: " + response.status);
+
+          const content = await response.json();
+          const gallery = Array.isArray(content.gallery) ? content.gallery : [];
+
+          const images = gallery.map(getImage).filter(Boolean);
+
+          grid.replaceChildren();
+
+          if (!images.length) {
+            message.textContent = "No gallery images available.";
+            return;
+          }
+
+          message.textContent = "";
+
+          images.forEach((src, index) => {
+            const button = document.createElement("button");
+            const img = document.createElement("img");
+
+            img.src = src;
+            img.alt = "Twin Towers Capital project image " + (index + 1);
+            img.loading = "lazy";
+
+            img.addEventListener("error", () => {
+              button.remove();
+            });
+
+            button.appendChild(img);
+            button.addEventListener("click", () => {
+              large.src = src;
+              viewer.classList.add("open");
+            });
+
+            grid.appendChild(button);
+          });
+        } catch (error) {
+          console.error("Gallery loading error:", error);
+          message.textContent =
+            "Unable to load gallery images. Please try again.";
+        }
+
+        document.getElementById("closeViewer").addEventListener("click", () => {
+          viewer.classList.remove("open");
+          large.removeAttribute("src");
+        });
+
+        viewer.addEventListener("click", (event) => {
+          if (event.target === viewer) {
+            viewer.classList.remove("open");
+            large.removeAttribute("src");
+          }
+        });
+      });
+    </script>
+
+    <script src="content-sync.js"></script>
+    <script src="dynamic-content.js"></script>
+  </body>
+</html>
