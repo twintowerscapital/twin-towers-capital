@@ -175,35 +175,20 @@ async function content(env) {
   if (supabaseConfigured(env)) {
     try {
       const rows = await supabase(env, "site_content?id=eq.1&select=content");
+
       const base = rows[0]?.content;
-      let merged = base;
 
-      if (!merged) {
-        if (env.DB) {
-          const row = await env.DB.prepare(
-            "SELECT value FROM content WHERE id=1",
-          ).first();
-          merged = row ? JSON.parse(row.value) : null;
-        }
+      if (base) {
+        const gallery = await supabase(
+          env,
+          "gallery_images?select=public_url&order=sort_order.asc,created_at.asc",
+        );
+
+        return {
+          ...base,
+          gallery: gallery.map((x) => x.public_url),
+        };
       }
-
-      if (!merged) {
-        try {
-          merged = await (await fetch(new URL("/data/site.json", env.ASSETS))).json();
-        } catch {
-          merged = DEFAULT_CONTENT;
-        }
-      }
-
-      const gallery = await supabase(
-        env,
-        "gallery_images?select=public_url&public_url=not.is.null&order=sort_order.asc,created_at.asc",
-      );
-
-      return {
-        ...merged,
-        gallery: normalizeGallery(gallery),
-      };
     } catch (e) {
       console.warn("Supabase content unavailable; using fallback.", e.message);
     }
