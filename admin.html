@@ -1090,10 +1090,24 @@
           del.type = "button";
           del.className = "btn2 mt-2";
           del.textContent = "سڕینەوەی ئەم وێنەیە";
-          del.onclick = () => {
-            data.gallery.splice(i, 1);
-            galleryDirty = true;
-            renderGalleryManager();
+          del.onclick = async () => {
+            del.disabled = true;
+            try {
+              const response = await fetch("/api/gallery", {
+                method: "DELETE",
+                headers: { "Content-Type": "application/json" },
+                credentials: "same-origin",
+                body: JSON.stringify({ public_url: src }),
+              });
+              const result = await response.json().catch(() => ({}));
+              if (!response.ok) throw Error(result.error || "Image deletion failed.");
+              data.gallery.splice(i, 1);
+              renderGalleryManager();
+              document.getElementById("status").textContent = "وێنەکە بە سەرکەوتوویی سڕایەوە.";
+            } catch (error) {
+              del.disabled = false;
+              document.getElementById("status").textContent = error.message || "Image deletion failed.";
+            }
           };
           card.append(img, del);
           box.append(card);

@@ -500,6 +500,91 @@ async function route(request, env) {
     return json(metadata, 201);
   }
 
+  if (path === "/api/gallery" && method === "DELETE") {
+    if (!(await authenticated(request, env))) {
+      return json({ error: "Unauthorized" }, 401);
+    }
+
+    if (!supabaseConfigured(env)) {
+      return json({ error: "Supabase Storage is not configured" }, 503);
+    }
+
+    const body = await request.json().catch(() => ({}));
+    const publicUrl = String(body.public_url || "");
+    const expectedPrefix = `${env.SUPABASE_URL}/storage/v1/object/public/gallery/`;
+
+    if (!publicUrl.startsWith(expectedPrefix) || publicUrl.includes("?") || publicUrl.includes("#")) {
+      return json({ error: "Invalid gallery image" }, 400);
+    }
+
+    const rows = await supabase(
+      env,
+      `gallery_images?public_url=eq.${encodeURIComponent(publicUrl)}&select=id,storage_path`,
+    );
+    const image = rows[0];
+    const storagePath = String(image?.storage_path || "");
+
+    if (!image?.id || !/^gallery\/[A-Za-z0-9._-]+$/.test(storagePath)) {
+      return json({ error: "Gallery image was not found" }, 404);
+    }
+
+    let storageResponse;
+    try {
+      storageResponse = await fetch(
+        `${env.SUPABASE_URL}/storage/v1/object/${storagePath}`,
+        {
+          method: "DELETE",
+          headers: {
+            apikey: env.SUPABASE_SERVICE_ROLE_KEY,
+            Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+          },
+        },
+      );
+    } catch (error) {
+      console.error("Supabase Storage deletion failed", {
+        stage: "storage-delete",
+        path: storagePath,
+        error: error?.message || String(error),
+      });
+      return json({ error: "Image deletion failed at the Storage stage" }, 502);
+    }
+
+    if (!storageResponse.ok) {
+      const responseBody = (await storageResponse.text())
+        .replace(/[\u0000-\u001f\u007f]/g, " ")
+        .slice(0, 1000);
+      console.error("Supabase Storage deletion failed", {
+        stage: "storage-delete",
+        status: storageResponse.status,
+        path: storagePath,
+        body: responseBody || "(empty response body)",
+      });
+      return json(
+        { error: `Image deletion failed at the Storage stage (${storageResponse.status})` },
+        502,
+      );
+    }
+
+    try {
+      await supabase(env, `gallery_images?id=eq.${encodeURIComponent(image.id)}`, {
+        method: "DELETE",
+      });
+    } catch (error) {
+      console.error("Supabase gallery metadata deletion failed", {
+        stage: "gallery_images-delete",
+        status: error?.status || "unknown",
+        id: image.id,
+        body: error?.responseBody || error?.message || String(error),
+      });
+      return json(
+        { error: "Image file was removed, but its gallery metadata could not be deleted" },
+        502,
+      );
+    }
+
+    return json({ ok: true });
+  }
+
   if (path.startsWith("/uploads/") && method === "GET" && env.UPLOADS) {
     const object = await env.UPLOADS.get(path.slice("/uploads/".length));
 
