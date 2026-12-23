@@ -143,10 +143,26 @@ async function supabase(env, path, init = {}) {
   });
 
   if (!r.ok) {
-    throw Error(`Supabase request failed (${r.status})`);
+    const responseBody = (await r.text())
+      .replace(/[\u0000-\u001f\u007f]/g, " ")
+      .slice(0, 1000);
+    console.error("Supabase REST request failed", {
+      status: r.status,
+      path,
+      body: responseBody || "(empty response body)",
+    });
+
+    const error = Error(`Supabase request failed (${r.status})`);
+    error.status = r.status;
+    error.responseBody = responseBody;
+    throw error;
   }
 
-  return r.status === 204 ? null : r.json();
+  const responseBody = await r.text();
+
+  if (!responseBody.trim()) return null;
+
+  return JSON.parse(responseBody);
 }
 
 function normalizeGallery(items) {
@@ -159,20 +175,35 @@ async function content(env) {
   if (supabaseConfigured(env)) {
     try {
       const rows = await supabase(env, "site_content?id=eq.1&select=content");
-
       const base = rows[0]?.content;
+      let merged = base;
 
-      if (base) {
-        const gallery = await supabase(
-          env,
-          "gallery_images?select=public_url&order=sort_order.asc,created_at.asc",
-        );
-
-        return {
-          ...base,
-          gallery: gallery.map((x) => x.public_url),
-        };
+      if (!merged) {
+        if (env.DB) {
+          const row = await env.DB.prepare(
+            "SELECT value FROM content WHERE id=1",
+          ).first();
+          merged = row ? JSON.parse(row.value) : null;
+        }
       }
+
+      if (!merged) {
+        try {
+          merged = await (await fetch(new URL("/data/site.json", env.ASSETS))).json();
+        } catch {
+          merged = DEFAULT_CONTENT;
+        }
+      }
+
+      const gallery = await supabase(
+        env,
+        "gallery_images?select=public_url&public_url=not.is.null&order=sort_order.asc,created_at.asc",
+      );
+
+      return {
+        ...merged,
+        gallery: normalizeGallery(gallery),
+      };
     } catch (e) {
       console.warn("Supabase content unavailable; using fallback.", e.message);
     }
@@ -388,9 +419,10 @@ async function route(request, env) {
     const ext = type.split("/")[1].replace("jpeg", "jpg");
     const name = `gallery/${crypto.randomUUID()}.${ext}`;
 
-    const upload = await fetch(
-      `${env.SUPABASE_URL}/storage/v1/object/${name}`,
-      {
+    let upload;
+
+    try {
+      upload = await fetch(`${env.SUPABASE_URL}/storage/v1/object/${name}`, {
         method: "POST",
         headers: {
           apikey: env.SUPABASE_SERVICE_ROLE_KEY,
@@ -399,11 +431,37 @@ async function route(request, env) {
           "x-upsert": "false",
         },
         body: bytes,
-      },
-    );
+      });
+    } catch (error) {
+      console.error("Supabase Storage upload failed", {
+        stage: "storage-upload",
+        path: name,
+        error: error?.message || String(error),
+      });
+      return json(
+        {
+          error: "Image upload failed at the Storage stage. Please try again.",
+        },
+        502,
+      );
+    }
 
     if (!upload.ok) {
-      return json({ error: "Supabase Storage upload failed" }, 502);
+      const responseBody = (await upload.text())
+        .replace(/[\u0000-\u001f\u007f]/g, " ")
+        .slice(0, 1000);
+      console.error("Supabase Storage upload failed", {
+        stage: "storage-upload",
+        status: upload.status,
+        path: name,
+        body: responseBody || "(empty response body)",
+      });
+      return json(
+        {
+          error: `Image upload failed at the Storage stage (${upload.status}). Please try again.`,
+        },
+        502,
+      );
     }
 
     const public_url = `${env.SUPABASE_URL}/storage/v1/object/public/${name}`;
@@ -418,10 +476,26 @@ async function route(request, env) {
       sort_order: Date.now(),
     };
 
-    await supabase(env, "gallery_images", {
-      method: "POST",
-      body: JSON.stringify(metadata),
-    });
+    try {
+      await supabase(env, "gallery_images", {
+        method: "POST",
+        body: JSON.stringify(metadata),
+      });
+    } catch (error) {
+      console.error("Supabase gallery metadata insertion failed", {
+        stage: "gallery_images-insert",
+        status: error?.status || "unknown",
+        path: name,
+        body: error?.responseBody || error?.message || String(error),
+      });
+      return json(
+        {
+          error: `Image uploaded, but gallery metadata insertion failed (${error?.status || "unknown"}). The uploaded object path is ${name}.`,
+          storage_path: name,
+        },
+        502,
+      );
+    }
 
     return json(metadata, 201);
   }
