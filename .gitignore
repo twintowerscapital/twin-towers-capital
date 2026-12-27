@@ -1,6 +1,17 @@
 ﻿.env
 .env.*
 !.env.example
+
 node_modules/
 .wrangler/
 .DS_Store
+
+# Local build output
+dist/
+
+# Local development configuration
+opencode.json
+
+# Local review files
+api-full-diff.txt
+api-review.txt

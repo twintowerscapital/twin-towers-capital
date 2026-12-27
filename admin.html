@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Twin Towers Capital | Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="site-common.js"></script>
+    <script src="admin-i18n.js"></script>
     <link
       href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap"
       rel="stylesheet"
@@ -70,17 +72,20 @@
       >
         <div>
           <b class="text-yellow-300">TWIN TOWERS CAPITAL</b>
-          <div class="small">بەڕێوەبەری تەواوی ناوەڕۆک — سێ زمان</div>
+          <div class="small" data-at="subtitle">بەڕێوەبەری تەواوی ناوەڕۆک — سێ زمان</div>
         </div>
-        <a class="btn2" href="index.html" target="_blank">بینینی وێبسایت ↗</a>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="adminLangToggle" class="btn2" onclick="ATNextLang()">العربية</button>
+          <a class="btn2" href="index.html" target="_blank" data-at="viewSite">بینینی وێبسایت ↗</a>
+        </div>
       </div>
     </header>
     <main class="max-w-7xl mx-auto p-4 space-y-4">
       <section class="panel rounded-2xl p-4">
-        <h1 class="text-xl font-bold text-yellow-300">
+        <h1 class="text-xl font-bold text-yellow-300" data-at="allTexts">
           هەموو دەقەکانی وێبسایت
         </h1>
-        <p class="small mt-2">
+        <p class="small mt-2" data-at="allTextsDesc">
           هەر خانەیەک ناوی بەش، کۆدی دەق، دەقی ئێستای وێبسایت و وەرگێڕانی هەر سێ
           زمان پیشان دەدات. دەقەکان بە پێی بەش جیاکراونەتەوە. دوای دەستکاری،
           پاشەکەوت بکە و وێبسایت نوێ بکەرەوە.
@@ -89,26 +94,27 @@
           <input
             id="search"
             class="field flex-1 min-w-60"
+            data-at-placeholder="searchPlaceholder"
             placeholder="گەڕان بە ناوی بەش یان دەق..."
-          /><button id="save" class="btn">پاشەکەوتکردن</button
-          ><button id="reset" class="btn2">گەڕاندنەوەی دەقی بنەڕەتی</button>
+          /><button id="save" class="btn" data-at="save">پاشەکەوتکردن</button
+          ><button id="reset" class="btn2" data-at="reloadServer">نوێکردنەوە لە سێرڤەر</button>
         </div>
         <p id="status" class="small mt-2" role="status"></p>
       </section>
       <nav id="tabs" class="flex flex-wrap gap-2"></nav>
       <div id="fields" class="space-y-4"></div>
       <section class="panel rounded-2xl p-4 space-y-3">
-        <h2 class="text-lg font-bold text-yellow-300">وێنەکان</h2>
+        <h2 class="text-lg font-bold text-yellow-300" data-at="images">وێنەکان</h2>
         <div class="grid md:grid-cols-3 gap-4">
           <div>
-            <label>وێنەی سەرەکی</label
+            <label data-at="heroImage">وێنەی سەرەکی</label
             ><img
               id="heroPreview"
               class="w-full h-36 object-contain bg-black rounded my-2"
             /><input id="heroFile" type="file" accept="image/*" class="field" />
           </div>
           <div>
-            <label>نەخشەی شوقەی ڕووکن</label
+            <label data-at="planA">نەخشەی شوقەی ڕووکن</label
             ><img
               id="planAPreview"
               class="w-full h-36 object-contain bg-black rounded my-2"
@@ -120,7 +126,7 @@
             />
           </div>
           <div>
-            <label>نەخشەی شوقەی ناوەڕاست</label
+            <label data-at="planB">نەخشەی شوقەی ناوەڕاست</label
             ><img
               id="planBPreview"
               class="w-full h-36 object-contain bg-black rounded my-2"
@@ -132,17 +138,16 @@
             />
           </div>
         </div>
-        <p class="small">
+        <p class="small" data-at="imagesHint">
           وێنە هەڵبژێرە، پێشبینین دەردەکەوێت، پاشان پاشەکەوت بکە.
         </p>
       </section>
       <section class="panel rounded-2xl p-4 space-y-3" id="galleryManager">
-        <h2 class="text-lg font-bold text-yellow-300">
+        <h2 class="text-lg font-bold text-yellow-300" data-at="galleryManager">
           بەڕێوەبردنی گەلەری — Gallery Manager
         </h2>
-        <p class="small">
-          وێنە زیاد بکە، پێشبینینی بکە، یان بیسڕەوە. دوای پاشەکەوت، لە پەڕەی
-          Gallery دەردەکەوێت.
+        <p class="small" data-at="galleryDesc">
+          وێنە زیاد بکە، پێشبینینی بکە، یان لە لیستی پیشاندان لای ببە. دوای پاشەکەوت، لە پەڕەی Gallery دەردەکەوێت.
         </p>
         <div class="flex flex-wrap gap-3 items-center">
           <input
@@ -151,14 +156,33 @@
             accept="image/jpeg,image/png,image/webp"
             multiple
             class="field"
-          /><button type="button" id="gallerySave" class="btn">
+          /><button type="button" id="gallerySave" class="btn" data-at="gallerySave">
             پاشەکەوتی گەلەری</button
+          ><button type="button" id="restoreHidden" class="btn2 hidden" data-at="restoreHidden">گەڕاندنەوەی وێنە لابراوەکان</button
           ><span id="galleryCount" class="small"></span>
         </div>
+        <p id="uploadProgress" class="small" role="status"></p>
         <div
           id="galleryPreview"
           class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"
         ></div>
+      </section>
+      <section class="panel rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-yellow-300" data-at="recoveryTitle">
+              چاککردنەوەی بەستەری وێنەکان و دۆزینەوەی وێنە کۆنەکان
+            </h2>
+            <p class="small mt-1" data-at="recoveryDesc">
+              وێنە شکاوەکان ببەستەوە بە وێنەی بوونیان هەیە لە Storage، یان وێنە بێ تۆمار زیاد بکە بۆ گەلەری. هیچ وێنەیەک بە خۆکار سڕاوەتەوە.
+            </p>
+          </div>
+          <button type="button" id="recoveryRefresh" class="btn2" data-at="recoveryRefresh">نوێکردنەوەی دۆخی Storage</button>
+        </div>
+        <p id="recoverySummary" class="small"></p>
+        <p id="recoveryStatus" class="small" role="status"></p>
+        <div id="brokenList" class="space-y-2"></div>
+        <div id="orphanList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </section>
     </main>
     <script>
@@ -166,7 +190,7 @@
       // All Admin sections save only the fields they actually edit, merging against the latest server copy.
       window.ttcSaveContentPatch = async function (patch) {
         const latestResponse = await fetch('/api/content', { cache: 'no-store', credentials: 'same-origin' });
-        if (!latestResponse.ok) throw new Error('Could not load the latest server content.');
+        if (!latestResponse.ok) throw new Error(AT('saveFailed') + AT('reloadServer'));
         const latest = await latestResponse.json();
         const merge = (base, incoming) => {
           if (Array.isArray(incoming)) return incoming;
@@ -178,13 +202,14 @@
           return incoming;
         };
         const payload = merge(latest, patch || {});
+        if (!patch || patch.gallery === undefined) delete payload.gallery;
         const savedResponse = await fetch('/api/content', {
           method: 'POST', credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
         });
-        if (!savedResponse.ok) throw new Error('Server rejected the save (' + savedResponse.status + ').');
+        if (!savedResponse.ok) throw new Error(AT('saveFailed') + '(' + savedResponse.status + ')');
         const verifyResponse = await fetch('/api/content', { cache: 'no-store', credentials: 'same-origin' });
-        if (!verifyResponse.ok) throw new Error('Saved, but could not verify the server copy.');
+        if (!verifyResponse.ok) throw new Error(AT('saveFailed') + AT('reloadServer'));
         const canonical = await verifyResponse.json();
         localStorage.setItem(STORE, JSON.stringify(canonical));
         return canonical;
@@ -344,6 +369,19 @@
           "unit_detail_B_perFloor",
         ],
       };
+      const groupNames = {
+        "ناڤیگەیشن و سەرپەڕە": ATText('group_0'),
+        "بەشی سەرەکی و ژمارەکان": ATText('group_1'),
+        "پێکهاتە و نهۆمەکان": ATText('group_2'),
+        دیمەنەکان: ATText('group_3'),
+        "شوقە و نەخشەکان": ATText('group_4'),
+        خزمەتگوزارییەکان: ATText('group_5'),
+        "پەیوەندی و فۆڕم": ATText('group_6'),
+        "گەلەری و فۆتەر": ATText('group_7'),
+        "وردەکاریی وردی هەر جۆرە نهۆمێک": ATText('group_8'),
+        "دیمەن و وردەکارییەکانیان": ATText('group_9'),
+        "وردەکاریی شوقەکان": ATText('group_10'),
+      };
       const labels = {
         hero_title_1: "سەردێڕی سەرەکی - بەشی یەکەم",
         hero_title_2: "سەردێڕی سەرەکی - بەشی دووەم",
@@ -374,39 +412,39 @@
         form_name: "ناوی تەواو *",
         nav_units: "یەکە و نەخشەکان",
         gallery_empty: "بەم زووانە وێنەکان زیاد دەکرێن.",
-        opt_penthouse: "پێنتهاوس یان دوبلێکس (٢ نهۆمی سەرەوە)",
+        opt_penthouse: "پێنتهاوس یان دوبلێکس (2 نهۆمی سەرەوە)",
         unit_inquire_btn: "داواکردنی نرخ بۆ ئەم جۆرە شوقەیە",
         loc_label: "ناونیشانی پڕۆژە",
         am_3_t: "هۆڵی لەشجوانی (Gym)",
         tier_3_sub:
           "براندە جیهانییەکان، کافتریا، ڕێستۆرانت و سەنتەری بازاڕکردن",
         tier_1_sub:
-          "دیمەنی ٣٦٠ پلە بەسەر هەموو شاری سلێمانی و پارکی هەواری شار",
-        opt_type_b: "شوقەی ناوەڕاست — ١٣٨ م² (٢ ژووری نوستن)",
+          "دیمەنی 360 پلە بەسەر هەموو شاری سلێمانی و پارکی هەواری شار",
+        opt_type_b: "شوقەی ناوەڕاست — 138 م² (2 ژووری نوستن)",
         amen_eyebrow: "ژیانێکی تەواو و بێ کەموکوڕی",
         spec_net_area: "ڕووبەری صافی / تایبەتمەندی",
-        am_8_d: "یاریگای تۆپی پێ و باسکە + ٤ نهۆم گەراجی ژێرزەوی",
+        am_8_d: "یاریگای تۆپی پێ و باسکە + 4 نهۆم گەراجی ژێرزەوی",
         am_6_t: "ڕەوزە و حەزانە",
-        am_4_t: "سیکیوریتی ٢٤ کاتژمێری",
+        am_4_t: "سیکیوریتی 24 کاتژمێری",
         am_6_d: "باخچەی ساوایان و دایەنگەی سەلامەت بۆ منداڵان",
         opt_mall: "دوکان و یەکەی بازرگانی لە مۆڵ",
         am_2_t: "مەلەوانگەی داخراو",
         am_5_d: "قوتابخانەی نموونەیی لەناو سنووری پڕۆژەکە",
-        opt_type_a: "شوقەی ڕووکن — ١٦٨.٦ م² (٣ ژووری نوستن)",
+        opt_type_a: "شوقەی ڕووکن — 168.6 م² (3 ژووری نوستن)",
         am_7_t: "خزمەتگوزاری غەسل",
         spec_bedrooms: "ژووری نوستن",
         am_5_t: "قوتابخانە (مەکتەب)",
         units_desc:
-          "هەر نهۆمێکی نیشتەجێبوون لە ٨ شوقەی لوکس پێکدێت: ٤ یەکەی ڕووکن و ٤ یەکەی ناوەڕاست. جۆرێک هەڵبژێرە بۆ بینینی نەخشە و وردەکارییەکان.",
+          "هەر نهۆمێکی نیشتەجێبوون لە 8 شوقەی لوکس پێکدێت: 4 یەکەی ڕووکن و 4 یەکەی ناوەڕاست. جۆرێک هەڵبژێرە بۆ بینینی نەخشە و وردەکارییەکان.",
         am_4_d: "چاودێری کامێرا و پاسەوانی بەردەوام",
-        tier_3_title: "٢ نهۆم: مۆڵ و بازاڕی مۆدێرن",
+        tier_3_title: "2 نهۆم: مۆڵ و بازاڕی مۆدێرن",
         nav_book: "حجزکردن",
-        units_eyebrow: "٨ یەکە لە هەر نهۆمێکدا",
+        units_eyebrow: "8 یەکە لە هەر نهۆمێکدا",
         am_3_d: "نوێترین ئامێرە وەرزشییە جیهانییەکان",
         units_title: "جۆری یەکەکان و نەخشەی ئەندازیاری",
-        loc_val: "سلێمانی - شەقامی ١١٠ مەتری، بەرامبەر پارکی هەواری شار",
+        loc_val: "سلێمانی - شەقامی 110 مەتری، بەرامبەر پارکی هەواری شار",
         nav_contact: "پەیوەندی",
-        nav_structure: "پێکهاتەی ٤٠ نهۆم",
+        nav_structure: "پێکهاتەی 40 نهۆم",
         spec_per_floor: "ژمارە لە هەر نهۆمێکدا",
         struct_desc:
           "کرتە لەسەر هەر بەشێکی تاوەرەکە بکە بۆ بینینی وردەکاریی نهۆمەکان لە ژێرزەوییەوە تا لوتکە.",
@@ -417,7 +455,7 @@
         nav_amenities: "خزمەتگوزارییەکان",
         spec_feature: "تایبەتمەندی",
         gallery_desc: "وێنەکانی پڕۆژەکە ببینە",
-        time_val: "٢ ساڵ و نیو (٣٠ مانگ)",
+        time_val: "2 ساڵ و نیو (30 مانگ)",
         modal_title: "داواکارییەکەت بە سەرکەوتوویی نێردرا!",
         contact_eyebrow: "پەیوەندیمان پێوە بکە",
         struct_eyebrow: "ئەندازیارییەکی بێوێنە",
@@ -427,25 +465,25 @@
           "هەموو پێداویستییەکانی خێزان، پەروەردە، وەرزش و بازاڕکردن لەناو خودی پڕۆژەکەدا بەردەستن.",
         form_unit_type: "جۆری یەکەی دڵخواز",
         nav_gallery: "گەلەری",
-        tier_4_title: "٤ نهۆمی ژێرزەوی: گەراجی دەفن",
+        tier_4_title: "4 نهۆمی ژێرزەوی: گەراجی دەفن",
         spec_gross_area: "ڕووبەری گشتی (Gross Area)",
-        tier_2_title: "٣٢ نهۆم: یەکەی نیشتەجێبوون",
+        tier_2_title: "32 نهۆم: یەکەی نیشتەجێبوون",
         tier_2_sub:
-          "٨ یەکە لە هەر نهۆمێکدا (٤ ڕووکن ١٦٨.٦م² + ٤ ناوەڕاست ١٣٨م²)",
+          "8 یەکە لە هەر نهۆمێکدا (4 ڕووکن 168.6م² + 4 ناوەڕاست 138م²)",
         am_2_d: "مەلەوانگەی ستاندارد بۆ پیاوان و خانمان",
         time_label: "کاتی ڕادەستکردن",
-        tier_1_title: "٢ نهۆمی سەرەوە: پێنتهاوس و دوبلێکس",
+        tier_1_title: "2 نهۆمی سەرەوە: پێنتهاوس و دوبلێکس",
         spec_count: "ژمارەی نهۆم",
-        am_1_d: "٢ نهۆم مۆڵ و مارکێتی مۆدێرن لەناو تاوەرەکاندا",
+        am_1_d: "2 نهۆم مۆڵ و مارکێتی مۆدێرن لەناو تاوەرەکاندا",
         contact_title: "ئێستا یەکەی خۆت لە توین تاوەرز حجز بکە",
         tier_4_sub:
           "پارکی ئۆتۆمبێلی داخراو و پارێزراو بە سیستەمی سیکیوریتی زیرەک",
         form_notes: "تێبینی یان پرسیار (ئارەزوومەندانە)",
         modal_close: "باشە، سوپاس",
         amen_title: "خزمەتگوزارییە شاهانەکانی پڕۆژە",
-        struct_title: "پێکهاتەی ٤٠ نهۆمی هەر تاوەرێک",
+        struct_title: "پێکهاتەی 40 نهۆمی هەر تاوەرێک",
         contact_desc:
-          "تیمی فرۆشتنی ئێمە ئامادەن بۆ وەڵامدانەوەی هەموو پرسیارەکانتان دەربارەی نرخەکان، شێوازی قیست و ڕادەستکردنی کلیل لە ماوەی ٢ ساڵ و نیودا.",
+          "تیمی فرۆشتنی ئێمە ئامادەن بۆ وەڵامدانەوەی هەموو پرسیارەکانتان دەربارەی نرخەکان، شێوازی قیست و ڕادەستکردنی کلیل لە ماوەی 2 ساڵ و نیودا.",
         form_submit: "ناردنی داواکاری",
         am_1_t: "مۆڵ و بازاڕ",
         tier_detail_penthouse_badge: "وردەکاری نهۆمی penthouse — badge",
@@ -493,7 +531,7 @@
       const defaults = {
         ku: {
           nav_overview: "دەربارەی پڕۆژە",
-          nav_structure: "پێکهاتەی ٤٠ نهۆم",
+          nav_structure: "پێکهاتەی 40 نهۆم",
           nav_views: "دوو دیمەنەکە",
           nav_units: "یەکە و نەخشەکان",
           nav_amenities: "خزمەتگوزارییەکان",
@@ -502,39 +540,39 @@
           gallery_empty: "بەم زووانە وێنەکان زیاد دەکرێن.",
           nav_contact: "پەیوەندی",
           nav_book: "حجزکردن",
-          hero_badge: "ڕادەستکردنی کلیل لە ماوەی ٢ ساڵ و نیودا",
+          hero_badge: "ڕادەستکردنی کلیل لە ماوەی 2 ساڵ و نیودا",
           hero_title_1: "شکۆی نیشتەجێبوون لە",
           hero_title_2: "توین تاوەرز کاپیتاڵ",
           hero_subtitle:
-            "پڕۆژەیەکی نیشتەجێبوون و بازرگانی ناوازە بە کوالێتی بەرزی جیهانی (Luxury High Quality) لە سلێمانی، بە دیمەنێکی ئەفسوناوی بەرامبەر ٤,٠٠٠ دۆنم پارکی هەواری شار و ١٣,٥٠٠ مەتر سەوزایی تایبەت.",
+            "پڕۆژەیەکی نیشتەجێبوون و بازرگانی ناوازە بە کوالێتی بەرزی جیهانی (Luxury High Quality) لە سلێمانی، بە دیمەنێکی ئەفسوناوی بەرامبەر 4,000 دۆنم پارکی هەواری شار و 13,500 مەتر سەوزایی تایبەت.",
           hero_location:
-            "سلێمانی - شەقامی ١١٠ مەتری، بەرامبەر پارکی هەواری شار",
+            "سلێمانی - شەقامی 110 مەتری، بەرامبەر پارکی هەواری شار",
           hero_cta_primary: "داواکردنی نرخ و حجزکردن",
           hero_cta_secondary: "بینینی یەکە و نەخشەکان",
           hero_card_tag: "پڕۆژەی VIP",
           hero_img_caption_1: "دیزاینی مۆدێرن بە ڕووناکی شەوانە",
-          stat_1_num: "٢ تاوەر",
+          stat_1_num: "2 تاوەر",
           stat_1_label: "تاوەری نیشتەجێبوونی ناوازە",
-          stat_2_num: "٤٠ نهۆم",
+          stat_2_num: "40 نهۆم",
           stat_2_label: "بەرزیی هەر تاوەرێک",
-          stat_3_num: "٤,٠٠٠ دۆنم",
+          stat_3_num: "4,000 دۆنم",
           stat_3_label: "دیمەنی پارکی هەواری شار",
-          stat_4_num: "١٣,٥٠٠ م²",
+          stat_4_num: "13,500 م²",
           stat_4_label: "ڕووبەری سەوزایی تایبەت",
           struct_eyebrow: "ئەندازیارییەکی بێوێنە",
-          struct_title: "پێکهاتەی ٤٠ نهۆمی هەر تاوەرێک",
+          struct_title: "پێکهاتەی 40 نهۆمی هەر تاوەرێک",
           struct_desc:
             "کرتە لەسەر هەر بەشێکی تاوەرەکە بکە بۆ بینینی وردەکاریی نهۆمەکان لە ژێرزەوییەوە تا لوتکە.",
-          tier_1_title: "٢ نهۆمی سەرەوە: پێنتهاوس و دوبلێکس",
+          tier_1_title: "2 نهۆمی سەرەوە: پێنتهاوس و دوبلێکس",
           tier_1_sub:
-            "دیمەنی ٣٦٠ پلە بەسەر هەموو شاری سلێمانی و پارکی هەواری شار",
-          tier_2_title: "٣٢ نهۆم: یەکەی نیشتەجێبوون",
+            "دیمەنی 360 پلە بەسەر هەموو شاری سلێمانی و پارکی هەواری شار",
+          tier_2_title: "32 نهۆم: یەکەی نیشتەجێبوون",
           tier_2_sub:
-            "٨ یەکە لە هەر نهۆمێکدا (٤ ڕووکن ١٦٨.٦م² + ٤ ناوەڕاست ١٣٨م²)",
-          tier_3_title: "٢ نهۆم: مۆڵ و بازاڕی مۆدێرن",
+            "8 یەکە لە هەر نهۆمێکدا (4 ڕووکن 168.6م² + 4 ناوەڕاست 138م²)",
+          tier_3_title: "2 نهۆم: مۆڵ و بازاڕی مۆدێرن",
           tier_3_sub:
             "براندە جیهانییەکان، کافتریا، ڕێستۆرانت و سەنتەری بازاڕکردن",
-          tier_4_title: "٤ نهۆمی ژێرزەوی: گەراجی دەفن",
+          tier_4_title: "4 نهۆمی ژێرزەوی: گەراجی دەفن",
           tier_4_sub:
             "پارکی ئۆتۆمبێلی داخراو و پارێزراو بە سیستەمی سیکیوریتی زیرەک",
           spec_count: "ژمارەی نهۆم",
@@ -547,17 +585,17 @@
           donum: "دۆنم",
           view_1_title: "دیمەنی پارکی گەشتیاری هەواری شار",
           view_1_desc:
-            "ڕووە سەرەکییەکەی تاوەرەکان ڕاستەوخۆ دەکەوێتە سەر شەقامی ١١٠ مەتری بەرامبەر پارکی هەواری شار کە یەکێکە لە گەورەترین پارکە گەشتیارییەکانی عێراق و کوردستان بە ڕووبەری ٤,٠٠٠ دۆنم.",
+            "ڕووە سەرەکییەکەی تاوەرەکان ڕاستەوخۆ دەکەوێتە سەر شەقامی 110 مەتری بەرامبەر پارکی هەواری شار کە یەکێکە لە گەورەترین پارکە گەشتیارییەکانی عێراق و کوردستان بە ڕووبەری 4,000 دۆنم.",
           view_2_badge: "ڕووی دووەم (Garden View)",
           view_2_title: "سەوزایی تایبەت، نافورە و یاریگاکان",
           view_2_desc:
-            "ڕووەکەی تری پڕۆژەکە دەکەوێتە سەر ١٣,٥٠٠ مەتر دووجا سەوزایی، باخچەی ناوازە، نافورەی مۆدێرن، ڕێڕەوی پیاسەکردن و یاریگای تۆپی پێ و باسکە بۆ دانیشتووان.",
-          units_eyebrow: "٨ یەکە لە هەر نهۆمێکدا",
+            "ڕووەکەی تری پڕۆژەکە دەکەوێتە سەر 13,500 مەتر دووجا سەوزایی، باخچەی ناوازە، نافورەی مۆدێرن، ڕێڕەوی پیاسەکردن و یاریگای تۆپی پێ و باسکە بۆ دانیشتووان.",
+          units_eyebrow: "8 یەکە لە هەر نهۆمێکدا",
           units_title: "جۆری یەکەکان و نەخشەی ئەندازیاری",
           units_desc:
-            "هەر نهۆمێکی نیشتەجێبوون لە ٨ شوقەی لوکس پێکدێت: ٤ یەکەی ڕووکن و ٤ یەکەی ناوەڕاست. جۆرێک هەڵبژێرە بۆ بینینی نەخشە و وردەکارییەکان.",
-          unit_a_tab: "شوقەی ڕووکن — ١٦٨.٦ م² (٣ نوستن)",
-          unit_b_tab: "شوقەی ناوەڕاست — ١٣٨ م² (٢ نوستن)",
+            "هەر نهۆمێکی نیشتەجێبوون لە 8 شوقەی لوکس پێکدێت: 4 یەکەی ڕووکن و 4 یەکەی ناوەڕاست. جۆرێک هەڵبژێرە بۆ بینینی نەخشە و وردەکارییەکان.",
+          unit_a_tab: "شوقەی ڕووکن — 168.6 م² (3 نوستن)",
+          unit_b_tab: "شوقەی ناوەڕاست — 138 م² (2 نوستن)",
           spec_gross_area: "ڕووبەری گشتی (Gross Area)",
           spec_net_area: "ڕووبەری صافی / تایبەتمەندی",
           spec_bedrooms: "ژووری نوستن",
@@ -566,19 +604,19 @@
           blueprint_title:
             "نەخشەی ئەندازیاری یەکەکە (Architectural Floor Plan)",
           floorplate_label:
-            "دابەشبوونی ٨ یەکەکە لە هەر نهۆمێکدا (کرتە بکە بۆ گۆڕین):",
-          floorplate_legend: "ڕووکن: ١٦٨.٦م² | ناوەڕاست: ١٣٨م²",
+            "دابەشبوونی 8 یەکەکە لە هەر نهۆمێکدا (کرتە بکە بۆ گۆڕین):",
+          floorplate_legend: "ڕووکن: 168.6م² | ناوەڕاست: 138م²",
           amen_eyebrow: "ژیانێکی تەواو و بێ کەموکوڕی",
           amen_title: "خزمەتگوزارییە شاهانەکانی پڕۆژە",
           amen_desc:
             "هەموو پێداویستییەکانی خێزان، پەروەردە، وەرزش و بازاڕکردن لەناو خودی پڕۆژەکەدا بەردەستن.",
           am_1_t: "مۆڵ و بازاڕ",
-          am_1_d: "٢ نهۆم مۆڵ و مارکێتی مۆدێرن لەناو تاوەرەکاندا",
+          am_1_d: "2 نهۆم مۆڵ و مارکێتی مۆدێرن لەناو تاوەرەکاندا",
           am_2_t: "مەلەوانگەی داخراو",
           am_2_d: "مەلەوانگەی ستاندارد بۆ پیاوان و خانمان",
           am_3_t: "هۆڵی لەشجوانی (Gym)",
           am_3_d: "نوێترین ئامێرە وەرزشییە جیهانییەکان",
-          am_4_t: "سیکیوریتی ٢٤ کاتژمێری",
+          am_4_t: "سیکیوریتی 24 کاتژمێری",
           am_4_d: "چاودێری کامێرا و پاسەوانی بەردەوام",
           am_5_t: "قوتابخانە (مەکتەب)",
           am_5_d: "قوتابخانەی نموونەیی لەناو سنووری پڕۆژەکە",
@@ -587,34 +625,34 @@
           am_7_t: "خزمەتگوزاری غەسل",
           am_7_d: "شۆردن و ئوتوکردنی جلوبەرگ بە کوالێتی بەرز",
           am_8_t: "یاریگا و گەراجی دەفن",
-          am_8_d: "یاریگای تۆپی پێ و باسکە + ٤ نهۆم گەراجی ژێرزەوی",
+          am_8_d: "یاریگای تۆپی پێ و باسکە + 4 نهۆم گەراجی ژێرزەوی",
           contact_eyebrow: "پەیوەندیمان پێوە بکە",
           contact_title: "ئێستا یەکەی خۆت لە توین تاوەرز حجز بکە",
           contact_desc:
-            "تیمی فرۆشتنی ئێمە ئامادەن بۆ وەڵامدانەوەی هەموو پرسیارەکانتان دەربارەی نرخەکان، شێوازی قیست و ڕادەستکردنی کلیل لە ماوەی ٢ ساڵ و نیودا.",
+            "تیمی فرۆشتنی ئێمە ئامادەن بۆ وەڵامدانەوەی هەموو پرسیارەکانتان دەربارەی نرخەکان، شێوازی قیست و ڕادەستکردنی کلیل لە ماوەی 2 ساڵ و نیودا.",
           loc_label: "ناونیشانی پڕۆژە",
-          loc_val: "سلێمانی - شەقامی ١١٠ مەتری، بەرامبەر پارکی هەواری شار",
+          loc_val: "سلێمانی - شەقامی 110 مەتری، بەرامبەر پارکی هەواری شار",
           time_label: "کاتی ڕادەستکردن",
-          time_val: "٢ ساڵ و نیو (٣٠ مانگ)",
+          time_val: "2 ساڵ و نیو (30 مانگ)",
           form_title: "فۆڕمی داواکردنی زانیاری و نرخ",
           form_name: "ناوی تەواو *",
           form_phone: "ژمارە تەلەفۆن (واتسئەپ) *",
           form_unit_type: "جۆری یەکەی دڵخواز",
-          opt_type_a: "شوقەی ڕووکن — ١٦٨.٦ م² (٣ ژووری نوستن)",
-          opt_type_b: "شوقەی ناوەڕاست — ١٣٨ م² (٢ ژووری نوستن)",
-          opt_penthouse: "پێنتهاوس یان دوبلێکس (٢ نهۆمی سەرەوە)",
+          opt_type_a: "شوقەی ڕووکن — 168.6 م² (3 ژووری نوستن)",
+          opt_type_b: "شوقەی ناوەڕاست — 138 م² (2 ژووری نوستن)",
+          opt_penthouse: "پێنتهاوس یان دوبلێکس (2 نهۆمی سەرەوە)",
           opt_mall: "دوکان و یەکەی بازرگانی لە مۆڵ",
           form_notes: "تێبینی یان پرسیار (ئارەزوومەندانە)",
           form_submit: "ناردنی داواکاری",
           footer_copy:
-            "© ٢٠٢٦ پڕۆژەی توین تاوەرز کاپیتاڵ - سلێمانی. هەموو مافەکان پارێزراون.",
+            "© 2026 پڕۆژەی توین تاوەرز کاپیتاڵ - سلێمانی. هەموو مافەکان پارێزراون.",
           modal_title: "داواکارییەکەت بە سەرکەوتوویی نێردرا!",
           modal_close: "باشە، سوپاس",
           tier_detail_penthouse_badge: "نهۆمی 39 - 40",
           tier_detail_penthouse_title: "پێنتهاوس و دوبلێکسی شاهانە",
           tier_detail_penthouse_desc:
             "دوو نهۆمی لوتکەی هەر تاوەرێک تەرخانکراون بۆ شوقەی پێنتهاوس و دوبلێکسی زۆر فراوان بە سەقفی بەرز، باڵکۆنی پانۆراما و دیمەنی ڕاستەوخۆ بەسەر پارکی هەواری شار و شاری سلێمانیدا.",
-          tier_detail_penthouse_spec1: "٢ نهۆمی سەرەوە",
+          tier_detail_penthouse_spec1: "2 نهۆمی سەرەوە",
           tier_detail_penthouse_spec2: "دیمەنی پانۆرامای VIP",
           tier_detail_residential_badge: "32 نهۆمی نیشتەجێبوون",
           tier_detail_residential_title:
@@ -652,7 +690,7 @@
         },
         ar: {
           nav_overview: "عن المشروع",
-          nav_structure: "هيكلية الـ ٤٠ طابقاً",
+          nav_structure: "هيكلية الـ 40 طابقاً",
           nav_views: "الإطلالتان",
           nav_units: "الوحدات والمخططات",
           nav_amenities: "المرافق والخدمات",
@@ -665,33 +703,33 @@
           hero_title_1: "فخامة السكن العصري في",
           hero_title_2: "توين تاورز كابيتال",
           hero_subtitle:
-            "مشروع سكني وتجاري فائق الفخامة (Luxury High Quality) في السليمانية، يتمتع بإطلالة ساحرة مباشرة على منتزه هواري شار بمساحة ٤,٠٠٠ دونم و١٣,٥٠٠ متر مربع من المساحات الخضراء الخاصة.",
-          hero_location: "السليمانية - شارع الـ ١١٠ متر، مقابل منتزه هواري شار",
+            "مشروع سكني وتجاري فائق الفخامة (Luxury High Quality) في السليمانية، يتمتع بإطلالة ساحرة مباشرة على منتزه هواري شار بمساحة 4,000 دونم و13,500 متر مربع من المساحات الخضراء الخاصة.",
+          hero_location: "السليمانية - شارع الـ 110 متر، مقابل منتزه هواري شار",
           hero_cta_primary: "اطلب الأسعار والحجز",
           hero_cta_secondary: "استكشف الوحدات والمخططات",
           hero_card_tag: "مشروع VIP",
           hero_img_caption_1: "تصميم معماري حديث بإضاءة ليلية ساحرة",
-          stat_1_num: "٢ برجان",
+          stat_1_num: "2 برجان",
           stat_1_label: "أبراج سكنية فاخرة",
-          stat_2_num: "٤٠ طابقاً",
+          stat_2_num: "40 طابقاً",
           stat_2_label: "ارتفاع كل برج",
-          stat_3_num: "٤,٠٠٠ دونم",
+          stat_3_num: "4,000 دونم",
           stat_3_label: "إطلالة منتزه هواري شار",
-          stat_4_num: "١٣,٥٠٠ م²",
+          stat_4_num: "13,500 م²",
           stat_4_label: "مساحات خضراء خاصة",
           struct_eyebrow: "هندسة معمارية متكاملة",
-          struct_title: "توزيع الـ ٤٠ طابقاً في كل برج",
+          struct_title: "توزيع الـ 40 طابقاً في كل برج",
           struct_desc:
             "اضغط على أي قسم من البرج لاستعراض تفاصيل الطوابق من تحت الأرض وحتى القمة.",
           tier_1_title: "أعلى طابقين: بنتهاوس ودوبلكس",
           tier_1_sub:
-            "إطلالة بانورامية ٣٦٠ درجة على مدينة السليمانية ومنتزه هواري شار",
-          tier_2_title: "٣٢ طابقاً: وحدات سكنية فاخرة",
-          tier_2_sub: "٨ شقق في كل طابق (٤ ركنية ١٦٨.٦م² + ٤ وسطية ١٣٨م²)",
+            "إطلالة بانورامية 360 درجة على مدينة السليمانية ومنتزه هواري شار",
+          tier_2_title: "32 طابقاً: وحدات سكنية فاخرة",
+          tier_2_sub: "8 شقق في كل طابق (4 ركنية 168.6م² + 4 وسطية 138م²)",
           tier_3_title: "طابقان: مول وسوق تجاري حديث",
           tier_3_sub:
             "أرقى العلامات التجارية، مطاعم، كافيهات ومركز تسوق متكامل",
-          tier_4_title: "٤ طوابق تحت الأرض: كراج سيارات",
+          tier_4_title: "4 طوابق تحت الأرض: كراج سيارات",
           tier_4_sub: "مواقف سيارات مغلقة ومؤمنة بالكامل بنظام حماية ذكي",
           spec_count: "عدد الطوابق",
           spec_feature: "الميزة الرئيسية",
@@ -703,17 +741,17 @@
           donum: "دونم",
           view_1_title: "إطلالة منتزه هواري شار السياحي",
           view_1_desc:
-            "تطل الواجهة الرئيسية للأبراج مباشرة على شارع الـ ١١٠ متر أمام منتزه هواري شار الذي يعد من أكبر المنتزهات السياحية بمساحة ٤,٠٠٠ دونم.",
+            "تطل الواجهة الرئيسية للأبراج مباشرة على شارع الـ 110 متر أمام منتزه هواري شار الذي يعد من أكبر المنتزهات السياحية بمساحة 4,000 دونم.",
           view_2_badge: "الواجهة الخلفية (Garden View)",
           view_2_title: "حدائق خاصة، نوافير وملاعب رياضية",
           view_2_desc:
-            "تطل الواجهة الثانية للمشروع على ١٣,٥٠٠ متر مربع من المساحات الخضراء، النوافير الراقصة، ممرات المشي وملاعب كرة القدم والسلة.",
-          units_eyebrow: "٨ وحدات في كل طابق",
+            "تطل الواجهة الثانية للمشروع على 13,500 متر مربع من المساحات الخضراء، النوافير الراقصة، ممرات المشي وملاعب كرة القدم والسلة.",
+          units_eyebrow: "8 وحدات في كل طابق",
           units_title: "أنواع الوحدات والمخططات الهندسية",
           units_desc:
-            "يتكون كل طابق سكني من ٨ شقق فاخرة: ٤ شقق ركنية و٤ شقق وسطية. اختر النوع لاستعراض المخطط والتفاصيل.",
-          unit_a_tab: "شقة ركنية — ١٦٨.٦ م² (٣ غرف نوم)",
-          unit_b_tab: "شقة وسطية — ١٣٨ م² (٢ غرفتا نوم)",
+            "يتكون كل طابق سكني من 8 شقق فاخرة: 4 شقق ركنية و4 شقق وسطية. اختر النوع لاستعراض المخطط والتفاصيل.",
+          unit_a_tab: "شقة ركنية — 168.6 م² (3 غرف نوم)",
+          unit_b_tab: "شقة وسطية — 138 م² (2 غرفتا نوم)",
           spec_gross_area: "المساحة الإجمالية (Gross Area)",
           spec_net_area: "المساحة الصافية / الميزة",
           spec_bedrooms: "غرف النوم",
@@ -721,8 +759,8 @@
           unit_inquire_btn: "استفسر عن سعر هذه الوحدة",
           blueprint_title: "المخطط الهندسي للوحدة (Architectural Floor Plan)",
           floorplate_label:
-            "توزيع الوحدات الـ ٨ في الطابق الواحد (اضغط للتبديل):",
-          floorplate_legend: "ركنية: ١٦٨.٦م² | وسطية: ١٣٨م²",
+            "توزيع الوحدات الـ 8 في الطابق الواحد (اضغط للتبديل):",
+          floorplate_legend: "ركنية: 168.6م² | وسطية: 138م²",
           amen_eyebrow: "حياة متكاملة الرفاهية",
           amen_title: "المرافق والخدمات الفاخرة",
           amen_desc:
@@ -733,7 +771,7 @@
           am_2_d: "مسبح بمواصفات عالمية للرجال والنساء",
           am_3_t: "نادي رياضي (Gym)",
           am_3_d: "أحدث الأجهزة الرياضية واللياقة البدنية",
-          am_4_t: "أمن وحماية ٢٤/٧",
+          am_4_t: "أمن وحماية 24/7",
           am_4_d: "كاميرات مراقبة وحراسة أمنية على مدار الساعة",
           am_5_t: "مدرسة نموذجية",
           am_5_d: "مدرسة متكاملة داخل مجمع المشروع",
@@ -742,27 +780,27 @@
           am_7_t: "خدمة غسيل الملابس",
           am_7_d: "خدمة غسيل وكي الملابس بمعايير فندقية",
           am_8_t: "ملاعب وكراج تحت الأرض",
-          am_8_d: "ملاعب كرة قدم وسلة + ٤ طوابق كراج تحت الأرض",
+          am_8_d: "ملاعب كرة قدم وسلة + 4 طوابق كراج تحت الأرض",
           contact_eyebrow: "تواصل معنا",
           contact_title: "احجز وحدتك الآن في توين تاورز",
           contact_desc:
             "فريق المبيعات لدينا جاهز للإجابة على جميع استفساراتكم حول الأسعار وخطط الدفع والتسليم خلال سنتين ونصف.",
           loc_label: "موقع المشروع",
-          loc_val: "السليمانية - شارع الـ ١١٠ متر، مقابل منتزه هواري شار",
+          loc_val: "السليمانية - شارع الـ 110 متر، مقابل منتزه هواري شار",
           time_label: "موعد التسليم",
-          time_val: "سنتان ونصف (٣٠ شهراً)",
+          time_val: "سنتان ونصف (30 شهراً)",
           form_title: "استمارة طلب الأسعار والحجز",
           form_name: "الاسم الكامل *",
           form_phone: "رقم الهاتف (واتساب) *",
           form_unit_type: "نوع الوحدة المفضلة",
-          opt_type_a: "شقة ركنية — ١٦٨.٦ م² (٣ غرف نوم)",
-          opt_type_b: "شقة وسطية — ١٣٨ م² (غرفتا نوم)",
+          opt_type_a: "شقة ركنية — 168.6 م² (3 غرف نوم)",
+          opt_type_b: "شقة وسطية — 138 م² (غرفتا نوم)",
           opt_penthouse: "بنتهاوس أو دوبلكس (أعلى طابقين)",
           opt_mall: "محل تجاري في المول",
           form_notes: "ملاحظات أو استفسارات (اختياري)",
           form_submit: "إرسال الطلب",
           footer_copy:
-            "© ٢٠٢٦ مشروع توين تاورز كابيتال - السليمانية. جميع الحقوق محفوظة.",
+            "© 2026 مشروع توين تاورز كابيتال - السليمانية. جميع الحقوق محفوظة.",
           modal_title: "تم إرسال طلبك بنجاح!",
           modal_close: "حسناً، شكراً",
           tier_detail_penthouse_badge: "الطابق 39 - 40",
@@ -958,7 +996,7 @@
       };
       let lang = "ku",
         active = Object.keys(groups)[0];
-      let data = { texts: { ku: {}, ar: {}, en: {} }, gallery: [] };
+      let data = { texts: { ku: {}, ar: {}, en: {} }, gallery: [], galleryHidden: [] };
       try {
         const old = JSON.parse(localStorage.getItem(STORE) || "{}");
         data = {
@@ -986,12 +1024,19 @@
         const tabs = document.getElementById("tabs"),
           fields = document.getElementById("fields"),
           q = document.getElementById("search").value.trim().toLowerCase();
+        fields.querySelectorAll('textarea[data-lang][data-key]').forEach((field) => {
+          const editLang = field.dataset.lang;
+          const key = field.dataset.key;
+          if (!data.texts[editLang] || !key) return;
+          data.texts[editLang][key] = field.value;
+          dirtyTextEdits[editLang][key] = field.value;
+        });
         tabs.innerHTML = "";
         fields.innerHTML = "";
         for (const [g, keys] of Object.entries(groups)) {
           const b = document.createElement("button");
           b.className = g === active ? "btn" : "btn2";
-          b.textContent = g;
+          b.textContent = groupNames[g] || g;
           b.onclick = () => {
             active = g;
             render();
@@ -1004,7 +1049,7 @@
             .flat()
             .filter((k) =>
               (
-                labels[k] +
+                window.ATFieldLabel(k, labels[k] || k) +
                 " " +
                 k +
                 " " +
@@ -1018,7 +1063,7 @@
         wrap.className = "panel rounded-2xl p-4";
         wrap.innerHTML =
           '<h2 class="text-lg font-bold text-yellow-300 mb-3">' +
-          (q ? "ئەنجامی گەڕان" : active) +
+          esc(q ? AT('searchResults') : (groupNames[active] || active)) +
           '</h2><div class="grid lg:grid-cols-2 gap-3" id="cards"></div>';
         fields.append(wrap);
         const cards = wrap.querySelector("#cards");
@@ -1027,17 +1072,19 @@
           card.className = "fieldcard";
           card.innerHTML =
             '<div class="font-bold text-yellow-100">' +
-            esc(labels[k] || k) +
-            '</div><div class="small mb-2">شوێن: ' +
-            esc(active) +
-            " · کۆدی دەق: <code>" +
+            esc(window.ATFieldLabel(k, labels[k] || k)) +
+            '</div><div class="small mb-2">' +
+            esc(AT('location')) +
+            esc(groupNames[active] || active) +
+            " · " +
+            esc(AT('textCode')) + '<code>' +
             esc(k) +
             "</code></div>" +
             ["ku", "ar", "en"]
               .map(
                 (l) =>
                   '<label class="block mt-2"><span class="langhead">' +
-                  { ku: "کوردی سۆرانی", ar: "العربية", en: "English" }[l] +
+                  esc(AT(l + 'Label')) +
                   '</span><textarea data-lang="' +
                   l +
                   '" data-key="' +
@@ -1045,7 +1092,7 @@
                   '" class="field mt-1" rows="2" dir="' +
                   (l === "en" ? "ltr" : "rtl") +
                   '">' +
-                  esc(data.texts[l][k] || "") +
+                  esc(window.ttcConvertDigits ? window.ttcConvertDigits(data.texts[l][k] || "") : (data.texts[l][k] || "")) +
                   "</textarea></label>",
               )
               .join("");
@@ -1058,45 +1105,180 @@
         try {
           document.querySelectorAll('#fields textarea[data-lang][data-key]').forEach((field) => {
             const lang = field.dataset.lang, key = field.dataset.key;
-            if (lang && key) dirtyTextEdits[lang][key] = field.value;
+            if (lang && key) dirtyTextEdits[lang][key] = window.ttcConvertDigits ? window.ttcConvertDigits(field.value) : field.value;
           });
           const patch = { texts: { ku: { ...dirtyTextEdits.ku }, ar: { ...dirtyTextEdits.ar }, en: { ...dirtyTextEdits.en } } };
           if (galleryDirty) patch.gallery = data.gallery;
+          if (Array.isArray(data.galleryHidden)) patch.galleryHidden = data.galleryHidden;
           const canonicalData = await window.ttcSaveContentPatch(patch);
           data = { ...canonicalData, texts: { ku: { ...(canonicalData.texts?.ku || {}) }, ar: { ...(canonicalData.texts?.ar || {}) }, en: { ...(canonicalData.texts?.en || {}) } } };
+          data.galleryHidden = Array.isArray(canonicalData.galleryHidden) ? canonicalData.galleryHidden : [];
           ['ku','ar','en'].forEach((l) => { dirtyTextEdits[l] = {}; });
           galleryDirty = false;
           renderGalleryManager();
-          status.textContent = successMessage || 'هەموو دەستکارییەکان بە سەرکەوتوویی پاشەکەوت کران.';
+          status.textContent = successMessage || AT('savedOk');
         } catch (error) {
-          status.textContent = 'پاشەکەوتکردن سەرکەوتوو نەبوو: ' + (error.message || 'هەڵەی نەناسراو');
+          status.textContent = AT('saveFailed') + (error.message || AT('unknownError'));
         }
       }
       document.getElementById("save").onclick = () => saveAdminContent();
       function renderGalleryManager() {
         const box = document.getElementById("galleryPreview");
-        box.innerHTML = "";
-        document.getElementById("galleryCount").textContent =
-          `${data.gallery.length} وێنە`;
-        data.gallery.forEach((item, i) => {
-          const src = typeof item === "string" ? item : (item?.public_url || item?.url || item?.src || item?.data || item?.image || "");
+        box.replaceChildren();
+        data.gallery = (Array.isArray(data.gallery) ? data.gallery : [])
+          .map(item => typeof item === 'string' ? item : (item?.public_url || item?.url || item?.src || item?.data || item?.image || ''))
+          .filter(Boolean);
+        data.galleryHidden = Array.isArray(data.galleryHidden) ? data.galleryHidden : [];
+        data.galleryCaptions = data.galleryCaptions && typeof data.galleryCaptions === 'object' ? data.galleryCaptions : {};
+        document.getElementById("galleryCount").textContent = ATText('galleryCount', data.gallery.length);
+        const restoreBtn = document.getElementById("restoreHidden");
+        if (restoreBtn) {
+          restoreBtn.classList.toggle('hidden', !data.galleryHidden.length);
+          restoreBtn.textContent = ATText('hiddenCount', data.galleryHidden.length) + ' — ' + AT('restoreHidden');
+        }
+        data.gallery.forEach((src, i) => {
           const card = document.createElement("div");
           card.className = "fieldcard";
           const img = document.createElement("img");
           img.src = src;
           img.className = "w-full h-40 object-contain bg-black rounded";
           img.alt = `Gallery image ${i + 1}`;
+          const brokenBadge = document.createElement("p");
+          brokenBadge.className = "small hidden";
+          brokenBadge.style.color = "#f87171";
+          brokenBadge.textContent = AT('brokenLink');
+          img.addEventListener("error", () => brokenBadge.classList.remove("hidden"));
+          img.addEventListener("load", () => brokenBadge.classList.add("hidden"));
+
+          const actions = document.createElement("div");
+          actions.className = "flex flex-wrap gap-2 mt-2";
+          const up = document.createElement("button");
+          up.type = "button"; up.className = "btn2"; up.textContent = "↑ " + AT('moveUp');
+          up.disabled = i === 0;
+          up.onclick = () => moveGalleryItem(i, -1);
+          const down = document.createElement("button");
+          down.type = "button"; down.className = "btn2"; down.textContent = AT('moveDown') + " ↓";
+          down.disabled = i === data.gallery.length - 1;
+          down.onclick = () => moveGalleryItem(i, 1);
           const del = document.createElement("button");
-          del.type = "button";
-          del.className = "btn2 mt-2";
-          del.textContent = "سڕینەوەی ئەم وێنەیە";
-          del.onclick = () => {
-            data.gallery.splice(i, 1);
-            galleryDirty = true;
+          del.type = "button"; del.className = "btn2";
+          del.textContent = AT('removeImage');
+          // Non-destructive: hide the image from public display without deleting
+          // any storage object or database record.
+          del.onclick = async () => {
+            del.disabled = true;
+            try {
+              if (!data.galleryHidden.includes(src)) data.galleryHidden.push(src);
+              data.gallery.splice(i, 1);
+              await window.ttcSaveContentPatch({ galleryHidden: data.galleryHidden });
+              document.getElementById("status").textContent = AT('galleryUpdateOk');
+            } catch (err) {
+              del.disabled = false;
+              document.getElementById("status").textContent = AT('hideFailed') + ' ' + (err.message || AT('unknownError'));
+            }
             renderGalleryManager();
           };
-          card.append(img, del);
+          actions.append(up, down, del);
+
+          const capBox = document.createElement("div");
+          capBox.className = "mt-3 space-y-1";
+          const capTitle = document.createElement("p");
+          capTitle.className = "small";
+          capTitle.textContent = AT('captionTitle');
+          capBox.append(capTitle);
+          ['ku', 'ar', 'en'].forEach((l) => {
+            const label = document.createElement("label");
+            label.className = "block";
+            const span = document.createElement("span");
+            span.className = "small";
+            span.textContent = AT(l + 'Label') + ': ';
+            const input = document.createElement("input");
+            input.type = "text";
+            input.className = "field mt-1";
+            input.dataset.captionSrc = src;
+            input.dataset.lang = l;
+            input.value = String(data.galleryCaptions?.[src]?.[l] || '');
+            input.placeholder = AT('captionPlaceholder');
+            input.onchange = async () => {
+              const v = window.ttcConvertDigits ? window.ttcConvertDigits(input.value) : input.value;
+              data.galleryCaptions[src] = { ...(data.galleryCaptions[src] || {}), [l]: v };
+              try {
+                await window.ttcSaveContentPatch({ galleryCaptions: data.galleryCaptions });
+                document.getElementById("status").textContent = AT('captionSaved');
+              } catch (err) {
+                document.getElementById("status").textContent = AT('saveFailed') + (err.message || AT('unknownError'));
+              }
+            };
+            label.append(span, input);
+            capBox.append(label);
+          });
+
+          card.append(img, brokenBadge, actions, capBox);
           box.append(card);
+        });
+      }
+      document.addEventListener('ttc:admin-langchange', () => {
+        document.querySelectorAll('#galleryPreview input[data-caption-src][data-lang]').forEach((input) => {
+          const src = input.dataset.captionSrc;
+          const captionLang = input.dataset.lang;
+          data.galleryCaptions[src] = { ...(data.galleryCaptions[src] || {}), [captionLang]: input.value };
+        });
+        render();
+        renderGalleryManager();
+      });
+      async function moveGalleryItem(index, delta) {
+        const target = index + delta;
+        if (target < 0 || target >= data.gallery.length) return;
+        try {
+          const next = [...data.gallery];
+          [next[index], next[target]] = [next[target], next[index]];
+          const reorder = await fetch('/api/gallery/reorder', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ urls: next }),
+          });
+          if (!reorder.ok) throw Error((await reorder.json().catch(() => ({}))).error || AT('galleryUpdateFailed'));
+          const latest = await window.ttcApiContent();
+          data.gallery = latest.gallery || [];
+          document.getElementById("status").textContent = AT('galleryReordered');
+          renderGalleryManager();
+        } catch (err) {
+          document.getElementById("status").textContent = AT('galleryUpdateFailed') + ' ' + (err.message || AT('unknownError'));
+        }
+      }
+      document.getElementById("restoreHidden")?.addEventListener('click', async () => {
+        try {
+          data.galleryHidden = [];
+          await window.ttcSaveContentPatch({ galleryHidden: [] });
+          const latest = await window.ttcApiContent();
+          data.gallery = latest.gallery || [];
+          document.getElementById("status").textContent = AT('restoreOk');
+          renderGalleryManager();
+        } catch (err) {
+          document.getElementById("status").textContent = AT('saveFailed') + (err.message || AT('unknownError'));
+        }
+      });
+      function uploadGalleryImage(dataUrl, name, label) {
+        return new Promise((resolve, reject) => {
+          const progress = document.getElementById("uploadProgress");
+          const xhr = new XMLHttpRequest();
+          xhr.open("POST", "/api/upload", true);
+          xhr.setRequestHeader("Content-Type", "application/json");
+          if (xhr.upload) {
+            xhr.upload.onprogress = (ev) => {
+              if (ev.lengthComputable) {
+                progress.textContent = ATText('uploadProgress', label, Math.round(ev.loaded / ev.total * 100));
+              }
+            };
+          }
+          xhr.onload = () => {
+            let body = {};
+            try { body = JSON.parse(xhr.responseText || "{}"); } catch (e) {}
+            if (xhr.status >= 200 && xhr.status < 300) resolve(body);
+            else reject(Error(body.error || AT('uploadFailed') + ' (' + xhr.status + ')'));
+          };
+          xhr.onerror = () => reject(Error(AT('uploadFailed')));
+          xhr.send(JSON.stringify({ data: dataUrl, name }));
         });
       }
       document
@@ -1104,35 +1286,39 @@
         .addEventListener("change", async (e) => {
           const files = [...e.target.files];
           if (!files.length) return;
+          const progress = document.getElementById("uploadProgress");
+          let done = 0;
           try {
-            for (const f of files) {
-              if (!["image/jpeg", "image/png", "image/webp"].includes(f.type)) throw Error("Only JPG, PNG, and WebP images are allowed.");
-              if (f.size > 5 * 1024 * 1024) throw Error("Each image must be 5 MB or smaller.");
-              if (data.gallery.length >= 20)
-                throw Error("زۆرترین ژمارە 20 وێنەیە.");
+            for (const [idx, f] of files.entries()) {
+              if (!["image/jpeg", "image/png", "image/webp"].includes(f.type)) throw Error(AT('onlyImages'));
+              if (f.size > 5 * 1024 * 1024) throw Error(AT('maxImageSize'));
+              if (data.gallery.length >= 20) throw Error(AT('maxGallery'));
+              progress.textContent = ATText('uploadProgress', f.name, 0);
               const reader = new FileReader();
-              const dataUrl = await new Promise((resolve, reject) => { reader.onerror = () => reject(Error("Could not read image.")); reader.onload = () => resolve(reader.result); reader.readAsDataURL(f); });
-              const uploaded = await fetch('/api/upload', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data: dataUrl, name: f.name }) }).then(async r => { const body = await r.json().catch(() => ({})); if (!r.ok) throw Error(body.error || 'Upload failed.'); return body; });
+              const dataUrl = await new Promise((resolve, reject) => { reader.onerror = () => reject(Error(AT('readFailed'))); reader.onload = () => resolve(reader.result); reader.readAsDataURL(f); });
+              const uploaded = await uploadGalleryImage(dataUrl, f.name, f.name);
               const imageUrl = uploaded.public_url || uploaded.url || uploaded.src || uploaded.path;
-              if (!imageUrl) throw Error("Upload completed, but the server did not return an image URL.");
-              data.gallery.push(imageUrl);
+              if (!imageUrl) throw Error(AT('uploadNoUrl'));
+              if (!data.gallery.includes(imageUrl)) data.gallery.push(imageUrl);
+              done++;
               galleryDirty = true;
               renderGalleryManager();
             }
-            document.getElementById("status").textContent =
-              "وێنەکان زیاد کران؛ ئێستا پاشەکەوتی گەلەری بکە.";
+            document.getElementById("status").textContent = ATText('uploadsDone', done);
           } catch (err) {
-            document.getElementById("status").textContent = err.message;
+            document.getElementById("status").textContent = AT('uploadFailed') + ' ' + (err.message || AT('unknownError'));
+          } finally {
+            progress.textContent = '';
+            e.target.value = "";
           }
-          e.target.value = "";
         });
       function compressGallery(file) {
         return new Promise((resolve, reject) => {
           const r = new FileReader();
-          r.onerror = () => reject(Error("نەتوانرا فایلەکە بخوێندرێتەوە."));
+          r.onerror = () => reject(Error(AT('readFailed')));
           r.onload = () => {
             const im = new Image();
-            im.onerror = () => reject(Error("فایلەکە وێنەی دروست نییە."));
+            im.onerror = () => reject(Error(AT('invalidImage')));
             im.onload = () => {
               const scale = Math.min(1, 1100 / im.width, 1100 / im.height),
                 c = document.createElement("canvas");
@@ -1147,11 +1333,20 @@
         });
       }
       document.getElementById("gallerySave").onclick = () =>
-        saveAdminContent('گەلەری و هەموو دەقەکان بە سەرکەوتوویی پاشەکەوت کران.');
-      document.getElementById("reset").onclick = () => {
-        if (confirm("هەموو دەستکارییەکان بگەڕێنمەوە بۆ دەقی بنەڕەتی؟")) {
-          localStorage.removeItem(STORE);
-          location.reload();
+        saveAdminContent(AT('gallerySavedOk'));
+      document.getElementById("reset").onclick = async () => {
+        if (!confirm(AT('confirmReset'))) return;
+        try {
+          const latest = await window.ttcApiContent();
+          localStorage.setItem(STORE, JSON.stringify(latest));
+          data = { ...latest, texts: { ku: { ...(latest.texts?.ku || {}) }, ar: { ...(latest.texts?.ar || {}) }, en: { ...(latest.texts?.en || {}) } } };
+          ['ku','ar','en'].forEach((l) => { dirtyTextEdits[l] = {}; });
+          galleryDirty = false;
+          render();
+          renderGalleryManager();
+          document.getElementById("status").textContent = AT('reloadOk');
+        } catch (err) {
+          document.getElementById("status").textContent = AT('saveFailed') + (err.message || AT('unknownError'));
         }
       };
       document.getElementById("fields").addEventListener("input", (e) => {
@@ -1164,10 +1359,10 @@
       function compress(file) {
         return new Promise((resolve, reject) => {
           const r = new FileReader();
-          r.onerror = () => reject(Error("خوێندنەوەی فایل سەرکەوتوو نەبوو"));
+          r.onerror = () => reject(Error(AT('readFailed')));
           r.onload = () => {
             const im = new Image();
-            im.onerror = () => reject(Error("فایلەکە وێنەی دروست نییە"));
+            im.onerror = () => reject(Error(AT('invalidImage')));
             im.onload = () => {
               const sc = Math.min(1, 1500 / im.width, 1500 / im.height),
                 c = document.createElement("canvas");
@@ -1180,7 +1375,7 @@
                 q -= 0.08;
                 v = c.toDataURL("image/jpeg", q);
               }
-              if (v.length > 600000) reject(Error("وێنەکە زۆر گەورەیە"));
+              if (v.length > 600000) reject(Error(AT('imageTooLarge')));
               else resolve(v);
             };
             im.src = r.result;
@@ -1205,8 +1400,7 @@
           try {
             data[key] = await compress(e.target.files[0]);
             img.src = data[key];
-            document.getElementById("status").textContent =
-              "وێنە ئامادەیە؛ پاشەکەوت بکە.";
+            document.getElementById("status").textContent = AT('imageReady');
           } catch (err) {
             document.getElementById("status").textContent = err.message;
           }
@@ -1214,23 +1408,21 @@
       }
       (async () => {
         try {
-          const response = await fetch('/api/content', { cache: 'no-store', credentials: 'same-origin' });
-          if (response.ok) {
-            const remote = await response.json();
-            data = { ...data, ...remote, texts: {
-              ku: { ...(remote.texts?.ku || {}) },
-              ar: { ...(remote.texts?.ar || {}) },
-              en: { ...(remote.texts?.en || {}) }
-            } };
-            localStorage.setItem(STORE, JSON.stringify(remote));
-          }
+          const remote = await window.ttcApiContent();
+          data = { ...data, ...remote, texts: {
+            ku: { ...(remote.texts?.ku || {}) },
+            ar: { ...(remote.texts?.ar || {}) },
+            en: { ...(remote.texts?.en || {}) }
+          } };
+          data.galleryHidden = Array.isArray(remote.galleryHidden) ? remote.galleryHidden : [];
+          localStorage.setItem(STORE, JSON.stringify(remote));
         } catch (error) { console.warn('Admin could not load the latest server content.', error); }
         render();
         renderGalleryManager();
       })();
     </script>
     <script>
-    (async()=>{const me=await fetch('/api/me').then(r=>r.json()).catch(()=>({}));if(!me.authenticated)return;const p=document.createElement('section');p.className='panel rounded-2xl p-4';p.innerHTML=`<h2 class="text-xl text-yellow-300 mb-3">Site controls / بەڕێوەبردنی ماڵپەڕ</h2><div class="grid md:grid-cols-2 gap-3"><label>Current password<input id="oldPw" type="password" class="field"></label><label>New password<input id="newPw" type="password" class="field"></label><label>Confirm password<input id="confirmPw" type="password" class="field"></label><button id="changePw" class="btn">Change password</button><label>Apartment data (JSON)<textarea id="aptJson" class="field" rows="8"></textarea></label><label>Design settings (JSON)<textarea id="designJson" class="field" rows="8"></textarea></label></div><p id="controlStatus" class="small"></p>`;document.body.append(p);const data=await fetch('/api/content').then(r=>r.json());aptJson.value=JSON.stringify(data.apartments||[],null,2);designJson.value=JSON.stringify(data.settings||{},null,2);changePw.onclick=async()=>{if(newPw.value!==confirmPw.value)return controlStatus.textContent='Passwords do not match.';const r=await fetch('/api/password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({current:oldPw.value,password:newPw.value})});controlStatus.textContent=r.ok?'Password changed successfully.':'Password change failed.'};const b=document.createElement('button');b.className='btn';b.textContent='Save site controls';b.onclick=async()=>{try{data.apartments=JSON.parse(aptJson.value||'[]');data.settings=JSON.parse(designJson.value||'{}');await window.ttcSaveContentPatch({apartments:JSON.parse(aptJson.value||'[]'),settings:JSON.parse(designJson.value||'{}')});controlStatus.textContent='Site controls saved.'}catch(e){controlStatus.textContent='Invalid JSON.'}};p.append(b)})();
+    (async()=>{const me=await fetch('/api/me').then(r=>r.json()).catch(()=>({}));if(!me.authenticated)return;const p=document.createElement('section');p.className='panel rounded-2xl p-4';p.innerHTML=`<h2 class="text-xl text-yellow-300 mb-3">${AT('siteControls')}</h2><div class="grid md:grid-cols-2 gap-3"><label>${AT('currentPassword')}<input id="oldPw" type="password" class="field"></label><label>${AT('newPassword')}<input id="newPw" type="password" class="field"></label><label>${AT('confirmPassword')}<input id="confirmPw" type="password" class="field"></label><button id="changePw" class="btn">${AT('changePassword')}</button><label>${AT('apartmentData')}<textarea id="aptJson" class="field" rows="8"></textarea></label><label>${AT('designSettings')}<textarea id="designJson" class="field" rows="8"></textarea></label></div><p id="controlStatus" class="small"></p>`;document.body.append(p);const data=await window.ttcApiContent();aptJson.value=JSON.stringify(data.apartments||[],null,2);designJson.value=JSON.stringify(data.settings||{},null,2);changePw.onclick=async()=>{if(newPw.value!==confirmPw.value)return controlStatus.textContent=AT('passwordsMismatch');const r=await fetch('/api/password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({current:oldPw.value,password:newPw.value})});controlStatus.textContent=r.ok?AT('passwordChanged'):AT('passwordChangeFailed')};const b=document.createElement('button');b.className='btn';b.textContent=AT('saveSiteControls');b.onclick=async()=>{try{data.apartments=JSON.parse(aptJson.value||'[]');data.settings=JSON.parse(designJson.value||'{}');await window.ttcSaveContentPatch({apartments:JSON.parse(aptJson.value||'[]'),settings:JSON.parse(designJson.value||'{}')});controlStatus.textContent=AT('siteControlsSaved')}catch(e){controlStatus.textContent=AT('invalidJson')}};p.append(b)})();
     </script>
     <script>
       // Server-backed persistence and authentication (localStorage remains a fast draft cache).
@@ -1238,26 +1430,75 @@
         const status = document.getElementById('status');
         const me = await fetch('/api/me').then(r => r.json()).catch(() => ({ authenticated:false }));
         if (!me.authenticated) {
-          document.body.innerHTML = `<main style="min-height:100vh;display:grid;place-items:center;background:#09080a;color:#eee;font-family:Arial"><form id="login" style="width:min(360px,90vw);padding:28px;background:#171316;border:1px solid #9b7424;border-radius:18px"><h1 style="color:#d6ad55">Twin Towers Capital</h1><p>Admin login</p><input id="pw" type="password" required placeholder="Password" style="width:100%;padding:12px;margin:12px 0;background:#09080a;color:white;border:1px solid #555;border-radius:8px"><button style="width:100%;padding:12px;background:#8b2030;color:white;border:0;border-radius:8px">Log in</button><p id="err" style="color:#f87171"></p></form></main>`;
-          document.getElementById('login').onsubmit = async e => { e.preventDefault(); const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:document.getElementById('pw').value})}); if(r.ok) location.reload(); else document.getElementById('err').textContent='Invalid password'; }; return;
+          document.body.innerHTML = `<main style="min-height:100vh;display:grid;place-items:center;background:#09080a;color:#eee;font-family:Vazirmatn,Arial"><form id="login" style="width:min(360px,90vw);padding:28px;background:#171316;border:1px solid #9b7424;border-radius:18px"><h1 style="color:#d6ad55">Twin Towers Capital</h1><p>${AT('loginTitle')}</p><input id="pw" type="password" required placeholder="${AT('loginPassword')}" style="width:100%;padding:12px;margin:12px 0;background:#09080a;color:white;border:1px solid #555;border-radius:8px"><button style="width:100%;padding:12px;background:#8b2030;color:white;border:0;border-radius:8px">${AT('loginButton')}</button><p id="err" style="color:#f87171"></p><button type="button" id="loginLang" style="margin-top:12px;padding:8px 12px;background:#252128;color:#d6ad55;border:1px solid #574522;border-radius:8px">${AT('nextLang')}</button></form></main>`;
+          document.getElementById('loginLang').onclick = () => ATNextLang();
+          document.getElementById('login').onsubmit = async e => { e.preventDefault(); const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:document.getElementById('pw').value})}); if(r.ok) location.reload(); else document.getElementById('err').textContent=AT('loginInvalid'); }; return;
         }
-        const remote = await fetch('/api/content').then(r=>r.json()).catch(()=>null);
-        if (remote) { const next=JSON.stringify(remote); if(localStorage.getItem('ttc_site_content') !== next){ localStorage.setItem('ttc_site_content', next); location.reload(); return; } }
-        // Saving is handled by the main editor directly to /api/content.
-        // Do not attach a second stale-localStorage save handler here.
+        // Main editor already loads canonical server content; never reload on cache mismatch.
       })();
     </script>
     <script>
     (async()=>{const me=await fetch('/api/me').then(r=>r.json()).catch(()=>({}));if(!me.authenticated)return;const d=await fetch('/api/content').then(r=>r.json());d.texts=d.texts||{ku:{},ar:{},en:{}};const fields={
       page_apartments_title:{label:'پەڕەی شوقەکان — سەردێڕ',ku:'شوقەکان',ar:'الشقق',en:'Apartments'},page_apartments_home:{label:'پەڕەی شوقەکان — بەستەری سەرەتا',ku:'سەرەتا',ar:'الرئيسية',en:'Home'},page_apartments_more:{label:'پەڕەی شوقەکان — دوگمەی وردەکاری',ku:'وردەکاری',ar:'التفاصيل',en:'View details'},page_apartments_sold:{label:'پەڕەی شوقەکان — دۆخی فرۆشراو',ku:'فرۆشراوە',ar:'مباع',en:'Sold'},page_apartments_available:{label:'پەڕەی شوقەکان — دۆخی بەردەست',ku:'بەردەست',ar:'متاح',en:'Available'},page_apartment_back:{label:'پەڕەی وردەکاری — گەڕانەوە',ku:'گەڕانەوە',ar:'العودة',en:'Apartments'},page_apartment_name:{label:'پەڕەی وردەکاری — ناوی سەردانیکەر',ku:'ناوی سەردانیکەر',ar:'اسم الزائر',en:'Visitor name'},page_apartment_type:{label:'پەڕەی وردەکاری — جۆری داواکاری',ku:'جۆری داواکاری',ar:'نوع الاستفسار',en:'Inquiry type'},page_apartment_info:{label:'پەڕەی وردەکاری — زانیاری زیاتر',ku:'زانیاری زیاتر',ar:'معلومات أكثر',en:'More information'},page_apartment_price:{label:'پەڕەی وردەکاری — پرسیار لەسەر نرخ',ku:'پرسیار لەسەر نرخ',ar:'السؤال عن السعر',en:'Ask about price'},page_apartment_view:{label:'پەڕەی وردەکاری — داواکاری سەردان',ku:'داواکاری سەردان',ar:'طلب مشاهدة',en:'Request a viewing'},page_apartment_send:{label:'پەڕەی وردەکاری — دوگمەی WhatsApp',ku:'کردنەوەی WhatsApp',ar:'فتح WhatsApp',en:'Open WhatsApp'},page_gallery_home:{label:'پەڕەی گەلەری — بەستەری سەرەتا',ku:'سەرەتا',ar:'الرئيسية',en:'Home'},page_gallery_empty:{label:'پەڕەی گەلەری — پیامی گەلەری بەتاڵ',ku:'هیچ وێنەیەک بەردەست نییە.',ar:'لا توجد صور متاحة.',en:'No gallery images available.'}
-    };Object.entries(fields).forEach(([k,v])=>['ku','ar','en'].forEach(l=>{if(d.texts[l][k]===undefined)d.texts[l][k]=v[l]}));const s=document.createElement('section');s.className='panel rounded-2xl p-4 mt-5';s.innerHTML='<h2 class="text-xl text-yellow-300 mb-3">Public pages — synchronized text fields</h2><p class="small">هەر خانەیەک بە شوێنی دیاریکراوی خۆی لە پەڕەی گشتی پەیوەندیدارە.</p><div id="syncFields" class="grid lg:grid-cols-2 gap-3"></div><button id="syncSave" class="btn mt-4">Save synchronized website text</button><p id="syncStatus" class="small"></p>';document.body.append(s);const box=s.querySelector('#syncFields');Object.entries(fields).forEach(([k,v])=>{const c=document.createElement('div');c.className='fieldcard';c.innerHTML='<strong>'+v.label+'</strong>'+['ku','ar','en'].map(l=>`<label class="block mt-2"><span>${l==='ku'?'کوردی سۆرانی':l==='ar'?'العربية':'English'}</span><textarea class="field" data-k="${k}" data-l="${l}" rows="2">${(d.texts[l][k]||'').replace(/</g,'&lt;')}</textarea></label>`).join('');box.append(c)});s.querySelector('#syncSave').onclick=async()=>{try{const patch={texts:{ku:{},ar:{},en:{}}};s.querySelectorAll('textarea').forEach(e=>{if(e.value!==(d.texts[e.dataset.l]?.[e.dataset.k]||''))patch.texts[e.dataset.l][e.dataset.k]=e.value});const saved=await window.ttcSaveContentPatch(patch);d.texts=saved.texts;s.querySelector('#syncStatus').textContent='Saved successfully for all edited languages.'}catch(e){s.querySelector('#syncStatus').textContent='Save failed: '+e.message}}})();
+    };Object.entries(fields).forEach(([k,v])=>['ku','ar','en'].forEach(l=>{if(d.texts[l][k]===undefined)d.texts[l][k]=v[l]}));const s=document.createElement('section');s.className='panel rounded-2xl p-4 mt-5';s.innerHTML=`<h2 class="text-xl text-yellow-300 mb-3">${AT('syncTitle')}</h2><p class="small">${AT('syncDesc')}</p><div id="syncFields" class="grid lg:grid-cols-2 gap-3"></div><button id="syncSave" class="btn mt-4">${AT('syncSave')}</button><p id="syncStatus" class="small"></p>`;document.body.append(s);const box=s.querySelector('#syncFields');Object.entries(fields).forEach(([k,v])=>{const c=document.createElement('div');c.className='fieldcard';c.innerHTML='<strong>'+ATFieldLabel('page_'+k.replace('page_',''),v.label)+'</strong>'+['ku','ar','en'].map(l=>`<label class="block mt-2"><span>${AT(l+'Label')}</span><textarea class="field" data-k="${k}" data-l="${l}" rows="2">${(d.texts[l][k]||'').replace(/</g,'&lt;')}</textarea></label>`).join('');box.append(c)});s.querySelector('#syncSave').onclick=async()=>{try{const patch={texts:{ku:{},ar:{},en:{}}};s.querySelectorAll('textarea').forEach(e=>{const v=window.ttcConvertDigits?window.ttcConvertDigits(e.value):e.value;e.value=v;if(v!==(d.texts[e.dataset.l]?.[e.dataset.k]||''))patch.texts[e.dataset.l][e.dataset.k]=v});const saved=await window.ttcSaveContentPatch(patch);d.texts=saved.texts;s.querySelector('#syncStatus').textContent=AT('savedAllLangs')}catch(e){s.querySelector('#syncStatus').textContent=AT('saveFailed')+e.message}}})();
     </script>
     <script>
-    (async()=>{const me=await fetch('/api/me').then(r=>r.json()).catch(()=>({}));if(!me.authenticated)return;const pages=['index.html','apartments.html','apartment.html','gallery.html'],d=await fetch('/api/content').then(r=>r.json()),langs=['ku','ar','en'],all=[];for(const page of pages){const html=await fetch(page).then(r=>r.text()),doc=new DOMParser().parseFromString(html,'text/html'),name=page.replace('.html',''),w=doc.createTreeWalker(doc.body,NodeFilter.SHOW_TEXT,{acceptNode(x){if(!x.nodeValue.trim()||x.parentElement.closest('script,style,noscript,[data-i18n]'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT}});let i=0;while(w.nextNode()){const key=`auto_${name}_${i++}`,value=w.currentNode.nodeValue.trim();all.push({key,label:`${name}.html — ${value.slice(0,70)}`,value})}}d.texts=d.texts||{ku:{},ar:{},en:{}};langs.forEach(l=>d.texts[l]=d.texts[l]||{});all.forEach(f=>langs.forEach(l=>{if(d.texts[l][f.key]===undefined)d.texts[l][f.key]=f.value}));const s=document.createElement('section');s.className='panel rounded-2xl p-4 mt-5';s.innerHTML='<h2 class="text-xl text-yellow-300 mb-3">All public text — one-to-one registry</h2><p class="small">هر خانە بە یەک دەقی دیاریکراوی پەڕەی گشتی پەیوەندیدارە.</p><div id="allPublicText" class="space-y-3"></div><button id="saveAllPublic" class="btn mt-4">Save all public text</button><p id="allPublicStatus" class="small"></p>';document.body.append(s);const box=s.querySelector('#allPublicText');all.forEach(f=>{const c=document.createElement('div');c.className='fieldcard';c.innerHTML='<strong>'+f.label.replace(/</g,'&lt;')+'</strong>'+langs.map(l=>`<label class="block mt-2"><span>${l==='ku'?'کوردی سۆرانی':l==='ar'?'العربية':'English'}</span><textarea class="field" data-k="${f.key}" data-l="${l}" rows="2">${String(d.texts[l][f.key]||'').replace(/</g,'&lt;')}</textarea></label>`).join('');box.append(c)});s.querySelector('#saveAllPublic').onclick=async()=>{try{const patch={texts:{ku:{},ar:{},en:{}}};s.querySelectorAll('textarea').forEach(e=>{if(e.value!==(d.texts[e.dataset.l]?.[e.dataset.k]||''))patch.texts[e.dataset.l][e.dataset.k]=e.value});const saved=await window.ttcSaveContentPatch(patch);d.texts=saved.texts;s.querySelector('#allPublicStatus').textContent='Saved successfully for all edited languages.'}catch(e){s.querySelector('#allPublicStatus').textContent='Save failed: '+e.message}}})();
+    (async()=>{const me=await fetch('/api/me').then(r=>r.json()).catch(()=>({}));if(!me.authenticated)return;const pages=['index.html','apartments.html','apartment.html','gallery.html'],d=await fetch('/api/content').then(r=>r.json()),langs=['ku','ar','en'],all=[];for(const page of pages){const html=await fetch(page).then(r=>r.text()),doc=new DOMParser().parseFromString(html,'text/html'),name=page.replace('.html',''),w=doc.createTreeWalker(doc.body,NodeFilter.SHOW_TEXT,{acceptNode(x){if(!x.nodeValue.trim()||x.parentElement.closest('script,style,noscript,[data-i18n]'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT}});let i=0;while(w.nextNode()){const key=`auto_${name}_${i++}`,value=w.currentNode.nodeValue.trim();all.push({key,label:`${name}.html — ${value.slice(0,70)}`,value})}}d.texts=d.texts||{ku:{},ar:{},en:{}};langs.forEach(l=>d.texts[l]=d.texts[l]||{});all.forEach(f=>langs.forEach(l=>{if(d.texts[l][f.key]===undefined)d.texts[l][f.key]=f.value}));const s=document.createElement('section');s.className='panel rounded-2xl p-4 mt-5';s.innerHTML=`<h2 class="text-xl text-yellow-300 mb-3">${AT('registryTitle')}</h2><p class="small">${AT('registryDesc')}</p><div id="allPublicText" class="space-y-3"></div><button id="saveAllPublic" class="btn mt-4">${AT('saveAllPublic')}</button><p id="allPublicStatus" class="small"></p>`;document.body.append(s);const box=s.querySelector('#allPublicText');all.forEach(f=>{const c=document.createElement('div');c.className='fieldcard';c.innerHTML='<strong>'+f.label.replace(/</g,'&lt;')+'</strong>'+langs.map(l=>`<label class="block mt-2"><span>${AT(l+'Label')}</span><textarea class="field" data-k="${f.key}" data-l="${l}" rows="2">${String(d.texts[l][f.key]||'').replace(/</g,'&lt;')}</textarea></label>`).join('');box.append(c)});s.querySelector('#saveAllPublic').onclick=async()=>{try{const patch={texts:{ku:{},ar:{},en:{}}};s.querySelectorAll('textarea').forEach(e=>{const v=window.ttcConvertDigits?window.ttcConvertDigits(e.value):e.value;e.value=v;if(v!==(d.texts[e.dataset.l]?.[e.dataset.k]||''))patch.texts[e.dataset.l][e.dataset.k]=v});const saved=await window.ttcSaveContentPatch(patch);d.texts=saved.texts;s.querySelector('#allPublicStatus').textContent=AT('savedAllLangs')}catch(e){s.querySelector('#allPublicStatus').textContent=AT('saveFailed')+e.message}}})();
     </script>
-    <script src="dynamic-content.js"></script><script src="admin-dynamic.js"></script><script src="admin-contact.js"></script><script src="admin-whatsapp.js"></script><script src="admin-visit-request.js"></script>
+    <script src="dynamic-content.js"></script><script src="admin-dynamic.js"></script><script src="admin-contact.js"></script><script src="admin-whatsapp.js"></script><script src="admin-visit-request.js"></script><script src="admin-gallery.js"></script>
     <script>
-    (function(){const input=document.getElementById('search');if(!input)return;const norm=s=>String(s||'').toLowerCase().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));let timer;function searchEverywhere(){clearTimeout(timer);timer=setTimeout(()=>{const q=norm(input.value.trim());document.querySelectorAll('#allPublicText .fieldcard,#syncFields .fieldcard').forEach(c=>{c.style.display=!q||norm(c.textContent).includes(q)?'':'none'});const legacy=document.querySelectorAll('#fields .fieldcard');legacy.forEach(c=>{c.style.display=!q||norm(c.textContent).includes(q)?'':'none'});const result=document.getElementById('globalSearchResult');if(result)result.textContent=q?`${[...document.querySelectorAll('#allPublicText .fieldcard,#syncFields .fieldcard,#fields .fieldcard')].filter(c=>c.style.display!=='none').length} matching fields`:'Searches all public page fields.'},0)}input.addEventListener('input',searchEverywhere);const p=document.createElement('p');p.id='globalSearchResult';p.className='small';p.textContent='Searches all public page fields.';input.parentElement.append(p)})();
+    (function(){const input=document.getElementById('search');if(!input)return;const norm=s=>window.ttcConvertDigits?window.ttcConvertDigits(String(s||'')).toLowerCase():String(s||'').toLowerCase();let timer;function searchEverywhere(){clearTimeout(timer);timer=setTimeout(()=>{const q=norm(input.value.trim());document.querySelectorAll('#allPublicText .fieldcard,#syncFields .fieldcard').forEach(c=>{c.style.display=!q||norm(c.textContent).includes(q)?'':'none'});const legacy=document.querySelectorAll('#fields .fieldcard');legacy.forEach(c=>{c.style.display=!q||norm(c.textContent).includes(q)?'':'none'});const result=document.getElementById('globalSearchResult');if(result)result.textContent=q?ATText('matchingFields',[...document.querySelectorAll('#allPublicText .fieldcard,#syncFields .fieldcard,#fields .fieldcard')].filter(c=>c.style.display!=='none').length):AT('globalSearchHint')},0)}input.addEventListener('input',searchEverywhere);const p=document.createElement('p');p.id='globalSearchResult';p.className='small';p.textContent=AT('globalSearchHint');input.parentElement.append(p)})();
+    </script>
+    <script>
+      document.addEventListener('ttc:admin-langchange', () => {
+        for (const id of ['syncFields', 'allPublicText']) {
+          const box = document.getElementById(id);
+          if (!box) continue;
+          for (const card of box.querySelectorAll('.fieldcard')) {
+            const firstField = card.querySelector('textarea[data-k][data-l]');
+            const heading = card.querySelector('strong');
+            if (firstField && heading) heading.textContent = window.ATFieldLabel(firstField.dataset.k, heading.textContent);
+            card.querySelectorAll('textarea[data-l]').forEach((field) => {
+              field.dir = field.dataset.l === 'en' ? 'ltr' : 'rtl';
+              const span = field.closest('label')?.querySelector('span');
+              if (span) span.textContent = AT(field.dataset.l + 'Label');
+            });
+          }
+          const section = box.closest('section');
+          if (section) {
+            const sync = id === 'syncFields';
+            const heading = section.querySelector('h2');
+            const description = section.querySelector('p.small');
+            const button = section.querySelector('button');
+            if (heading) heading.textContent = AT(sync ? 'syncTitle' : 'registryTitle');
+            if (description) description.textContent = AT(sync ? 'syncDesc' : 'registryDesc');
+            if (button) button.textContent = AT(sync ? 'syncSave' : 'saveAllPublic');
+          }
+        }
+
+        const controls = document.getElementById('aptJson')?.closest('section');
+        if (controls) {
+          const heading = controls.querySelector('h2');
+          if (heading) heading.textContent = AT('siteControls');
+          const labelKeys = [
+            ['oldPw', 'currentPassword'], ['newPw', 'newPassword'],
+            ['confirmPw', 'confirmPassword'], ['aptJson', 'apartmentData'],
+            ['designJson', 'designSettings'],
+          ];
+          labelKeys.forEach(([id, key]) => {
+            const input = controls.querySelector('#' + id);
+            const label = input?.closest('label');
+            if (label?.firstChild) label.firstChild.textContent = AT(key) + ' ';
+          });
+          const change = controls.querySelector('#changePw');
+          if (change) change.textContent = AT('changePassword');
+          const buttons = controls.querySelectorAll('button');
+          if (buttons[1]) buttons[1].textContent = AT('saveSiteControls');
+        }
+
+        const result = document.getElementById('globalSearchResult');
+        if (result && !document.getElementById('search')?.value.trim()) result.textContent = AT('globalSearchHint');
+      });
     </script>
   </body>
 </html>

@@ -4,169 +4,153 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Gallery | Twin Towers Capital</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+    <script src="site-common.js"></script>
+    <script src="content-sync.js"></script>
+    <script src="dynamic-content.js"></script>
     <style>
-      body {
-        margin: 0;
-        background: #09080a;
-        color: #eee;
-        font-family: Arial;
-      }
-      header {
-        padding: 22px 6%;
-        display: flex;
-        justify-content: space-between;
-        border-bottom: 1px solid #3b2920;
-      }
-      a {
-        color: #d6ad55;
-      }
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 12px;
-        padding: 30px 6%;
-      }
-      .grid button {
-        padding: 0;
-        border: 0;
-        background: #171316;
-        cursor: pointer;
-        overflow: hidden;
-      }
-      .grid img {
-        display: block;
-        width: 100%;
-        aspect-ratio: 4/3;
-        object-fit: cover;
-      }
-      .viewer {
-        display: none;
-        position: fixed;
-        inset: 0;
-        background: #000e;
-        place-items: center;
-        padding: 4%;
-        z-index: 1000;
-      }
-      .viewer.open {
-        display: grid;
-      }
-      .viewer img {
-        max-width: 95%;
-        max-height: 90%;
-        object-fit: contain;
-      }
-      .close {
-        position: absolute;
-        top: 18px;
-        right: 24px;
-        font-size: 30px;
-        color: #fff;
-        background: none;
-        border: 0;
-        cursor: pointer;
-      }
-      #message {
-        padding: 30px 6%;
-        color: #d6ad55;
-        text-align: center;
-      }
+      body { margin: 0; background: #09080a; color: #eee; font-family: Vazirmatn, Arial, sans-serif; }
+      header { padding: 22px 6%; display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid #3b2920; }
+      a { color: #d6ad55; text-decoration: none; }
+      .lang-btn { background: #171316; border: 1px solid #9b7424; border-radius: 10px; color: #d6ad55; padding: 8px 14px; cursor: pointer; font: inherit; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; padding: 30px 6%; }
+      .grid button { padding: 0; border: 0; background: #171316; cursor: pointer; overflow: hidden; }
+      .grid img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+      .viewer { display: none; position: fixed; inset: 0; background: #000e; place-items: center; padding: 4%; z-index: 1000; }
+      .viewer.open { display: grid; }
+      .viewer img { max-width: 95%; max-height: 90%; object-fit: contain; }
+      .close { position: absolute; top: 18px; right: 24px; font-size: 30px; color: #fff; background: none; border: 0; cursor: pointer; }
+      #message { padding: 30px 6%; color: #d6ad55; text-align: center; }
     </style>
   </head>
   <body>
     <header>
       <a href="index.html">TWIN TOWERS CAPITAL</a>
-      <a href="index.html">Home</a>
+      <div class="flex items-center gap-3">
+        <a href="index.html" data-ui="home">سەرەتا</a>
+        <button type="button" id="ttcLangToggle" class="lang-btn">العربية</button>
+      </div>
     </header>
 
     <main class="grid" id="grid"></main>
-    <p id="message">Loading gallery...</p>
+    <p id="message" data-ui="loadingGallery">گەلەری بار دەکرێت...</p>
 
     <div class="viewer" id="viewer">
-      <button class="close" id="closeViewer">×</button>
+      <button class="close" id="closeViewer" aria-label="Close">×</button>
       <img id="large" alt="Twin Towers Capital" />
     </div>
 
+    <div id="ttcSocialLinks"></div>
+    <script src="social-icons.js"></script>
     <script>
-      document.addEventListener("DOMContentLoaded", async () => {
-        const grid = document.getElementById("grid");
-        const viewer = document.getElementById("viewer");
-        const large = document.getElementById("large");
-        const message = document.getElementById("message");
+      document.addEventListener('DOMContentLoaded', async () => {
+        const grid = document.getElementById('grid');
+        const viewer = document.getElementById('viewer');
+        const large = document.getElementById('large');
+        const message = document.getElementById('message');
+        let content = null;
+        let entries = [];
+        let loaded = false;
+        let failed = false;
 
-        function getImage(item) {
-          if (typeof item === "string") return item;
-          if (!item || typeof item !== "object") return "";
-          return (
-            item.src ||
-            item.data ||
-            item.url ||
-            item.public_url ||
-            item.image ||
-            item.imageUrl ||
-            ""
-          );
+        function setMessage(key) {
+          const l = window.ttcLang();
+          const saved = key === 'galleryEmpty'
+            ? window.ttcDynamicText?.(content || {}, 'page_gallery_empty', l)
+            : '';
+          message.textContent = saved || window.ttcUiText(key, l) || message.textContent;
+        }
+
+        function updateLanguage() {
+          const l = window.ttcLang();
+          const home = document.querySelector('[data-ui="home"]');
+          if (home) home.textContent = window.ttcDynamicText?.(content || {}, 'page_gallery_home', l) || window.ttcUiText('home', l);
+          grid.querySelectorAll('figure[data-gallery-index]').forEach((figure) => {
+            const index = Number(figure.dataset.galleryIndex);
+            const item = entries[index];
+            if (!item) return;
+            const label = `${window.ttcDynamicText?.(content || {}, 'page_gallery_open', l) || window.ttcUiText('openImage', l)} ${index + 1}`;
+            const button = figure.querySelector('button');
+            const img = figure.querySelector('img');
+            const captionEl = figure.querySelector('figcaption');
+            if (button) button.setAttribute('aria-label', label);
+            if (img) img.alt = label;
+            const caption = window.ttcGalleryCaption(item.raw, content, l);
+            if (captionEl) {
+              captionEl.textContent = caption;
+              captionEl.hidden = !caption;
+            }
+          });
+          if (loaded && !grid.querySelector('figure')) setMessage(failed ? 'galleryError' : 'galleryEmpty');
         }
 
         try {
-          const response = await fetch("/api/content", { cache: "no-store" });
-          if (!response.ok) throw new Error("API error: " + response.status);
-
-          const content = await response.json();
+          content = await window.ttcApiContent();
           const gallery = Array.isArray(content.gallery) ? content.gallery : [];
-
-          const images = gallery.map(getImage).filter(Boolean);
+          entries = gallery
+            .map((raw) => ({ raw, src: window.ttcGallerySrc(raw) }))
+            .filter((item) => item.src);
 
           grid.replaceChildren();
+          loaded = true;
 
-          if (!images.length) {
-            message.textContent = "No gallery images available.";
+          if (!entries.length) {
+            setMessage('galleryEmpty');
+            updateLanguage();
             return;
           }
 
-          message.textContent = "";
+          message.textContent = '';
 
-          images.forEach((src, index) => {
-            const button = document.createElement("button");
-            const img = document.createElement("img");
-
+          entries.forEach(({ src }, index) => {
+            const figure = document.createElement('figure');
+            figure.dataset.galleryIndex = String(index);
+            const button = document.createElement('button');
+            const img = document.createElement('img');
+            const label = `${window.ttcDynamicText?.(content, 'page_gallery_open', window.ttcLang()) || window.ttcUiText('openImage')} ${index + 1}`;
             img.src = src;
-            img.alt = "Twin Towers Capital project image " + (index + 1);
-            img.loading = "lazy";
-
-            img.addEventListener("error", () => {
-              button.remove();
+            img.alt = label;
+            img.loading = 'lazy';
+            img.addEventListener('error', () => {
+              figure.remove();
+              if (!grid.querySelector('figure')) setMessage('galleryEmpty');
             });
-
+            button.setAttribute('aria-label', label);
             button.appendChild(img);
-            button.addEventListener("click", () => {
+            button.addEventListener('click', () => {
               large.src = src;
-              viewer.classList.add("open");
+              large.alt = label;
+              viewer.classList.add('open');
             });
-
-            grid.appendChild(button);
+            const caption = document.createElement('figcaption');
+            caption.className = 'p-3 text-center text-sm text-gray-200';
+            caption.textContent = window.ttcGalleryCaption(entries[index].raw, content);
+            caption.hidden = !caption.textContent;
+            figure.append(button, caption);
+            grid.appendChild(figure);
           });
         } catch (error) {
-          console.error("Gallery loading error:", error);
-          message.textContent =
-            "Unable to load gallery images. Please try again.";
+          console.error('Gallery loading error:', error);
+          loaded = true;
+          failed = true;
+          setMessage('galleryError');
         }
 
-        document.getElementById("closeViewer").addEventListener("click", () => {
-          viewer.classList.remove("open");
-          large.removeAttribute("src");
+        updateLanguage();
+        document.addEventListener('ttc:langchange', updateLanguage);
+
+        document.getElementById('closeViewer').addEventListener('click', () => {
+          viewer.classList.remove('open');
+          large.removeAttribute('src');
         });
 
-        viewer.addEventListener("click", (event) => {
+        viewer.addEventListener('click', (event) => {
           if (event.target === viewer) {
-            viewer.classList.remove("open");
-            large.removeAttribute("src");
+            viewer.classList.remove('open');
+            large.removeAttribute('src');
           }
         });
       });
     </script>
-
-    <script src="content-sync.js"></script>
-    <script src="dynamic-content.js"></script>
   </body>
 </html>

@@ -4,7 +4,7 @@
   const FALLBACK_TEMPLATE = 'Hello Twin Towers Capital,\n\nI would like to request a visit to view the following apartment.\n\nVisitor Name: {visitorName}\nSelected Apartment: {unitName}\n\nPlease contact me to arrange a suitable visit time.\n\nThank you.';
 
   function currentLanguage() {
-    const lang = (document.documentElement.lang || localStorage.getItem('ttc_lang') || 'ku').toLowerCase();
+    const lang = (window.ttcLang ? window.ttcLang() : document.documentElement.lang || localStorage.getItem('ttc_lang') || 'ku').toLowerCase();
     return ['ku', 'ar', 'en'].includes(lang) ? lang : 'en';
   }
 
@@ -80,9 +80,13 @@
 
         const templates = content.visitRequestTemplates || {};
         const template = templates[lang] || templates.en || FALLBACK_TEMPLATE;
-        const message = String(template)
-          .replaceAll('{visitorName}', visitorName)
-          .replaceAll('{unitName}', unitName);
+        const message = window.ttcConvertDigits
+          ? window.ttcConvertDigits(String(template)
+              .replaceAll('{visitorName}', visitorName)
+              .replaceAll('{unitName}', unitName))
+          : String(template)
+              .replaceAll('{visitorName}', visitorName)
+              .replaceAll('{unitName}', unitName);
         const target = 'https://wa.me/' + whatsapp + '?text=' + encodeURIComponent(message);
         whatsappTab.opener = null;
         whatsappTab.location.replace(target);
