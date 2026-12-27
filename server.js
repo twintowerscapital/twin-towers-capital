@@ -89,7 +89,7 @@ const server=http.createServer(async(req,res)=>{
       return json(res,200,{ok:true});
     }
     if(req.method==='GET'&&p==='/api/gallery/status'){if(!cookie(req))return json(res,401,{error:'Unauthorized'});return json(res,200,{ok:true,configured:false,bucket:'gallery',rows:[],objects:[],broken:[],orphans:[],mismatches:[],savedBroken:[],error:null});}
-    if(/^\/api\/gallery\/(link|restore|reorder)$/.test(p)&&req.method==='POST'){if(!cookie(req))return json(res,401,{error:'Unauthorized'});return json(res,503,{error:'Supabase Storage is not configured in the local development server'});}
+    if(/^\/api\/gallery\/(link|restore|reorder|delete)$/.test(p)&&req.method==='POST'){if(!cookie(req))return json(res,401,{error:'Unauthorized'});return json(res,503,{error:'Supabase Storage is not configured in the local development server'});}
     if(req.method==='POST'&&p==='/api/upload'){if(!cookie(req))return json(res,401,{error:'Unauthorized'});const b=await body(req);if(!/^data:image\/(jpeg|png|webp|gif);base64,/.test(b.data||''))return json(res,400,{error:'Only image uploads are allowed'});const ext=(b.data.match(/^data:image\/(jpeg|png|webp|gif)/)||[])[1].replace('jpeg','jpg');const name=crypto.randomBytes(12).toString('hex')+'.'+ext;fs.writeFileSync(path.join(UPLOAD_DIR,name),Buffer.from(b.data.split(',')[1],'base64'));return json(res,200,{url:'/uploads/'+name});}
     if(req.method==='GET'&&p.startsWith('/uploads/')){
       let name;

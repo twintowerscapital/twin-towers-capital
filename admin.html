@@ -57,6 +57,46 @@
       .fieldcard:focus-within {
         border-color: #d9b34f;
       }
+      .btnDanger {
+        background: #7f1d1d;
+        color: #fff5f5;
+        border: 1px solid #ef4444;
+        border-radius: 10px;
+        padding: 9px 14px;
+        font-weight: 700;
+      }
+      .btn:disabled,
+      .btn2:disabled,
+      .btnDanger:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+      .badge {
+        display: inline-block;
+        font-size: 11px;
+        line-height: 1.4;
+        padding: 2px 8px;
+        border-radius: 999px;
+        border: 1px solid #574522;
+        color: #e5e7eb;
+        white-space: normal;
+      }
+      .badgeVisible {
+        color: #86efac;
+        border-color: #166534;
+      }
+      .badgeHidden {
+        color: #fde68a;
+        border-color: #854d0e;
+      }
+      .badgeBroken {
+        color: #fca5a5;
+        border-color: #991b1b;
+      }
+      .badgeMismatch {
+        color: #fdba74;
+        border-color: #9a3412;
+      }
       .langhead {
         color: #e8c86d;
         font-weight: 700;
@@ -147,7 +187,8 @@
           بەڕێوەبردنی گەلەری — Gallery Manager
         </h2>
         <p class="small" data-at="galleryDesc">
-          وێنە زیاد بکە، پێشبینینی بکە، یان لە لیستی پیشاندان لای ببە. دوای پاشەکەوت، لە پەڕەی Gallery دەردەکەوێت.
+          وێنە بار بکە، لە گەلەری گشتی لای ببە یان بگەڕێنەوە، ڕیزبەندی بکە، یان
+          وێنەیەکی دیاریکراو بە هەمیشەیی بسڕەوە.
         </p>
         <div class="flex flex-wrap gap-3 items-center">
           <input
@@ -155,34 +196,76 @@
             type="file"
             accept="image/jpeg,image/png,image/webp"
             multiple
-            class="field"
+            class="field w-full sm:w-auto sm:flex-1 min-w-0"
           /><button type="button" id="gallerySave" class="btn" data-at="gallerySave">
             پاشەکەوتی گەلەری</button
-          ><button type="button" id="restoreHidden" class="btn2 hidden" data-at="restoreHidden">گەڕاندنەوەی وێنە لابراوەکان</button
+          ><button type="button" id="restoreHidden" class="btn2 hidden" data-at="restoreHidden">گەڕاندنەوەی هەموو وێنە لابراوەکان</button
           ><span id="galleryCount" class="small"></span>
         </div>
         <p id="uploadProgress" class="small" role="status"></p>
         <div
           id="galleryPreview"
-          class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"
         ></div>
+        <div
+          id="hiddenSection"
+          class="mt-5 space-y-2 border-t border-yellow-900/30 pt-4"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-yellow-200" data-at="hiddenTitle">
+              وێنە لابراوەکان لە گەلەری گشتی
+            </h3>
+            <span id="hiddenSectionCount" class="small"></span>
+          </div>
+          <p class="small" data-at="hiddenDesc">
+            ئەم وێنانە لە وێبسایت پیشان نادرێن، بەڵام وێنە و زانیارییەکانیان
+            پارێزراون و دەتوانرێت بگەڕێندرێنەوە.
+          </p>
+          <div
+            id="hiddenList"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"
+          ></div>
+        </div>
       </section>
-      <section class="panel rounded-2xl p-4 space-y-3">
+      <section class="panel rounded-2xl p-4 space-y-3" id="recoveryPanel">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-lg font-bold text-yellow-300" data-at="recoveryTitle">
               چاککردنەوەی بەستەری وێنەکان و دۆزینەوەی وێنە کۆنەکان
             </h2>
             <p class="small mt-1" data-at="recoveryDesc">
-              وێنە شکاوەکان ببەستەوە بە وێنەی بوونیان هەیە لە Storage، یان وێنە بێ تۆمار زیاد بکە بۆ گەلەری. هیچ وێنەیەک بە خۆکار سڕاوەتەوە.
+              تۆمارەکانی گەلەری، وێنەکانی Storage و بەستەرە شکاوەکان بپشکنە. هیچ
+              وێنەیەک بە خۆکار زیاد یان سڕاو نابێت.
             </p>
           </div>
           <button type="button" id="recoveryRefresh" class="btn2" data-at="recoveryRefresh">نوێکردنەوەی دۆخی Storage</button>
         </div>
         <p id="recoverySummary" class="small"></p>
         <p id="recoveryStatus" class="small" role="status"></p>
-        <div id="brokenList" class="space-y-2"></div>
-        <div id="orphanList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        <div class="space-y-2">
+          <h3 class="text-base font-bold text-yellow-200" data-at="recordsTitle">
+            هەموو تۆمارەکانی گەلەری و دۆخیان
+          </h3>
+          <div
+            id="recordList"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"
+          ></div>
+        </div>
+        <div class="space-y-2">
+          <h3 class="text-base font-bold text-yellow-200" data-at="brokenTitle">
+            تۆمارە شکاوەکان و ناهاوتاییەکان
+          </h3>
+          <div id="brokenList" class="space-y-2"></div>
+        </div>
+        <div class="space-y-2">
+          <h3 class="text-base font-bold text-yellow-200" data-at="orphansTitle">
+            وێنە بێ‌پەیوەندەکانی Storage
+          </h3>
+          <div
+            id="orphanList"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"
+          ></div>
+        </div>
       </section>
     </main>
     <script>
@@ -216,6 +299,12 @@
       };
       const dirtyTextEdits = { ku: {}, ar: {}, en: {} };
       let galleryDirty = false;
+      // Read-only bridge so the shared gallery-management script can render
+      // hidden-image previews even when Supabase status is unavailable.
+      window.ttcGetGalleryAdminState = () => ({
+        gallery: Array.isArray(data.gallery) ? data.gallery : [],
+        hidden: Array.isArray(data.galleryHidden) ? data.galleryHidden : [],
+      });
       const groups = {
         "ناڤیگەیشن و سەرپەڕە": [
           "nav_overview",
@@ -1124,6 +1213,7 @@
       document.getElementById("save").onclick = () => saveAdminContent();
       function renderGalleryManager() {
         const box = document.getElementById("galleryPreview");
+        if (!box) return;
         box.replaceChildren();
         data.gallery = (Array.isArray(data.gallery) ? data.gallery : [])
           .map(item => typeof item === 'string' ? item : (item?.public_url || item?.url || item?.src || item?.data || item?.image || ''))
@@ -1131,18 +1221,20 @@
         data.galleryHidden = Array.isArray(data.galleryHidden) ? data.galleryHidden : [];
         data.galleryCaptions = data.galleryCaptions && typeof data.galleryCaptions === 'object' ? data.galleryCaptions : {};
         document.getElementById("galleryCount").textContent = ATText('galleryCount', data.gallery.length);
+        const hiddenSectionCount = document.getElementById("hiddenSectionCount");
+        if (hiddenSectionCount) hiddenSectionCount.textContent = ATText('hiddenCount', data.galleryHidden.length);
         const restoreBtn = document.getElementById("restoreHidden");
         if (restoreBtn) {
           restoreBtn.classList.toggle('hidden', !data.galleryHidden.length);
-          restoreBtn.textContent = ATText('hiddenCount', data.galleryHidden.length) + ' — ' + AT('restoreHidden');
+          restoreBtn.textContent = AT('restoreHidden');
         }
         data.gallery.forEach((src, i) => {
           const card = document.createElement("div");
-          card.className = "fieldcard";
+          card.className = "fieldcard min-w-0";
           const img = document.createElement("img");
           img.src = src;
           img.className = "w-full h-40 object-contain bg-black rounded";
-          img.alt = `Gallery image ${i + 1}`;
+          img.alt = ATText('imageAlt', i + 1);
           const brokenBadge = document.createElement("p");
           brokenBadge.className = "small hidden";
           brokenBadge.style.color = "#f87171";
@@ -1164,21 +1256,39 @@
           del.type = "button"; del.className = "btn2";
           del.textContent = AT('removeImage');
           // Non-destructive: hide the image from public display without deleting
-          // any storage object or database record.
+          // any Storage object or database record. It can be restored later.
           del.onclick = async () => {
+            if (del.disabled) return;
             del.disabled = true;
             try {
-              if (!data.galleryHidden.includes(src)) data.galleryHidden.push(src);
-              data.gallery.splice(i, 1);
-              await window.ttcSaveContentPatch({ galleryHidden: data.galleryHidden });
-              document.getElementById("status").textContent = AT('galleryUpdateOk');
+              const currentHidden = Array.isArray(data.galleryHidden) ? data.galleryHidden : [];
+              const nextHidden = currentHidden.includes(src) ? [...currentHidden] : [...currentHidden, src];
+              const saved = await window.ttcSaveContentPatch({ galleryHidden: nextHidden });
+              data.galleryHidden = Array.isArray(saved.galleryHidden) ? saved.galleryHidden : nextHidden;
+              data.gallery = Array.isArray(saved.gallery) ? saved.gallery : data.gallery.filter((x) => x !== src);
+              document.getElementById("status").textContent = AT('removeOk');
+              renderGalleryManager();
+              await window.ttcGalleryAdmin?.refresh?.();
             } catch (err) {
               del.disabled = false;
               document.getElementById("status").textContent = AT('hideFailed') + ' ' + (err.message || AT('unknownError'));
+              renderGalleryManager();
             }
-            renderGalleryManager();
           };
           actions.append(up, down, del);
+          if (window.ttcGalleryAdmin?.canDeleteSource?.(src)) {
+            const delPerm = document.createElement("button");
+            delPerm.type = "button";
+            delPerm.className = "btnDanger";
+            delPerm.textContent = AT('permanentDelete');
+            delPerm.onclick = async () => {
+              if (delPerm.disabled) return;
+              delPerm.disabled = true;
+              await window.ttcGalleryAdmin.deleteBySource(src);
+              renderGalleryManager();
+            };
+            actions.append(delPerm);
+          }
 
           const capBox = document.createElement("div");
           capBox.className = "mt-3 space-y-1";
@@ -1195,6 +1305,8 @@
             const input = document.createElement("input");
             input.type = "text";
             input.className = "field mt-1";
+            input.dir = l === 'en' ? 'ltr' : 'rtl';
+            input.lang = l;
             input.dataset.captionSrc = src;
             input.dataset.lang = l;
             input.value = String(data.galleryCaptions?.[src]?.[l] || '');
@@ -1217,6 +1329,16 @@
           box.append(card);
         });
       }
+      window.ttcRenderGalleryManager = renderGalleryManager;
+      window.ttcRefreshGalleryFromServer = async function () {
+        const latest = await window.ttcApiContent();
+        data.gallery = Array.isArray(latest.gallery) ? latest.gallery : [];
+        data.galleryHidden = Array.isArray(latest.galleryHidden) ? latest.galleryHidden : [];
+        data.galleryCaptions = latest.galleryCaptions && typeof latest.galleryCaptions === 'object' ? latest.galleryCaptions : {};
+        galleryDirty = false;
+        renderGalleryManager();
+        return latest;
+      };
       document.addEventListener('ttc:admin-langchange', () => {
         document.querySelectorAll('#galleryPreview input[data-caption-src][data-lang]').forEach((input) => {
           const src = input.dataset.captionSrc;
@@ -1234,28 +1356,38 @@
           [next[index], next[target]] = [next[target], next[index]];
           const reorder = await fetch('/api/gallery/reorder', {
             method: 'POST',
+            credentials: 'same-origin',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ urls: next }),
           });
-          if (!reorder.ok) throw Error((await reorder.json().catch(() => ({}))).error || AT('galleryUpdateFailed'));
-          const latest = await window.ttcApiContent();
-          data.gallery = latest.gallery || [];
+          if (!reorder.ok) {
+            const body = await reorder.json().catch(() => ({}));
+            throw Error(window.ttcGalleryAdmin?.describeError?.(body) || body.error || AT('galleryUpdateFailed'));
+          }
+          await window.ttcRefreshGalleryFromServer?.();
           document.getElementById("status").textContent = AT('galleryReordered');
           renderGalleryManager();
+          await window.ttcGalleryAdmin?.reloadStatus?.();
         } catch (err) {
           document.getElementById("status").textContent = AT('galleryUpdateFailed') + ' ' + (err.message || AT('unknownError'));
         }
       }
       document.getElementById("restoreHidden")?.addEventListener('click', async () => {
+        const btn = document.getElementById("restoreHidden");
+        if (btn?.disabled) return;
+        if (btn) btn.disabled = true;
         try {
-          data.galleryHidden = [];
-          await window.ttcSaveContentPatch({ galleryHidden: [] });
-          const latest = await window.ttcApiContent();
-          data.gallery = latest.gallery || [];
-          document.getElementById("status").textContent = AT('restoreOk');
-          renderGalleryManager();
+          if (window.ttcGalleryAdmin?.restoreAllHidden) {
+            await window.ttcGalleryAdmin.restoreAllHidden();
+          } else {
+            await window.ttcSaveContentPatch({ galleryHidden: [] });
+            await window.ttcRefreshGalleryFromServer();
+            document.getElementById("status").textContent = AT('restoreOk');
+          }
         } catch (err) {
           document.getElementById("status").textContent = AT('saveFailed') + (err.message || AT('unknownError'));
+        } finally {
+          if (btn) btn.disabled = false;
         }
       });
       function uploadGalleryImage(dataUrl, name, label) {
@@ -1275,7 +1407,7 @@
             let body = {};
             try { body = JSON.parse(xhr.responseText || "{}"); } catch (e) {}
             if (xhr.status >= 200 && xhr.status < 300) resolve(body);
-            else reject(Error(body.error || AT('uploadFailed') + ' (' + xhr.status + ')'));
+            else reject(Error(window.ttcGalleryAdmin?.describeError?.(body) || body.error || AT('uploadFailed') + ' (' + xhr.status + ')'));
           };
           xhr.onerror = () => reject(Error(AT('uploadFailed')));
           xhr.send(JSON.stringify({ data: dataUrl, name }));
@@ -1297,17 +1429,24 @@
               const reader = new FileReader();
               const dataUrl = await new Promise((resolve, reject) => { reader.onerror = () => reject(Error(AT('readFailed'))); reader.onload = () => resolve(reader.result); reader.readAsDataURL(f); });
               const uploaded = await uploadGalleryImage(dataUrl, f.name, f.name);
-              const imageUrl = uploaded.public_url || uploaded.url || uploaded.src || uploaded.path;
+              const imageUrl = uploaded.public_url || uploaded.canonical_url || uploaded.url || uploaded.src || '';
               if (!imageUrl) throw Error(AT('uploadNoUrl'));
               if (!data.gallery.includes(imageUrl)) data.gallery.push(imageUrl);
               done++;
-              galleryDirty = true;
+              document.getElementById("uploadProgress").textContent = ATText('uploadProgress', f.name, 100);
               renderGalleryManager();
             }
             document.getElementById("status").textContent = ATText('uploadsDone', done);
           } catch (err) {
-            document.getElementById("status").textContent = AT('uploadFailed') + ' ' + (err.message || AT('unknownError'));
+            if (done > 0) {
+              document.getElementById("status").textContent = ATText('uploadsDone', done) + ' ' + AT('uploadFailed') + ' ' + (err.message || AT('unknownError'));
+            } else {
+              document.getElementById("status").textContent = AT('uploadFailed') + ' ' + (err.message || AT('unknownError'));
+            }
           } finally {
+            // Uploads already create their gallery record immediately; reload
+            // server state so status badges, hidden list, and ordering match.
+            try { await window.ttcGalleryAdmin?.refresh?.(); } catch (e) {}
             progress.textContent = '';
             e.target.value = "";
           }
